@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { restaurante } from "@/data/restaurante";
+import RedesSociales from "@/components/RedesSociales";
 
 export default function PieDePagina({ enCarta = false }: { enCarta?: boolean }) {
-  const { contacto, ubicacion } = restaurante;
+  const { ubicacion } = restaurante;
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -13,14 +14,12 @@ export default function PieDePagina({ enCarta = false }: { enCarta?: boolean }) 
               : "Excéntrico UIO · Rooftop, restaurante y piano bar · Quito"}
           </p>
           <div className="footer-links">
-            {enCarta && <Link className="link-draw" to="/#reservar">Reservar otra visita</Link>}
-            <a className="link-draw" href={contacto.instagram} target="_blank" rel="noopener">Instagram</a>
-            {!enCarta && (
-              <>
-                <a className="link-draw" href={contacto.tiktok} target="_blank" rel="noopener">TikTok</a>
-                <Link className="link-draw" to="/carta">La carta</Link>
-              </>
+            {enCarta ? (
+              <Link className="link-draw" to="/#reservar">Reservar otra visita</Link>
+            ) : (
+              <Link className="link-draw" to="/carta">La carta</Link>
             )}
+            <RedesSociales />
           </div>
         </div>
         <p className="credits">

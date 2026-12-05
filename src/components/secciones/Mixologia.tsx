@@ -1,9 +1,8 @@
 import Foto from "@/components/Foto";
-import { pantalla } from "@/lib/utils";
 
 export default function Mixologia() {
   return (
-    <section className="mix" id="mixologia" style={pantalla}>
+    <section className="mix" id="mixologia">
       <div className="wrap mix-grid">
         <Foto src="/img/cortina-dorada-ciudad.webp" ancho={765} alto={1020}
           alt="Cortina de malla dorada con arcos de luz frente al ventanal, con Quito de noche al fondo" />

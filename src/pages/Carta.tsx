@@ -62,6 +62,7 @@ export default function Carta() {
       <header className="menu-barra">
         <div className="menu-barra-fila">
           <Link className="menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
+            <span className="logo-e menu-marca-logo" aria-hidden="true" />
             <span className="menu-marca-nombre">Excéntrico</span>
             <span className="menu-marca-sub">Rooftop</span>
           </Link>
@@ -89,6 +90,7 @@ export default function Carta() {
 
       <main id="menu-contenido" className="menu-entrada">
         <section className="menu-portada" aria-label="Bienvenida">
+          <span className="logo-e menu-portada-logo" aria-hidden="true" />
           <p className="menu-portada-nombre">Excéntrico</p>
           <p className="menu-portada-sub">Rooftop</p>
           <h1>Bienvenidos a Excéntrico</h1>

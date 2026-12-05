@@ -1,11 +1,10 @@
 import Foto from "@/components/Foto";
 import { restaurante, pendiente } from "@/data/restaurante";
-import { pantalla } from "@/lib/utils";
 
 export default function Visita() {
   const { ubicacion, contacto, horario } = restaurante;
   return (
-    <section id="visita" style={pantalla}>
+    <section id="visita">
       <div className="wrap visit-grid">
         <div>
           <p className="eyebrow">Tu visita</p>

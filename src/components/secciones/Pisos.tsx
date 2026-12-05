@@ -1,6 +1,5 @@
 import Foto from "@/components/Foto";
 import { restaurante } from "@/data/restaurante";
-import { pantalla } from "@/lib/utils";
 
 const fotos: Record<string, { src: string; alt: string }> = {
   "piso-10": { src: "/img/barra-roja-acrobata.webp", alt: "Barra iluminada en rojo con una acróbata suspendida en un aro sobre el salón" },
@@ -9,7 +8,7 @@ const fotos: Record<string, { src: string; alt: string }> = {
 
 export default function Pisos() {
   return (
-    <section id="pisos" style={pantalla}>
+    <section id="pisos">
       <div className="wrap">
         <div className="floors-head">
           <div>

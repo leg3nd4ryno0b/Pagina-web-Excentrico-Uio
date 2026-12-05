@@ -1,9 +1,8 @@
 import Foto from "@/components/Foto";
-import { pantalla } from "@/lib/utils";
 
 export default function Shows() {
   return (
-    <section className="shows" id="shows" style={pantalla}>
+    <section className="shows" id="shows">
       <div className="wrap">
         <p className="eyebrow">Cada noche en vivo</p>
         <h2 className="section-title">Música en vivo y acrobacia aérea</h2>

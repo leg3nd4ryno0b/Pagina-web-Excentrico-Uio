@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import { restaurante, enlaceWhatsApp } from "@/data/restaurante";
-import { pantalla } from "@/lib/utils";
 
 type Campo = "nombre" | "fecha" | "hora" | "personas";
 type Errores = Partial<Record<Campo, string>>;
@@ -53,7 +52,7 @@ export default function Reserva() {
   const error = (id: Campo) => <p className="field-error" id={"e-" + id} role="alert">{errores[id]}</p>;
 
   return (
-    <section id="reservar" style={pantalla}>
+    <section id="reservar">
       <div className="wrap booking-grid">
         <div>
           <p className="eyebrow">Reservas</p>
