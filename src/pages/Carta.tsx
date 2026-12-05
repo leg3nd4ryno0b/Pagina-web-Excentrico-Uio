@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { bienvenida, carta, formatoPrecio, type Grupo, type Item, type Seccion } from "@/data/carta";
 
 const todasLasSecciones = carta.flatMap((g) => g.secciones.map((s) => ({ id: s.id, titulo: s.titulo, grupo: g.id })));
+const estaAlFinal = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
 // Carta digital que abre el QR de cada mesa (/carta?mesa=12), con la estética de Excéntrico:
 // noche, dorado y vino; nombres en mayúsculas espaciadas y una franja de color por cada parte.
@@ -16,43 +17,118 @@ export default function Carta() {
   const barra = useRef<HTMLElement>(null);
   const [compacta, setCompacta] = useState(false);
   const [mostrarArriba, setMostrarArriba] = useState(false);
+  // Tras tocar una pestaña o un botón, el resaltado queda fijo en lo tocado hasta que la página se detiene;
+  // si no, durante el desplazamiento se iluminaban la sección anterior y las que se iban pasando.
+  const fijado = useRef(false);
+  const soltar = useRef<number | undefined>(undefined);
+  const fijarDuranteElSalto = () => {
+    fijado.current = true;
+    clearTimeout(soltar.current);
+    soltar.current = window.setTimeout(() => (fijado.current = false), 1000); // por si la página no se mueve
+  };
+  const elegirParte = (g: Grupo) => {
+    fijarDuranteElSalto();
+    setActivo(g.id);
+    setSeccionActiva(g.secciones[0].id);
+  };
+  const elegirSeccion = (id: string, grupo: string) => {
+    fijarDuranteElSalto();
+    setActivo(grupo);
+    setSeccionActiva(id);
+  };
 
   // Al bajar: la barra se reduce (en el móvil se oculta la fila del logo) y aparece "↑ Arriba" tras 2 pantallas.
   useEffect(() => {
     const alDesplazar = () => {
       setCompacta(window.scrollY > 60);
       setMostrarArriba(window.scrollY > window.innerHeight * 2);
+      if (fijado.current) {
+        // Se suelta 150 ms después del último movimiento, cuando el salto terminó.
+        clearTimeout(soltar.current);
+        soltar.current = window.setTimeout(() => (fijado.current = false), 150);
+        return;
+      }
+      // Al final de la página, la última sección queda activa aunque no llegue a la franja de arriba.
+      if (estaAlFinal()) {
+        const ultimoGrupo = carta[carta.length - 1];
+        setActivo(ultimoGrupo.id);
+        setSeccionActiva(ultimoGrupo.secciones[ultimoGrupo.secciones.length - 1].id);
+      }
     };
     alDesplazar();
     window.addEventListener("scroll", alDesplazar, { passive: true });
     return () => window.removeEventListener("scroll", alDesplazar);
   }, []);
 
-  // La altura real de la barra fija define dónde se detiene cada sección al saltar a ella (scroll-margin-top).
+  // La altura real de la barra fija define dónde se detiene cada sección al saltar a ella. Reemplaza el
+  // scroll-padding-top de la página principal (sitio.css), que dejaba unos 70 px de más bajo la barra.
   useEffect(() => {
     const el = barra.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty("--alto-barra", el.offsetHeight + "px"));
+    const html = document.documentElement;
+    const medir = () => {
+      html.style.setProperty("--alto-barra", el.offsetHeight + "px");
+      html.style.scrollPaddingTop = el.offsetHeight + "px";
+      ajustarEspacioFinal(el.offsetHeight);
+    };
+    const ro = new ResizeObserver(medir);
     ro.observe(el);
-    return () => ro.disconnect();
+    // También cuando cambia el alto de la carta (por ejemplo, al cargar la tipografía).
+    const contenido = document.getElementById("menu-contenido");
+    if (contenido) ro.observe(contenido);
+    window.addEventListener("resize", medir);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", medir);
+      html.style.scrollPaddingTop = "";
+    };
   }, []);
 
-  // Sección visible: marca su botón, lo centra en la fila y revela la sección (una vez).
+  // Espacio al final para que la última sección (Cerveza) también pueda subir hasta la barra al tocarla.
+  const fin = useRef<HTMLParagraphElement>(null);
+  const espacioExtra = useRef(0);
+  const ajustarEspacioFinal = (altoBarra: number) => {
+    const f = fin.current;
+    const ultima = document.getElementById(todasLasSecciones[todasLasSecciones.length - 1].id);
+    if (!f || !ultima) return;
+    // Posición con offsetTop: no la altera la animación de entrada (scale 0.98), como sí pasa con getBoundingClientRect.
+    let arriba = 0;
+    for (let n: HTMLElement | null = ultima; n; n = n.offsetParent as HTMLElement | null) arriba += n.offsetTop;
+    // Se descuenta el espacio ya añadido, sin quitarlo (quitarlo un instante movería la página si se está al final).
+    const desdeUltimaHastaElFinal = document.documentElement.scrollHeight - espacioExtra.current - arriba;
+    const falta = Math.max(0, Math.ceil(window.innerHeight - altoBarra - 12 - desdeUltimaHastaElFinal));
+    if (falta === espacioExtra.current) return;
+    espacioExtra.current = falta;
+    f.style.paddingBottom = falta ? `calc(96px + ${falta}px)` : "";
+  };
+
+  // Revela cada sección (una vez) en cuanto asoma por abajo. Va aparte de la sección activa:
+  // la última (Cerveza) nunca sube hasta la franja de arriba y se quedaba invisible.
   useEffect(() => {
     const io = new IntersectionObserver(
       (entradas) =>
         entradas.forEach((e) => {
           if (!e.isIntersecting) return;
           e.target.classList.add("visible");
-          setSeccionActiva(e.target.id);
+          io.unobserve(e.target);
         }),
-      { rootMargin: "-25% 0px -60% 0px" },
+      { rootMargin: "0px 0px -10% 0px" },
     );
     document.querySelectorAll(".menu-seccion").forEach((el) => io.observe(el));
     // Las que ya están a la vista al llegar se muestran enseguida.
     document.querySelectorAll(".menu-seccion").forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visible");
     });
+    return () => io.disconnect();
+  }, []);
+
+  // Sección activa: la que cruza la franja de arriba marca su botón y lo centra en la fila.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entradas) => entradas.forEach((e) => e.isIntersecting && !fijado.current && !estaAlFinal() && setSeccionActiva(e.target.id)),
+      { rootMargin: "-25% 0px -60% 0px" },
+    );
+    document.querySelectorAll(".menu-seccion").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
@@ -75,7 +151,7 @@ export default function Carta() {
 
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entradas) => entradas.forEach((e) => e.isIntersecting && setActivo(e.target.id)),
+      (entradas) => entradas.forEach((e) => e.isIntersecting && !fijado.current && setActivo(e.target.id)),
       { rootMargin: "-30% 0px -60% 0px" },
     );
     carta.forEach((g) => {
@@ -103,7 +179,7 @@ export default function Carta() {
             <ul className="menu-indice">
               {carta.map((g) => (
                 <li key={g.id}>
-                  <a href={"#" + g.id} aria-current={activo === g.id}>{g.franja}</a>
+                  <a href={"#" + g.id} aria-current={activo === g.id} onClick={() => elegirParte(g)}>{g.franja}</a>
                 </li>
               ))}
             </ul>
@@ -116,7 +192,7 @@ export default function Carta() {
               .filter((s) => s.grupo === activo)
               .map((s) => (
                 <li key={s.id}>
-                  <a href={"#" + s.id} aria-current={seccionActiva === s.id}>{s.titulo}</a>
+                  <a href={"#" + s.id} aria-current={seccionActiva === s.id} onClick={() => elegirSeccion(s.id, s.grupo)}>{s.titulo}</a>
                 </li>
               ))}
           </ul>
@@ -139,7 +215,7 @@ export default function Carta() {
           <GrupoCarta key={g.id} grupo={g} />
         ))}
 
-        <p className="menu-fin">
+        <p className="menu-fin" ref={fin}>
           <Link className="link-draw" to="/#reservar">Reservar otra visita</Link>
           <Link className="link-draw" to="/">Volver al inicio</Link>
         </p>
