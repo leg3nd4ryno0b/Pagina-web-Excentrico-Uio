@@ -90,10 +90,13 @@ export default function Carta() {
       <a className="skip-link" href="#menu-contenido">Saltar a la carta</a>
       <header className={"menu-barra" + (compacta ? " compacta" : "")} ref={barra}>
         <div className="menu-barra-fila">
-          <Link className="menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
-            <span className="logo-e menu-marca-logo" aria-hidden="true" />
-            <span className="menu-marca-nombre">Excéntrico</span>
-            <span className="menu-marca-sub">Rooftop</span>
+          {/* La misma marca que la cabecera del inicio (clases .brand de sitio.css), para que ambas barras coincidan */}
+          <Link className="brand menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
+            <span className="logo-e brand-logo" aria-hidden="true" />
+            <span className="brand-texto">
+              <span className="brand-word">Excéntrico</span>
+              <span className="brand-sub">Rooftop · Est. 2025</span>
+            </span>
           </Link>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
         </div>
