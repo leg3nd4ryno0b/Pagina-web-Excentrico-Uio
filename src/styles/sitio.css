@@ -161,27 +161,6 @@ main > section > .wrap { width: 100%; }
 
 .pending { color: #e8b04a; font-style: normal; }
 
-/* ---------- Dos pisos ---------- */
-.floors-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; }
-.floors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
-.floor { display: grid; grid-template-rows: auto 1fr; gap: 22px; }
-.floor .photo { aspect-ratio: 4 / 3; }
-.floor h3 { font-size: 34px; margin-bottom: 8px; }
-.floor p { color: var(--muted); }
-
-/* ---------- Esculturas (momento) ---------- */
-.statues { background: linear-gradient(180deg, var(--bg) 0%, var(--blue) 50%, var(--bg) 100%); }
-.statues-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-.statue-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
-.statue-stage .photo { aspect-ratio: 3 / 4; }
-.statue-stage .photo:nth-child(2) { margin-bottom: 64px; }
-.reveal-arch img {
-  clip-path: inset(0% 0 0 0 round 999px 999px 0 0);
-  transition: clip-path 1.4s var(--ease), transform 0.6s var(--ease);
-}
-.reveal-arch:nth-child(2) img { transition-delay: 0.25s, 0s; }
-.is-closed .reveal-arch img { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); }
-
 /* ---------- Carta ---------- */
 .menu-teaser-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .dish-list { list-style: none; padding: 0; margin: 28px 0 0; }
@@ -249,7 +228,6 @@ main > section > .wrap { width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   [data-enter] > * { opacity: 1; transform: none; }
-  .is-closed .reveal-arch img { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
 }
 
 /* ---------- Responsivo ---------- */
@@ -272,16 +250,14 @@ main > section > .wrap { width: 100%; }
   }
   main > section { min-height: auto; padding: calc(var(--header-h) + 36px) 0 64px; }
   .hero { min-height: 100svh !important; }
-  .hero-grid, .visit-grid, .statues-grid, .menu-teaser-grid, .mix-grid, .booking-grid, .floors-grid { grid-template-columns: 1fr; }
+  .hero-grid, .visit-grid, .menu-teaser-grid, .mix-grid, .booking-grid { grid-template-columns: 1fr; }
   .hero-visual { justify-self: center; width: min(100%, 340px); margin-top: 12px; }
   .hero-actions .btn, .visit-actions .btn { flex: 1 1 100%; }
-  .floors-head { flex-direction: column; align-items: start; }
   .visit-list li { grid-template-columns: 1fr; gap: 4px; }
   .shows-row { grid-template-columns: 1fr; }
   .shows .photo { aspect-ratio: 4 / 3; }
   .booking-form { grid-template-columns: 1fr; }
   .menu-photos .photo:first-child { margin-top: 32px; }
-  .statue-stage .photo:nth-child(2) { margin-bottom: 40px; }
 
   .action-bar {
     display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40;
