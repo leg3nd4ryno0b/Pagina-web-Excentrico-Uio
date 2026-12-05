@@ -40,6 +40,12 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Arreglos: imagen nítida en "Cómo llegar" y sin gesto perdido al abrir la portada
+- **"Cómo llegar" se veía pixelada durante el acercamiento:** `.llegar-edificio` tenía `will-change: transform` (y `.llegar-puerta`, `will-change: opacity`). Con eso Chrome dibuja la capa una sola vez a su tamaño inicial y luego la estira hasta ×7, así que el letrero "ROOFTOP · EST." y los bordes de las puertas salían pixelados hasta que aparecía la capa final. Se quitaron esos dos `will-change`: ahora se vuelve a dibujar nítida en cada cuadro. El guion y las medidas de la animación no cambiaron.
+- **Un gesto de rueda "muerto" después de abrir la portada:** cada vuelta suma al objetivo de apertura, pero la portada solo se daba por abierta al llegar exactamente a 1. Con 3 gestos de 300 quedaba en 0,99: se veía abierta, pero el gesto siguiente se gastaba en cerrar ese 1 % y la página no bajaba. Ahora, al pasar del 95 %, la apertura se completa sola. Es el único cambio en la portada (`aplicar` en `scroll-expansion-hero.tsx`).
+- **Archivos:** `src/styles/sitio.css` (bloque `.llegar-*`), `src/components/ui/scroll-expansion-hero.tsx`.
+- **Verificado a 1280×720 con rueda (escritorio, desplazamiento sereno):** se abre la portada y cada gesto siguiente avanza exactamente una parada: 0 → 720 → 1440 → 2160 → 2880; de vuelta, 2880 → 2160 → 1440 → 720 → 0, y al seguir subiendo la portada se cierra hacia el arco. En "Cómo llegar", en el mismo momento del acercamiento (la puerta llenando el marco), el letrero y las puertas se ven nítidos; antes, pixelados.
+
 ### 2026-12-05 · "Cómo llegar" se reproduce sola al llegar (ya no depende del scroll)
 - **Qué:** la sección ahora mide **una pantalla** y su animación se reproduce automáticamente cuando la sección está casi entera en pantalla (85 %). El guion dura unos 7,5 s: el edificio quieto (1,3 s), el acercamiento a la puerta (3,2 s), una pausa frente a la puerta (0,6 s) y el paso al arco con la información (2,4 s). El acercamiento y el paso final arrancan y llegan suaves. Se reproduce una vez por visita; si se vuelve a la sección, queda en el estado final.
 - **Por qué:** se pidió que no haya que llegar a la puerta desplazándose, sino que al bajar a la sección la animación ocurra sola.

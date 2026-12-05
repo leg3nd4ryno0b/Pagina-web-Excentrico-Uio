@@ -79,6 +79,9 @@ export default function ScrollExpandMedia({
       cuadro = siguiente === objetivo.valor ? 0 : requestAnimationFrame(seguir);
     };
     const aplicar = (valor: number) => {
+      // Pasado el 95 % se completa sola: si no, quedaba "casi abierta" (se veía abierta pero no lo estaba)
+      // y el gesto siguiente se perdía en cerrar ese último tramo en vez de bajar la página.
+      if (valor >= 0.95 && valor > objetivo.valor) valor = 1;
       objetivo.valor = Math.min(Math.max(valor, 0), 1);
       if (!cuadro) cuadro = requestAnimationFrame(seguir);
     };
