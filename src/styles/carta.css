@@ -91,14 +91,23 @@
 .menu-grupo#cocteles .menu-franja { background: linear-gradient(180deg, #24305a, #151c38); }
 .menu-grupo#licores .menu-franja { background: linear-gradient(180deg, #2f5646, #1d3a2e); }
 .menu-franja span {
-  position: sticky; top: 150px; display: block; padding: 28px 0; margin: 0 auto;
+  /* El texto se detiene a 32 px bajo la barra fija, mida lo que mida (--alto-barra lo mide Carta.tsx):
+     4 px de top + 28 px del padding de arriba */
+  position: sticky; top: calc(var(--alto-barra, 150px) + 4px); display: block; padding: 28px 0; margin: 0 auto;
   writing-mode: vertical-rl; font-size: 15px; letter-spacing: 0.55em; text-transform: uppercase; color: var(--oro);
 }
 
 /* Secciones: aparecen al llegar y su título dibuja dos líneas doradas */
-.menu-grupo, .menu-seccion { scroll-margin-top: calc(var(--alto-barra, 150px) + 8px); }
-.menu-seccion { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-.menu-seccion.visible { opacity: 1; transform: none; }
+/* Al saltar, el título queda 12 px bajo la barra. El espacio de la barra lo pone html (scroll-padding-top,
+   que Carta.tsx iguala a --alto-barra). En una parte se descuenta el padding de arriba de la hoja (56 px). */
+.menu-seccion { scroll-margin-top: 12px; }
+.menu-grupo { scroll-margin-top: -44px; }
+/* El desplazamiento va en el contenido, no en la sección: si la sección se movía, el salto se calculaba
+   18 px más abajo y el título quedaba tapado por la barra. */
+.menu-seccion { opacity: 0; transition: opacity 0.8s ease; }
+.menu-seccion > * { transform: translateY(18px); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.menu-seccion.visible { opacity: 1; }
+.menu-seccion.visible > * { transform: none; }
 .menu-seccion + .menu-seccion { margin-top: 64px; }
 .menu-seccion-cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .menu-seccion h2 {
@@ -177,7 +186,7 @@
 @media (max-width: 640px) {
   .menu-grupo { grid-template-columns: 1fr 34px; margin-bottom: 20px; border-radius: 4px; }
   .menu-hoja { padding: 40px 16px 36px; }
-  .menu-franja span { font-size: 12px; letter-spacing: 0.45em; top: 160px; }
+  .menu-franja span { font-size: 12px; letter-spacing: 0.45em; }
   .menu-indice { gap: 0; justify-content: space-between; }
   .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; min-height: 36px; color: var(--tinta-tenue); }
   .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-width: 2px; }
@@ -217,6 +226,7 @@
   .menu-portada-texto + .menu-portada-texto { display: none; }
   .menu-portada-lema { font-size: 16px; margin-top: 8px; }
   .menu-hoja { padding-top: 24px; }
+  .menu-grupo { scroll-margin-top: -12px; } /* 12 px de aire − 24 px de padding de la hoja */
 
   /* Al bajar se oculta la fila del logo y la mesa: la barra queda en unos 100 px */
   .menu-barra-fila { transition: none; }
@@ -226,6 +236,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .menu-entrada { animation: none; }
-  .menu-seccion { opacity: 1; transform: none; transition: none; }
+  .menu-seccion, .menu-seccion > * { opacity: 1; transform: none; transition: none; }
   .menu-seccion h2::after, .menu-seccion h2::before { transform: none; transition: none; }
 }

@@ -40,6 +40,7 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+<<<<<<< HEAD
 ### 2026-12-05 · "Cómo llegar" con acercamiento al edificio al desplazarse
 - **Qué:** la sección se cuenta al bajar, con 3 paradas: (1) **el edificio completo** (de la azotea roja a la vereda) ocupa la mitad izquierda a toda la altura, con su proporción exacta, y a la derecha va la dirección en grande ("Av. República y Martín Carrión", "La Pradera · Edificio Presidente, pisos 10 y 11" y "Desliza para llegar a la puerta"); en el teléfono el edificio va arriba a todo el ancho y la dirección debajo. (2) Acercamiento continuo hacia la entrada, **como si uno caminara hacia la puerta**: la foto de la puerta está colocada dentro de la foto del edificio, en el lugar exacto de la entrada, así que crecen juntas y la puerta va ganando nitidez hasta llenar el marco (letrero ROOFTOP, puertas y piso). No hay una imagen que aparezca encima de otra. (3) La imagen se reduce a un arco a la izquierda (en el teléfono, arriba) y aparece la información: dirección, dónde subir, horario, reservas y los botones "Abrir en Google Maps" y "Llamar al local". Los datos de la información no cambiaron.
 - **Por qué así:** se pidió ver el edificio completo, sin espacios vacíos a los lados de la imagen, que el zoom muestre toda la entrada (no solo el logo), una transición más lenta y fluida, y que al acercarse la foto de la puerta no "se sobreponga" sino que se sienta como avanzar hacia ella. El final (paso 3) se aprobó y no se tocó.
@@ -52,6 +53,40 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - **Movimiento reducido:** sin animación; se ven la foto de la entrada y la información lado a lado.
 - **Archivos:** `src/components/secciones/Visita.tsx` y `src/styles/sitio.css` (bloque `.llegar-*`, debajo de "Visita"). No se tocó ninguna otra sección.
 - **Verificado:** a 1440×900, en la parada 1 el edificio mide 666×832 px, empieza bajo la barra (y 68) y la dirección ocupa el resto, sin espacios vacíos; recorrido cuadro a cuadro, a ×2,3 la puerta empieza a aparecer, a ×4,9 se ve la entrada con su entorno (el letrero ZETA y la fachada) y a ×7 la puerta llena el marco; en el relevo, la puerta ampliada y la capa final miden y se ubican igual (666×1050 px, en −109), y lo mismo en el teléfono (390×615, en −64); en la 3 el marco mide 576×702 px a la izquierda, en arco, con la información a la derecha. A 390×844, el edificio mide 390×487 a todo el ancho, con la dirección debajo; al final, el arco muestra el letrero ROOFTOP y la información termina en 727 px, por encima de la barra de abajo, sin desplazamiento horizontal.
+=======
+### 2026-12-05 · Unión con la barra nueva de la carta
+- Se juntaron los cuatro arreglos de la carta de abajo con "Barra de la carta igual a la cabecera del inicio". Las pestañas de las partes quedan en `.menu-partes` (la barra nueva) y conservan `onClick={() => elegirParte(g)}`.
+- **Verificado de nuevo con la barra nueva** (81 px en el móvil al bajar, 113 px en escritorio): la franja queda a 32 px de la barra; todos los saltos, Cerveza incluida, dejan el título a 12-14 px; 56 toques sin fallos de resaltado; Cerveza visible y activa al final. Las medidas en píxeles de las entradas de abajo son de antes de la barra nueva.
+
+### 2026-12-05 · Carta: al tocar una pestaña o un botón, el título queda justo bajo la barra
+- **Qué:** al tocar "Tequila" la carta empieza en Tequila: el título queda a 12 px de la barra. Antes quedaba unos 70 px más abajo y se veía el final de la sección anterior.
+- **Por qué:** el `scroll-padding-top` de `html` en `sitio.css` (para la cabecera de la página principal) también actuaba en la carta y se sumaba al `scroll-margin-top`. Además, en las pestañas, el título va dentro de la hoja con 56 px de padding (24 en el móvil). Y las secciones aún no reveladas estaban desplazadas 18 px por la animación, por lo que Champagne y Whisky quedaban tapadas por la barra.
+- **Cómo:** `Carta.tsx` pone en `html` un `scroll-padding-top` igual a la altura real de la barra y lo quita al salir de la carta. `.menu-seccion` tiene `scroll-margin-top: 12px`. `.menu-grupo` tiene `-44px` (en el móvil `-12px`), que descuenta el padding de la hoja. La animación de entrada mueve el contenido de la sección (`.menu-seccion > *`), no la sección. Esto reemplaza el `scroll-margin-top` con `--alto-barra` de la fase 2.
+- **Espacio al final:** para que "Cerveza" (la última) también suba hasta la barra, `ajustarEspacioFinal` en `Carta.tsx` añade al padding de abajo de `.menu-fin` lo que falte. Se recalcula cuando cambia la barra, el contenido o la ventana. Mide con `offsetTop`, porque la animación de entrada (scale 0.98) falsea `getBoundingClientRect`.
+- **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css`.
+- **Verificado a 390×844, 1440×900 y 1440×1200:** con las 3 pestañas, los 25 botones (Cerveza incluida) y saltos desde arriba del todo (cuando la barra se achica durante el salto), el título queda a 12-14 px de la barra. El resaltado sigue sin fallos (56 toques) y Cerveza sigue apareciendo y marcándose al llegar al final.
+
+### 2026-12-05 · Carta: al tocar una pestaña o un botón se ilumina el tocado, no el anterior
+- **Qué:** al tocar Cocina / Cócteles / Licores o un botón de sección, se ilumina al instante lo que tocaste (y la fila de botones cambia a esa parte). Antes seguía iluminado el anterior y, mientras la página bajaba, se iban iluminando las secciones por las que pasaba.
+- **Por qué:** el resaltado solo lo decidían los detectores de la franja de la pantalla, que cambian según lo que pasa por ella durante el desplazamiento. En el móvil, "Aromática" y "Aguardiente" (secciones cortas) terminaban además marcando la sección siguiente.
+- **Cómo:** `elegirParte` y `elegirSeccion` marcan lo tocado y fijan el resaltado (`fijado`) hasta 150 ms después del último movimiento (o 1 s si la página no se mueve). Mientras está fijado, los detectores y la regla de "final de página" no cambian nada. Al desplazarse con el dedo o la rueda, todo funciona como antes.
+- **Archivos:** `src/pages/Carta.tsx`.
+- **Verificado a 390×844 y 1440×900:** 56 toques (6 pestañas y los 25 botones en los dos sentidos): lo tocado se ilumina a los 0,25 s, durante el salto y al final, sin ningún fallo. Después, al subir con la rueda, el resaltado vuelve a seguir la página (Cerveza → Ron / Whisky).
+
+### 2026-12-05 · Carta: la sección "Cerveza" no aparecía
+- **Qué:** "Cerveza" se veía en blanco en escritorio. Ahora aparece y su botón se marca al llegar al final de la carta.
+- **Por qué:** cada sección empieza con `opacity: 0` y se revelaba solo al cruzar la franja del 25-40 % de la pantalla. Cerveza es la última y es corta: en 1440×900 su borde de arriba no sube más allá del 45 %, así que nunca se revelaba y el botón activo se quedaba en "Cognac".
+- **Cómo:** en `Carta.tsx` hay dos detectores. Uno revela cada sección en cuanto asoma por abajo (`rootMargin: 0 0 -10% 0`). El otro sigue usando la franja de arriba para el botón activo. Al llegar al final de la página (`estaAlFinal()`), la última sección queda activa y la franja no la cambia.
+- **Archivos:** `src/pages/Carta.tsx`.
+- **Verificado a 390×844, 1440×900 y 1440×1200:** al bajar hasta el final, Cerveza se ve y está activa; ninguna sección queda oculta; al subir 1800 px, el botón activo vuelve a cambiar (Vodka o Ron); al tocar "Licores" y luego "Cerveza", queda activa.
+
+### 2026-12-05 · Carta: la franja vertical ya no queda pegada a la barra
+- **Qué:** al bajar, el texto vertical de la franja (Cocina, Cócteles, Licores) se detiene siempre a 32 px bajo la barra de pestañas.
+- **Por qué:** la franja usaba un `top` fijo (150 px en escritorio, 160 px en el móvil), pero la barra mide 176 px en escritorio y 101 px en el móvil al bajar. En escritorio el texto quedaba a 2 px de la barra.
+- **Cómo:** `.menu-franja span` usa `top: calc(var(--alto-barra) + 4px)`; con los 28 px de padding, el texto queda a 32 px. `--alto-barra` es la altura real de la barra, que ya mide `Carta.tsx`. Se quitó el `top: 160px` del móvil.
+- **Archivos:** `src/styles/carta.css`.
+- **Verificado a 390 px y a 1440 px:** en las tres partes, el texto empieza 32 px bajo la barra (101 → 133 px en el móvil, 176 → 208 px en escritorio).
+>>>>>>> 700077eb0194defe57bd9f67b5ac77914dc173f0
 
 ### 2026-12-05 · Barra de la carta igual a la cabecera del inicio
 - **Qué:** la marca de la barra de `/carta` ahora es la misma que la del inicio: logo a la izquierda y, al lado, "EXCÉNTRICO" con "Rooftop · Est. 2025" debajo (clases `.brand*` de `sitio.css`). Antes el logo, el nombre y "Rooftop" iban apilados.
