@@ -40,6 +40,12 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Barra de la carta igual a la cabecera del inicio
+- **Qué:** la marca de la barra de `/carta` ahora es la misma que la del inicio: logo a la izquierda y, al lado, "EXCÉNTRICO" con "Rooftop · Est. 2025" debajo (clases `.brand*` de `sitio.css`). Antes el logo, el nombre y "Rooftop" iban apilados.
+- **Por qué:** la barra se veía muy alta y no coincidía con la del inicio.
+- **Resultado (móvil, 390 px):** la barra pasa de 176 a 153 px; la fila de la marca mide 52 px. Con número de mesa, "Mesa 12" queda a la derecha en la misma fila.
+- **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css` (se borraron las reglas `.menu-marca-*` que ya no se usan).
+
 ### 2026-12-05 · Arreglo: se puede volver a la portada con el encaje por pantallas
 - **Bug (desde `7b58d27`):** al subir, la página rebotaba y no llegaba a la portada; `window.scrollTo(0,0)` terminaba en `#visita`.
 - **Causa:** el contenedor externo de la portada usaba `overflow-x-hidden`. Eso fuerza `overflow-y: auto`, convierte ese div en un contenedor de desplazamiento propio y saca del encaje del documento a sus hijos (la pantalla de la ilustración y `.portada-texto`).
