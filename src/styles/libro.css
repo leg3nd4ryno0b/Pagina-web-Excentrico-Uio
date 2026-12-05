@@ -10,6 +10,9 @@
   --papel: #f3ece0;
   --tinta: #1a1418;
   --vino: #5a1520;
+  --tapa: #151215;
+  --oro-mate: #b4975a; /* dorado estampado, sin brillo */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .07 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position: relative;
   width: calc(var(--pw) * 2);
   height: var(--ph);
@@ -18,7 +21,7 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.libro-escena:focus-visible .tapa-frente { box-shadow: 0 0 0 2px var(--oro), 0 30px 60px rgba(0, 0, 0, 0.55); }
+.libro-escena:focus-visible .contratapa { box-shadow: 0 0 0 2px var(--oro), 0 30px 60px rgba(0, 0, 0, 0.55); }
 
 .libro {
   position: relative;
@@ -32,10 +35,17 @@
 .estado-abierto .libro,
 .estado-entrando .libro { transform: translateX(0) rotateX(4deg); }
 
-/* Piezas: todas apoyadas en la mitad derecha y con bisagra en el lomo */
-.pagina, .hoja, .tapa {
+/* Piezas: todas apoyadas en la mitad derecha y con bisagra en el lomo.
+   La tapa y la contratapa son algo más grandes que las hojas, como un libro de tapa dura. */
+.contratapa, .pagina, .hoja, .tapa {
   position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
   transform-style: preserve-3d; transform-origin: left center;
+}
+.pagina, .hoja { top: 2.6%; height: 94.8%; width: 48.4%; }
+.contratapa {
+  transform: translateZ(-1px); border-radius: 0 6px 6px 0;
+  background: var(--grano), var(--tapa);
+  box-shadow: inset 6px 0 10px rgba(0, 0, 0, 0.6), 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 .cara { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 0 6px 6px 0; overflow: hidden; }
 .cara.dorso { transform: rotateY(180deg); border-radius: 6px 0 0 6px; }
@@ -48,7 +58,7 @@
   color: var(--tinta);
 }
 .hoja .cara.dorso { background: linear-gradient(270deg, rgba(60, 40, 20, 0.22) 0%, rgba(60, 40, 20, 0) 12%), var(--papel); }
-.pagina { border-radius: 0 6px 6px 0; transform: translateZ(0); box-shadow: 3px 0 0 #e6ddcd, 6px 1px 0 #d9cfbd, 0 30px 60px rgba(0, 0, 0, 0.5); }
+.pagina { border-radius: 0 4px 4px 0; transform: translateZ(0); box-shadow: 2px 0 0 #e6ddcd, 4px 1px 0 #d9cfbd; }
 
 .hoja-1 { transform: translateZ(3px); }
 .hoja-2 { transform: translateZ(2px); }
@@ -61,36 +71,41 @@
 .estado-entrando .tapa { transform: rotateY(-178deg) translateZ(4px); }
 
 .tapa-frente {
-  background:
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px),
-    radial-gradient(ellipse at 35% 22%, #2b2328 0%, #141014 58%, #0b090b 100%);
-  box-shadow: inset 7px 0 12px rgba(0, 0, 0, 0.7), 0 30px 60px rgba(0, 0, 0, 0.55);
+  background: var(--grano), var(--tapa);
+  box-shadow: inset 7px 0 12px rgba(0, 0, 0, 0.6);
   color: #f5efe6;
   display: flex; flex-direction: column; align-items: center;
 }
-.tapa-dorso { background: radial-gradient(ellipse at 60% 30%, #6a1a26 0%, #3d0d15 70%); display: grid; place-items: center; }
+.tapa-dorso {
+  background: var(--grano), var(--tapa); box-shadow: inset -7px 0 12px rgba(0, 0, 0, 0.6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%;
+}
 .tapa-filete {
-  position: absolute; inset: 7%; border: 1px solid rgba(212, 175, 55, 0.75);
-  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(212, 175, 55, 0.35);
+  position: absolute; inset: 7%; border: 1px solid var(--oro-mate); opacity: 0.8;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(180, 151, 90, 0.4);
 }
 .tapa-arco {
   position: absolute; top: 16%; left: 50%; width: 42%; aspect-ratio: 3 / 4; transform: translateX(-50%);
-  border: 1.5px solid var(--oro); border-bottom: 0; border-radius: 999px 999px 0 0;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35), inset 0 0 10px rgba(212, 175, 55, 0.25);
+  border: 1.5px solid var(--oro-mate); border-bottom: 0; border-radius: 999px 999px 0 0;
+}
+.tapa-logo {
+  position: absolute; top: 26%; left: 50%; height: 23%; transform: translateX(-50%);
+  color: var(--oro-mate);
 }
 .tapa-nombre {
   position: absolute; top: 66%; width: 100%; text-align: center;
   font-size: calc(var(--pw) * 0.082); letter-spacing: 0.24em; text-transform: uppercase; margin-right: -0.24em;
 }
 .tapa-sub {
-  position: absolute; top: 74%; width: 100%; text-align: center; color: var(--oro);
+  position: absolute; top: 74%; width: 100%; text-align: center; color: var(--oro-mate);
   font-size: calc(var(--pw) * 0.034); letter-spacing: 0.32em; text-transform: uppercase;
 }
 .tapa-carta {
   position: absolute; bottom: 11%; width: 100%; text-align: center; color: rgba(245, 239, 230, 0.7);
   font-size: calc(var(--pw) * 0.036); letter-spacing: 0.4em; text-transform: uppercase; font-style: italic;
 }
-.tapa-dorso-texto { color: var(--oro); font-style: italic; font-size: calc(var(--pw) * 0.08); }
+.tapa-dorso-logo { height: 22%; color: var(--oro-mate); }
+.tapa-dorso-texto { color: var(--oro-mate); font-style: italic; font-size: calc(var(--pw) * 0.07); letter-spacing: 0.04em; }
 
 /* Contenido de las páginas */
 .cara.frente.indice, .hoja .cara.frente, .pagina-final { padding: 12% 11%; display: flex; flex-direction: column; }
@@ -118,7 +133,9 @@
 .pagina-marca { text-transform: uppercase; letter-spacing: 0.3em; font-size: calc(var(--pw) * 0.05); margin-right: -0.3em; }
 .pagina-arco {
   width: 34%; aspect-ratio: 3 / 4; margin: 10% 0; border: 1.5px solid var(--oro-tinta); border-bottom: 0; border-radius: 999px 999px 0 0;
+  display: grid; place-items: end center; padding-bottom: 12%;
 }
+.pagina-logo { height: 62%; color: var(--tinta); }
 .pagina-lema { font-size: calc(var(--pw) * 0.058); line-height: 1.45; }
 .pagina-lema em { color: var(--vino); }
 

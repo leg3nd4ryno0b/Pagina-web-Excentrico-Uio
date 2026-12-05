@@ -12,8 +12,10 @@ import Shows from "@/components/secciones/Shows";
 import Reserva from "@/components/secciones/Reserva";
 import Cierre from "@/components/secciones/Cierre";
 import { restaurante } from "@/data/restaurante";
+import { useMovimientoPagina } from "@/lib/movimiento";
 
 export default function Inicio() {
+  useMovimientoPagina();
   useEffect(() => {
     document.title = "Excéntrico UIO · Rooftop, restaurante y piano bar en La Pradera, Quito";
   }, []);

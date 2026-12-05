@@ -11,6 +11,33 @@ const enlaces = [
 
 export default function Cabecera() {
   const [abierto, setAbierto] = useState(false);
+  const [compacta, setCompacta] = useState(false);
+  const [activa, setActiva] = useState("");
+
+  // Se compacta al bajar
+  useEffect(() => {
+    const alDesplazar = () => setCompacta(window.scrollY > 40);
+    alDesplazar();
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    return () => window.removeEventListener("scroll", alDesplazar);
+  }, []);
+
+  // Marca en el menú la sección que se está viendo
+  useEffect(() => {
+    const ids = enlaces.filter((e) => !e.ruta).map((e) => e.href.slice(1));
+    const secciones = ids.map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s);
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (e.isIntersecting) setActiva("#" + e.target.id);
+          else setActiva((a) => (a === "#" + e.target.id ? "" : a));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    secciones.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
@@ -19,11 +46,14 @@ export default function Cabecera() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={"site-header" + (compacta ? " compacta" : "")}>
       <div className="wrap">
         <a className="brand" href="#inicio" aria-label="Excéntrico UIO, inicio">
-          <span className="brand-word">Excéntrico</span>
-          <span className="brand-sub">Rooftop · Est. 2025</span>
+          <span className="logo-e brand-logo" aria-hidden="true" />
+          <span className="brand-texto">
+            <span className="brand-word">Excéntrico</span>
+            <span className="brand-sub">Rooftop · Est. 2025</span>
+          </span>
         </a>
         <button
           className="menu-toggle"
@@ -40,7 +70,7 @@ export default function Cabecera() {
               {e.ruta ? (
                 <Link className="link-draw" to={e.href}>{e.texto}</Link>
               ) : (
-                <a className="link-draw" href={e.href}>{e.texto}</a>
+                <a className="link-draw" href={e.href} aria-current={activa === e.href ? "location" : undefined}>{e.texto}</a>
               )}
             </li>
           ))}

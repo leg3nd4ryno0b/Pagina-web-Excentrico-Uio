@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
-// Libro de la carta hecho a medida con la estética de Excéntrico (tapa negra con el logotipo y filetes dorados).
+// Libro de la carta hecho a medida con la estética de Excéntrico (tapa negra mate con el logo y filetes dorados).
 // - Al pasar el mouse (o al primer toque en el teléfono) la tapa se abre y el índice aparece escrito en la página.
 // - Solo un clic en el libro abierto entra a la carta: pasan las hojas una por una, el libro se acerca y se entra.
 
@@ -68,10 +68,11 @@ export default function LibroCarta() {
         onKeyDown={alTeclear}
       >
         <div className="libro">
+          <div className="contratapa" aria-hidden="true" />
           {/* Página fija de la derecha: lo último que se ve antes de entrar */}
           <div className="pagina pagina-final">
             <p className="pagina-marca">Excéntrico</p>
-            <span className="pagina-arco" aria-hidden="true" />
+            <span className="pagina-arco" aria-hidden="true"><span className="logo-e pagina-logo" /></span>
             <p className="pagina-lema">
               Sé audaz.<br />Sé diferente.<br /><em>Sé Excéntrico.</em>
             </p>
@@ -110,12 +111,14 @@ export default function LibroCarta() {
             <div className="cara frente tapa-frente">
               <span className="tapa-filete" aria-hidden="true" />
               <span className="tapa-arco" aria-hidden="true" />
+              <span className="logo-e tapa-logo" aria-hidden="true" />
               <p className="tapa-nombre">Excéntrico</p>
               <p className="tapa-sub">Rooftop · Est. 2025</p>
               <p className="tapa-carta">La carta</p>
             </div>
             <div className="cara dorso tapa-dorso">
               <span className="tapa-filete" aria-hidden="true" />
+              <span className="logo-e tapa-dorso-logo" aria-hidden="true" />
               <p className="tapa-dorso-texto">Bienvenidos</p>
             </div>
           </div>

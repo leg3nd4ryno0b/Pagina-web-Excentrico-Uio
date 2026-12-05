@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import Foto from "@/components/Foto";
-import { pantalla } from "@/lib/utils";
 
 // Momento aprobado por la clienta: los arcos se abren una vez sobre las esculturas
 // cuando la sección entra en pantalla. Con movimiento reducido, las fotos se ven completas.
@@ -27,7 +26,7 @@ export default function Esculturas() {
   }, []);
 
   return (
-    <section className="statues" id="esculturas" style={pantalla}>
+    <section className="statues" id="esculturas">
       <div className="wrap statues-grid">
         <div>
           <p className="eyebrow">Las figuras de la casa</p>
