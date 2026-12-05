@@ -40,6 +40,35 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Carta: al tocar una pestaña o un botón, el título queda justo bajo la barra
+- **Qué:** al tocar "Tequila" la carta empieza en Tequila: el título queda a 12 px de la barra. Antes quedaba unos 70 px más abajo y se veía el final de la sección anterior.
+- **Por qué:** el `scroll-padding-top` de `html` en `sitio.css` (para la cabecera de la página principal) también actuaba en la carta y se sumaba al `scroll-margin-top`. Además, en las pestañas, el título va dentro de la hoja con 56 px de padding (24 en el móvil). Y las secciones aún no reveladas estaban desplazadas 18 px por la animación, por lo que Champagne y Whisky quedaban tapadas por la barra.
+- **Cómo:** `Carta.tsx` pone en `html` un `scroll-padding-top` igual a la altura real de la barra y lo quita al salir de la carta. `.menu-seccion` tiene `scroll-margin-top: 12px`. `.menu-grupo` tiene `-44px` (en el móvil `-12px`), que descuenta el padding de la hoja. La animación de entrada mueve el contenido de la sección (`.menu-seccion > *`), no la sección. Esto reemplaza el `scroll-margin-top` con `--alto-barra` de la fase 2.
+- **Espacio al final:** para que "Cerveza" (la última) también suba hasta la barra, `ajustarEspacioFinal` en `Carta.tsx` añade al padding de abajo de `.menu-fin` lo que falte. Se recalcula cuando cambia la barra, el contenido o la ventana. Mide con `offsetTop`, porque la animación de entrada (scale 0.98) falsea `getBoundingClientRect`.
+- **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css`.
+- **Verificado a 390×844, 1440×900 y 1440×1200:** con las 3 pestañas, los 25 botones (Cerveza incluida) y saltos desde arriba del todo (cuando la barra se achica durante el salto), el título queda a 12-14 px de la barra. El resaltado sigue sin fallos (56 toques) y Cerveza sigue apareciendo y marcándose al llegar al final.
+
+### 2026-12-05 · Carta: al tocar una pestaña o un botón se ilumina el tocado, no el anterior
+- **Qué:** al tocar Cocina / Cócteles / Licores o un botón de sección, se ilumina al instante lo que tocaste (y la fila de botones cambia a esa parte). Antes seguía iluminado el anterior y, mientras la página bajaba, se iban iluminando las secciones por las que pasaba.
+- **Por qué:** el resaltado solo lo decidían los detectores de la franja de la pantalla, que cambian según lo que pasa por ella durante el desplazamiento. En el móvil, "Aromática" y "Aguardiente" (secciones cortas) terminaban además marcando la sección siguiente.
+- **Cómo:** `elegirParte` y `elegirSeccion` marcan lo tocado y fijan el resaltado (`fijado`) hasta 150 ms después del último movimiento (o 1 s si la página no se mueve). Mientras está fijado, los detectores y la regla de "final de página" no cambian nada. Al desplazarse con el dedo o la rueda, todo funciona como antes.
+- **Archivos:** `src/pages/Carta.tsx`.
+- **Verificado a 390×844 y 1440×900:** 56 toques (6 pestañas y los 25 botones en los dos sentidos): lo tocado se ilumina a los 0,25 s, durante el salto y al final, sin ningún fallo. Después, al subir con la rueda, el resaltado vuelve a seguir la página (Cerveza → Ron / Whisky).
+
+### 2026-12-05 · Carta: la sección "Cerveza" no aparecía
+- **Qué:** "Cerveza" se veía en blanco en escritorio. Ahora aparece y su botón se marca al llegar al final de la carta.
+- **Por qué:** cada sección empieza con `opacity: 0` y se revelaba solo al cruzar la franja del 25-40 % de la pantalla. Cerveza es la última y es corta: en 1440×900 su borde de arriba no sube más allá del 45 %, así que nunca se revelaba y el botón activo se quedaba en "Cognac".
+- **Cómo:** en `Carta.tsx` hay dos detectores. Uno revela cada sección en cuanto asoma por abajo (`rootMargin: 0 0 -10% 0`). El otro sigue usando la franja de arriba para el botón activo. Al llegar al final de la página (`estaAlFinal()`), la última sección queda activa y la franja no la cambia.
+- **Archivos:** `src/pages/Carta.tsx`.
+- **Verificado a 390×844, 1440×900 y 1440×1200:** al bajar hasta el final, Cerveza se ve y está activa; ninguna sección queda oculta; al subir 1800 px, el botón activo vuelve a cambiar (Vodka o Ron); al tocar "Licores" y luego "Cerveza", queda activa.
+
+### 2026-12-05 · Carta: la franja vertical ya no queda pegada a la barra
+- **Qué:** al bajar, el texto vertical de la franja (Cocina, Cócteles, Licores) se detiene siempre a 32 px bajo la barra de pestañas.
+- **Por qué:** la franja usaba un `top` fijo (150 px en escritorio, 160 px en el móvil), pero la barra mide 176 px en escritorio y 101 px en el móvil al bajar. En escritorio el texto quedaba a 2 px de la barra.
+- **Cómo:** `.menu-franja span` usa `top: calc(var(--alto-barra) + 4px)`; con los 28 px de padding, el texto queda a 32 px. `--alto-barra` es la altura real de la barra, que ya mide `Carta.tsx`. Se quitó el `top: 160px` del móvil.
+- **Archivos:** `src/styles/carta.css`.
+- **Verificado a 390 px y a 1440 px:** en las tres partes, el texto empieza 32 px bajo la barra (101 → 133 px en el móvil, 176 → 208 px en escritorio).
+
 ### 2026-12-04 · Revisión de diseño, fase 2: carta
 - **Saltos dentro de la carta:** cada parte y sección se detiene justo bajo la barra fija. `scroll-margin-top` toma la altura real de `.menu-barra`, que se mide con `ResizeObserver` en la variable `--alto-barra`.
 - **Bienvenida compacta en el móvil:** logo de 48 px y un solo párrafo; "Rooftop" oculto y el título solo para lectores de pantalla. Al bajar, en el móvil se oculta la fila del logo y la mesa, y la barra queda en unos 100 px.
