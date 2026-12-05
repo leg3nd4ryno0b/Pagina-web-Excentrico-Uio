@@ -40,6 +40,15 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Arreglo: se puede volver a la portada con el encaje por pantallas
+- **Bug (desde `7b58d27`):** al subir, la página rebotaba y no llegaba a la portada; `window.scrollTo(0,0)` terminaba en `#visita`.
+- **Causa:** el contenedor externo de la portada usaba `overflow-x-hidden`. Eso fuerza `overflow-y: auto`, convierte ese div en un contenedor de desplazamiento propio y saca del encaje del documento a sus hijos (la pantalla de la ilustración y `.portada-texto`).
+- **Cambio:** `overflow-x-hidden` → `overflow-x-clip` en `src/components/ui/scroll-expansion-hero.tsx`. `clip` recorta igual (los títulos que se deslizan no generan desplazamiento horizontal), pero no crea un contenedor de desplazamiento. No se tocó nada más de la portada.
+- **Revisado:** se buscaron otros `overflow: hidden` que envuelvan secciones del inicio. `#carta` (`fondo-carta.css`) es en sí misma una sección y no envuelve otros puntos de encaje, así que no es el mismo caso. Los demás (`.btn`, `.photo`, botones de redes, chat, libro) son elementos internos.
+- **Verificado:** en escritorio (1440×900), subiendo desde `#horarios`: 2700 → 1800 → 900 → 0, y al seguir subiendo la portada se cierra en el arco. `scrollTo(0,0)` deja `scrollY = 0`. En el móvil (390×844): 2532 → 1688 → 844 → 0, `scrollTo(0,0)` = 0 y sin desplazamiento horizontal (`scrollWidth` 390 = `innerWidth`). Con `overflow-x-hidden` vuelve a fallar (se queda en 1800), lo que confirma la causa.
+- **Pendiente menor (no es de este arreglo):** en escritorio queda 1,5 px de desplazamiento horizontal (`scrollWidth` 1441 con ventana de 1440) que ya existía antes.
+- **Nota para pruebas:** la rueda simulada por herramientas (un solo salto "de precisión" de 300 px) rebota con cualquier encaje obligatorio, porque Chrome lo devuelve a la sección más cercana. Para probar, usa `scrollBy` o una rueda real.
+
 ### 2026-12-05 · Inicio por pantallas con encaje al desplazarse
 - **Qué:** en la página de inicio cada sección ocupa una pantalla y, al desplazarse, la página se detiene en la siguiente (`scroll-snap-type: y mandatory` con `scroll-snap-stop: always`). Se activa con la clase `encaje` en `<html>`, que pone `Inicio.tsx`, así que la carta (`/carta`) se recorre libre. La portada mantiene su efecto: primero se expande y luego empieza el encaje.
 - **Por qué:** se pidió que cada vista salga completa en una pantalla, sin tener que desplazarse dentro de ella.

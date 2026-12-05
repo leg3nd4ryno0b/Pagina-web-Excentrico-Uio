@@ -148,7 +148,7 @@ export default function ScrollExpandMedia({
   const radio = `${Math.max(radioArco, 6)}px ${Math.max(radioArco, 6)}px 6px 6px`;
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       <section className="relative flex min-h-[100dvh] flex-col items-center justify-start">
         <div className="relative flex min-h-[100dvh] w-full flex-col items-center">
           <motion.div
