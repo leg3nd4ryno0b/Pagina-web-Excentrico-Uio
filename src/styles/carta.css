@@ -176,7 +176,16 @@
   .menu-hoja { padding: 40px 16px 36px; }
   .menu-franja span { font-size: 12px; letter-spacing: 0.45em; top: 160px; }
   .menu-indice { gap: 0; justify-content: space-between; }
-  .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; }
+  .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; min-height: 36px; }
+  /* Barra compacta en el teléfono: marca más pequeña y filas más justas */
+  .menu-barra-fila { padding: 8px var(--gutter) 0; }
+  .menu-barra .brand { gap: 9px; }
+  .menu-barra .brand-logo { height: 26px; }
+  .menu-barra .brand-word { font-size: 17px; }
+  .menu-barra .brand-sub { font-size: 8px; margin-top: 4px; }
+  .menu-mesa { font-size: 12px; padding: 4px 12px; }
+  .menu-chips { padding-top: 4px; padding-bottom: 8px; }
+  .menu-chips a { min-height: 32px; padding: 0 12px; font-size: 13px; }
   .menu-plato { padding: 24px 6px 26px; }
   .menu-plato h3 { font-size: 17px; letter-spacing: 0.18em; }
   .menu-papel h3 { letter-spacing: 0.16em; }

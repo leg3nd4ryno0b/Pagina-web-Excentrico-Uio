@@ -43,7 +43,8 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 ### 2026-12-05 · Barra de la carta igual a la cabecera del inicio
 - **Qué:** la marca de la barra de `/carta` ahora es la misma que la del inicio: logo a la izquierda y, al lado, "EXCÉNTRICO" con "Rooftop · Est. 2025" debajo (clases `.brand*` de `sitio.css`). Antes el logo, el nombre y "Rooftop" iban apilados.
 - **Por qué:** la barra se veía muy alta y no coincidía con la del inicio.
-- **Resultado (móvil, 390 px):** la barra pasa de 176 a 153 px; la fila de la marca mide 52 px. Con número de mesa, "Mesa 12" queda a la derecha en la misma fila.
+- **Compactada en el teléfono (≤ 640 px):** marca más pequeña (logo de 26 px, nombre de 17 px), pestañas de 36 px de alto y botones de sección de 32 px, con menos relleno entre filas. Con número de mesa, "Mesa 12" queda a la derecha en la misma fila.
+- **Resultado (móvil, 390 px):** la barra pasa de 176 a **118 px** (marca 37 + pestañas 36 + botones 44); al bajar se oculta la fila de la marca, como antes.
 - **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css` (se borraron las reglas `.menu-marca-*` que ya no se usan).
 
 ### 2026-12-05 · Arreglo: se puede volver a la portada con el encaje por pantallas
