@@ -73,8 +73,8 @@ export default function ScrollExpandMedia({
     const seguir = () => {
       const actual = progresoRef.current;
       const resto = objetivo.valor - actual;
-      // Se acerca un 7 % de lo que falta por cuadro: arranque suave y llegada lenta.
-      const siguiente = Math.abs(resto) < 0.002 ? objetivo.valor : actual + resto * 0.07;
+      // Se acerca un 15 % de lo que falta por cuadro: sigue a la rueda de cerca, con llegada suave.
+      const siguiente = Math.abs(resto) < 0.002 ? objetivo.valor : actual + resto * 0.15;
       pintar(siguiente);
       cuadro = siguiente === objetivo.valor ? 0 : requestAnimationFrame(seguir);
     };
@@ -99,9 +99,9 @@ export default function ScrollExpandMedia({
         e.preventDefault();
       } else if (!expandido.current) {
         e.preventDefault();
-        // ≈ 9 vueltas de rueda para abrir (antes 4): más calma.
+        // ≈ 4 vueltas de rueda para abrir.
         const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
-        aplicar(objetivo.valor + delta * 0.0011);
+        aplicar(objetivo.valor + delta * 0.0025);
       }
     };
     const onTouchStart = (e: TouchEvent) => {

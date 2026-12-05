@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 // Desplazamiento "sereno" del inicio en computadora (mouse o trackpad):
 // - Cada gesto de rueda lleva a la siguiente parada (cada sección y el texto de la portada)
-//   con un movimiento lento y suave (1 a 1,7 s según la distancia), en lugar del salto rápido del navegador.
+//   con un movimiento ágil (0,55 a 0,85 s según la distancia) que responde al instante y frena al llegar.
 // - Al llegar, la página se queda quieta: el mismo gesto (la inercia del trackpad o varias vueltas seguidas)
 //   no la hace seguir. Hay que hacer un gesto nuevo (una pausa de la rueda) para avanzar otra vez.
 // - Las flechas, Av Pág / Re Pág, el espacio y los enlaces internos (#reservar...) usan el mismo movimiento.
@@ -15,13 +15,13 @@ const PARADAS = [
 ].join(", ");
 
 const UMBRAL_GESTO = 40; // px de rueda acumulados para decidir que el usuario quiere avanzar
-const PAUSA_NUEVO_GESTO = 220; // ms sin rueda que separan un gesto del siguiente
-const QUIETUD_MINIMA = 450; // ms que la página se queda quieta tras llegar, como mínimo
+const PAUSA_NUEVO_GESTO = 120; // ms sin rueda que separan un gesto del siguiente (filtra la inercia del trackpad)
+const QUIETUD_MINIMA = 150; // ms que la página se queda quieta tras llegar, como mínimo
 const TECLAS_BAJAR = ["ArrowDown", "PageDown", " ", "Spacebar"];
 const TECLAS_SUBIR = ["ArrowUp", "PageUp"];
 
-// Arranque y llegada suaves (sin rebote): sobrio.
-const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// Responde al instante y frena al llegar (sin rebote): se siente fluido y no "pesado" al arrancar.
+const suave = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function useDesplazamientoSereno() {
   useEffect(() => {
@@ -33,6 +33,7 @@ export function useDesplazamientoSereno() {
     html.classList.add("sereno");
 
     let animando = false;
+    let direccionActual: 1 | -1 = 1;
     let cuadro = 0;
     let bloqueado = false;
     let finUltimo = 0;
@@ -54,7 +55,8 @@ export function useDesplazamientoSereno() {
       const inicio = window.scrollY;
       const distancia = destino - inicio;
       if (Math.abs(distancia) < 2) return;
-      const duracion = Math.min(1700, Math.max(1000, 700 + Math.abs(distancia) * 0.55));
+      const duracion = Math.min(850, Math.max(550, 450 + Math.abs(distancia) * 0.25));
+      direccionActual = distancia > 0 ? 1 : -1;
       const t0 = performance.now();
       animando = true;
       const paso = (ahora: number) => {
@@ -105,7 +107,12 @@ export function useDesplazamientoSereno() {
         return;
       }
       e.preventDefault();
-      if (animando) return;
+      if (animando) {
+        // Cambio de dirección a mitad de camino: vuelve de inmediato hacia la parada anterior.
+        const dir = e.deltaY > 0 ? 1 : -1;
+        if (dir !== direccionActual && Math.abs(e.deltaY) >= UMBRAL_GESTO) avanzar(dir);
+        return;
+      }
       // Tras llegar, solo un gesto nuevo (después de una pausa) puede volver a mover la página.
       if (bloqueado) {
         if (pausa < PAUSA_NUEVO_GESTO || ahora - finUltimo < QUIETUD_MINIMA) return;

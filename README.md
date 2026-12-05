@@ -40,6 +40,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Desplazamiento más ágil (escritorio) y portada más rápida
+- **Qué:** se aceleró el "desplazamiento sereno", que se sentía lento, poco fluido y costaba subir y bajar.
+  - **Paso entre pantallas:** dura de 0,55 a 0,85 s (antes de 1 a 1,7 s) y responde al instante con una llegada suave (`1 − (1 − t)³`); antes arrancaba despacio (curva en S).
+  - **Tras llegar:** la página queda quieta 150 ms como mínimo (antes 450) y un gesto nuevo se reconoce tras 120 ms sin rueda (antes 220). La inercia del trackpad sigue sin hacer saltar más de una pantalla.
+  - **Cambio de dirección:** si giras la rueda al revés a mitad de un paso, la página vuelve de inmediato (antes se ignoraba).
+  - **Portada:** se abre con unas 4 vueltas de rueda (antes 9) y sigue a la rueda más de cerca (15 % de lo que falta por cuadro, antes 7 %).
+- **Por qué:** se pidió un desplazamiento más fluido y menos lento al subir y bajar. Reemplaza los tiempos de la entrada "Desplazamiento sereno"; la idea (una pantalla por gesto) no cambia.
+- **Archivos:** `src/lib/desplazamientoSereno.ts` (constantes `PAUSA_NUEVO_GESTO`, `QUIETUD_MINIMA`, curva `suave`, duración en `ir` y cambio de dirección en `alGirar`), `src/components/ui/scroll-expansion-hero.tsx` (factor de la rueda y del seguimiento).
+- **Verificado a 1280×720 con eventos de rueda simulados:** una vuelta lleva de 0 a 720 en 590 ms y de 720 a 1440 en 601 ms; una inercia de trackpad de 70 eventos avanza una sola pantalla (1440 → 2160); un giro al revés a mitad de camino vuelve a 2160; la portada queda abierta a los ~0,8 s.
+
 ### 2026-12-05 · Arreglos: imagen nítida en "Cómo llegar" y sin gesto perdido al abrir la portada
 - **"Cómo llegar" se veía pixelada durante el acercamiento:** `.llegar-edificio` tenía `will-change: transform` (y `.llegar-puerta`, `will-change: opacity`). Con eso Chrome dibuja la capa una sola vez a su tamaño inicial y luego la estira hasta ×7, así que el letrero "ROOFTOP · EST." y los bordes de las puertas salían pixelados hasta que aparecía la capa final. Se quitaron esos dos `will-change`: ahora se vuelve a dibujar nítida en cada cuadro. El guion y las medidas de la animación no cambiaron.
 - **Un gesto de rueda "muerto" después de abrir la portada:** cada vuelta suma al objetivo de apertura, pero la portada solo se daba por abierta al llegar exactamente a 1. Con 3 gestos de 300 quedaba en 0,99: se veía abierta, pero el gesto siguiente se gastaba en cerrar ese 1 % y la página no bajaba. Ahora, al pasar del 95 %, la apertura se completa sola. Es el único cambio en la portada (`aplicar` en `scroll-expansion-hero.tsx`).
