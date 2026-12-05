@@ -9,10 +9,37 @@ const hoyISO = () => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
+// Días y horas en que se puede reservar, según restaurante.json → horario.
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const { horario } = restaurante;
+const diasAbiertos = new Set(horario.dias_abiertos.map((d) => DIAS.indexOf(d)));
+const aMinutos = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+const ABRE = aMinutos(horario.abre);
+// Las horas después de medianoche cuentan como parte de la misma noche (+24 h).
+const absoluto = (min: number) => (min < ABRE ? min + 1440 : min);
+const LIMITE = absoluto(aMinutos(horario.limite_reserva));
+const HORAS: string[] = [];
+for (let m = ABRE; m <= LIMITE; m += 30) {
+  const r = m % 1440;
+  HORAS.push(String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"));
+}
+const diaDe = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).getDay();
+};
+const ahoraMin = () => {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+};
+
 export default function Reserva() {
   const form = useRef<HTMLFormElement>(null);
   const [errores, setErrores] = useState<Errores>({});
+  const [fecha, setFecha] = useState("");
+  const [enviado, setEnviado] = useState("");
   const minimo = hoyISO();
+  // Si la fecha es hoy, solo las horas que aún no pasaron
+  const horas = fecha === minimo ? HORAS.filter((h) => absoluto(aMinutos(h)) > ahoraMin()) : HORAS;
 
   function enviar(e: FormEvent) {
     e.preventDefault();
@@ -21,7 +48,8 @@ export default function Reserva() {
     const nuevos: Errores = {};
     if (d.nombre.trim().length < 2) nuevos.nombre = "Escribe tu nombre.";
     if (!d.fecha || d.fecha < minimo) nuevos.fecha = "Elige una fecha desde hoy.";
-    if (!d.hora) nuevos.hora = "Elige una hora.";
+    else if (!diasAbiertos.has(diaDe(d.fecha))) nuevos.fecha = "Abrimos de martes a sábado.";
+    if (!d.hora || !horas.includes(d.hora)) nuevos.hora = "Elige una hora de la lista.";
     if (!(n >= 1 && n <= 40)) nuevos.personas = "Indica entre 1 y 40 personas.";
     setErrores(nuevos);
     const primero = Object.keys(nuevos)[0];
@@ -34,13 +62,17 @@ export default function Reserva() {
       "Hola, quiero reservar una mesa en Excéntrico.",
       "Nombre: " + d.nombre.trim(),
       `Fecha: ${dd}/${m}/${y}`,
-      "Hora: " + d.hora,
+      "Hora: " + d.hora + (absoluto(aMinutos(d.hora)) >= 1440 ? " (madrugada)" : ""),
       "Personas: " + n,
       "Piso: " + d.piso,
     ];
     if (d.celebracion) lineas.push("Celebro un cumpleaños o aniversario.");
     if (d.nota?.trim()) lineas.push("Nota: " + d.nota.trim());
-    window.open(enlaceWhatsApp(lineas.join("\n")), "_blank", "noopener");
+    const enlace = enlaceWhatsApp(lineas.join("\n"));
+    setEnviado(enlace);
+    // En el teléfono se abre la app en la misma pestaña; en la computadora, en una nueva.
+    if (window.matchMedia("(pointer: coarse)").matches) window.location.href = enlace;
+    else window.open(enlace, "_blank", "noopener");
   }
 
   const campo = (id: Campo) => ({
@@ -70,12 +102,17 @@ export default function Reserva() {
           </div>
           <div className="field">
             <label htmlFor="r-fecha">Fecha</label>
-            <input {...campo("fecha")} type="date" min={minimo} required />
+            <input {...campo("fecha")} type="date" min={minimo} required onChange={(e) => setFecha(e.target.value)} />
             {error("fecha")}
           </div>
           <div className="field">
             <label htmlFor="r-hora">Hora</label>
-            <input {...campo("hora")} type="time" required />
+            <select {...campo("hora")} required defaultValue="">
+              <option value="" disabled>Elige</option>
+              {horas.map((h) => (
+                <option key={h} value={h}>{h}</option>
+              ))}
+            </select>
             {error("hora")}
           </div>
           <div className="field">
@@ -100,7 +137,12 @@ export default function Reserva() {
             <label htmlFor="r-nota">Algo más que debamos saber (opcional)</label>
             <textarea id="r-nota" name="nota" />
           </div>
-          <button className="btn btn-primary" type="submit">Enviar reserva por WhatsApp</button>
+          <button className="btn btn-primary" type="submit">Reservar por WhatsApp</button>
+          {enviado && (
+            <p className="form-enviado" role="status">
+              Te abrimos WhatsApp con tu mensaje. ¿No se abrió? <a href={enviado} target="_blank" rel="noopener">Toca aquí</a>
+            </p>
+          )}
           <p className="form-note">La reserva queda confirmada cuando el equipo te responde por WhatsApp.</p>
         </form>
       </div>

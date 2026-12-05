@@ -33,8 +33,14 @@ export default function Carta() {
     return () => io.disconnect();
   }, []);
 
+  // Centra el botón activo moviendo solo la fila (scrollIntoView cancelaba el desplazamiento suave en el móvil).
   useEffect(() => {
-    chips.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+    const fila = chips.current;
+    const boton = fila?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!fila || !boton) return;
+    const f = fila.getBoundingClientRect();
+    const b = boton.getBoundingClientRect();
+    fila.scrollTo({ left: fila.scrollLeft + (b.left - f.left) - (f.width - b.width) / 2, behavior: "smooth" });
   }, [seccionActiva]);
 
   useEffect(() => {

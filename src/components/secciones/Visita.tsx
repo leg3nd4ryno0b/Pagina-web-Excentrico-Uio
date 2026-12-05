@@ -22,7 +22,7 @@ export default function Visita() {
               <span className="visit-label">Horario</span>
               <span className="visit-value">
                 {pendiente(horario.texto) || !horario.confirmado ? (
-                  <em className="pending">[completar: horario oficial confirmado por la gerencia]</em>
+                  "Consulta el horario por WhatsApp"
                 ) : (
                   horario.texto
                 )}

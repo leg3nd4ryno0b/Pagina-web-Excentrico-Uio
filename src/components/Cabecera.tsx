@@ -6,7 +6,8 @@ const enlaces = [
   { href: "/carta", texto: "La carta", ruta: true },
   { href: "#horarios", texto: "Horarios" },
   { href: "#shows", texto: "Shows" },
-  { href: "#reservar", texto: "Reservar" },
+  { href: "#visita", texto: "Cómo llegar" },
+  { href: "#reservar", texto: "Reservar", boton: true },
 ];
 
 export default function Cabecera() {
@@ -70,7 +71,13 @@ export default function Cabecera() {
               {e.ruta ? (
                 <Link className="link-draw" to={e.href}>{e.texto}</Link>
               ) : (
-                <a className="link-draw" href={e.href} aria-current={activa === e.href ? "location" : undefined}>{e.texto}</a>
+                <a
+                  className={e.boton ? "btn btn-primary btn-sm nav-reservar" : "link-draw"}
+                  href={e.href}
+                  aria-current={activa === e.href ? "location" : undefined}
+                >
+                  {e.texto}
+                </a>
               )}
             </li>
           ))}

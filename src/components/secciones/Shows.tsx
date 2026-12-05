@@ -11,7 +11,7 @@ export default function Shows() {
           <div><strong>DJ</strong><span>Para cerrar la noche frente a la ciudad.</span></div>
           <div>
             <strong>Acrobacia aérea</strong>
-            <span>Sobre la barra del piso 10. <em className="pending">[completar: cartelera y horarios de cada show]</em></span>
+            <span>Sobre la barra del piso 10.</span>
           </div>
         </div>
         <Foto src="/img/barra-banda.webp" ancho={1360} alto={1020}
