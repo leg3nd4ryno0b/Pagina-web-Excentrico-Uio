@@ -202,6 +202,48 @@ main > section > .wrap { width: 100%; }
 .visit-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 .visit-photo { aspect-ratio: 4 / 5; max-height: 72svh; }
 
+/* "Cómo llegar" contado con el desplazamiento: 4 pantallas de recorrido con 3 paradas.
+   La escena queda fija (sticky) mientras la sección avanza; Visita.tsx mueve la imagen y la información. */
+main > section#visita.llegar,
+html.encaje main > section#visita.llegar {
+  display: block; position: relative; padding: 0; height: 400svh; min-height: 400svh;
+}
+.llegar-parada { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+.llegar-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* El marco se mueve con transform (x, y) y su tamaño con width/height desde Visita.tsx */
+.llegar-marco { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--bg); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8); will-change: transform, width, height; }
+.llegar-edificio { position: absolute; inset: 0; will-change: transform; }
+.llegar-edificio img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Foto de la puerta dentro del edificio (pasos 1-2): mismo tamaño que la entrada en la foto del edificio, con bordes difuminados */
+.llegar-edificio .llegar-puerta { position: absolute; max-width: none; object-fit: fill; -webkit-mask-composite: source-in; mask-composite: intersect; will-change: opacity; }
+/* La misma foto como capa propia (paso 3): posición y tamaño los da Visita.tsx */
+.llegar-entrada { position: absolute; max-width: none; object-fit: fill; will-change: opacity; }
+
+/* Al otro lado del edificio, la dirección en grande (pasos 1 y 2) */
+.llegar-portadilla {
+  position: absolute; right: 0; bottom: 0; display: grid; align-content: center; gap: 14px;
+  padding: var(--header-h) clamp(24px, 6vw, 96px) 40px; pointer-events: none;
+}
+.llegar-portadilla .eyebrow { margin: 0; }
+.llegar-portadilla-calle { font-size: clamp(34px, min(4.6vw, 7svh), 72px); line-height: 1.05; }
+.llegar-portadilla-lugar { font-size: clamp(16px, 1.5vw, 20px); color: var(--muted); font-style: italic; }
+.llegar-pista {
+  margin-top: clamp(16px, 4svh, 40px); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+  animation: latido 2.4s ease-in-out infinite;
+}
+.llegar-info {
+  position: absolute; top: 0; bottom: 0; right: 6vw; width: 42vw;
+  display: grid; align-content: center; padding-top: var(--header-h);
+}
+.llegar-quieta .llegar-foto-quieta { width: 100%; max-height: 72svh; object-fit: cover; border-radius: 999px 999px 6px 6px; }
+@media (max-width: 860px) {
+  .llegar-info { left: 5vw; right: 5vw; width: auto; top: calc(41svh + 12px); bottom: calc(56px + env(safe-area-inset-bottom)); align-content: start; padding-top: 0; }
+  .llegar-portadilla { right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); padding: 18px 5vw 12px; align-content: start; gap: 6px; }
+  .llegar-portadilla-calle { font-size: clamp(26px, 7.5vw, 34px); }
+  .llegar-portadilla-lugar { font-size: 15px; }
+  .llegar-pista { margin-top: 10px; font-size: 11px; }
+}
+
 .pending { color: #e8b04a; font-style: normal; }
 
 /* ---------- Quiénes somos ---------- */
