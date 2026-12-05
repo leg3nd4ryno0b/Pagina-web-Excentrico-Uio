@@ -503,6 +503,8 @@ html.encaje main > section#visita.llegar {
    Se usa min-height (no height): si en una pantalla muy baja algo no cabe, la sección crece
    y se puede recorrer, en lugar de cortar el contenido. */
 html.encaje { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+/* Mientras la portada baja sola a la bienvenida (scroll-expansion-hero.tsx), el encaje se pausa */
+html.encaje.bajando { scroll-snap-type: none; scroll-behavior: auto; }
 html.encaje main > section,
 html.encaje .portada-texto {
   min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;

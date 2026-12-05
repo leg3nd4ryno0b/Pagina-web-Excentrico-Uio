@@ -60,23 +60,47 @@ export default function ScrollExpandMedia({
     // (la bienvenida): así no hace falta un segundo gesto. En el teléfono espera a que se suelte el dedo.
     let bajarAlAbrir = false;
     let bajarAlSoltar = false;
+    let bajando = false;
+    let cuadroBajada = 0;
+    // Bajada propia de 0,8 s con arranque y llegada suaves. Mientras dura, el encaje del navegador se pausa
+    // (clase "bajando" en <html>) para que no recoloque la página a mitad de camino, y se ignora la rueda.
+    const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const bajar = () => {
       const el = contenido.current;
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+      if (!el || bajando) return;
+      const inicio = window.scrollY;
+      const destino = el.getBoundingClientRect().top + window.scrollY;
+      const t0 = performance.now();
+      const DURACION = 800;
+      bajando = true;
+      document.documentElement.classList.add("bajando");
+      const paso = (ahora: number) => {
+        const t = Math.min(1, (ahora - t0) / DURACION);
+        window.scrollTo(0, inicio + (destino - inicio) * suave(t));
+        if (t < 1) cuadroBajada = requestAnimationFrame(paso);
+        else {
+          bajando = false;
+          document.documentElement.classList.remove("bajando");
+        }
+      };
+      cuadroBajada = requestAnimationFrame(paso);
     };
 
     const pintar = (p: number) => {
       progresoRef.current = p;
       setProgreso(p);
-      if (p >= 1) {
-        const recienAbierta = !expandido.current;
+      // Abierta con un gesto hacia abajo: al 90 % ya se da por abierta y empieza a bajar a la bienvenida,
+      // mientras la expansión termina; así no hay una pausa entre abrirse y bajar.
+      if (p >= 0.9 && bajarAlAbrir && !expandido.current && objetivo.valor >= 1) {
+        bajarAlAbrir = false;
         expandido.current = true;
         setMostrarContenido(true);
-        if (recienAbierta && bajarAlAbrir) {
-          bajarAlAbrir = false;
-          if (toqueY.current) bajarAlSoltar = true;
-          else requestAnimationFrame(bajar);
-        }
+        if (toqueY.current) bajarAlSoltar = true;
+        else bajar();
+      }
+      if (p >= 1) {
+        expandido.current = true;
+        setMostrarContenido(true);
       } else if (p < 0.75) {
         setMostrarContenido(false);
       }
@@ -105,6 +129,10 @@ export default function ScrollExpandMedia({
     };
 
     const onWheel = (e: WheelEvent) => {
+      if (bajando) {
+        e.preventDefault();
+        return;
+      }
       if (expandido.current && e.deltaY < 0 && window.scrollY <= 5) {
         expandido.current = false;
         e.preventDefault();
@@ -120,6 +148,10 @@ export default function ScrollExpandMedia({
       toqueY.current = e.touches[0].clientY;
     };
     const onTouchMove = (e: TouchEvent) => {
+      if (bajando) {
+        e.preventDefault();
+        return;
+      }
       if (!toqueY.current) return;
       const y = e.touches[0].clientY;
       const delta = toqueY.current - y;
@@ -170,6 +202,8 @@ export default function ScrollExpandMedia({
     document.addEventListener("click", onClickAncla, true);
     return () => {
       cancelAnimationFrame(cuadro);
+      cancelAnimationFrame(cuadroBajada);
+      document.documentElement.classList.remove("bajando");
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("touchstart", onTouchStart);
