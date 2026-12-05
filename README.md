@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Bajada suave de la portada a la bienvenida
+- **Qué:** la bajada automática a la bienvenida (entrada de abajo) ahora es suave y sin pausa. Empieza cuando la apertura llega al 90 %, mientras la expansión termina, y dura 0,8 s con arranque y llegada suaves (curva en S). Antes esperaba al 100 % de la apertura (el último tramo es lento) y usaba el `scrollTo` suave del navegador, corto y brusco, que además peleaba con el encaje.
+- **Por qué:** se pidió que esta transición sea tan suave como los demás cambios de pantalla; antes se esperaba un momento y cambiaba de golpe.
+- **Cómo:** en `scroll-expansion-hero.tsx`, `bajar()` mueve la página cuadro a cuadro (`requestAnimationFrame`). Mientras dura, `<html>` lleva la clase `bajando`, que en `sitio.css` pausa el encaje (`html.encaje.bajando`), y se ignoran la rueda y el dedo para que nada la interrumpa. Al terminar, la página queda exactamente en un punto de encaje, así que no hay salto.
+- **Archivos:** `src/components/ui/scroll-expansion-hero.tsx`, `src/styles/sitio.css`.
+- **Verificado:** en 1280×720, con 4 vueltas de rueda la bajada empieza unos 0,14 s después de la última vuelta y llega a 720 en 0,7 s, avanzando de forma continua (3, 13, 34, 71, 127, 206, 314, 440, 540, 612, 662, 694, 711, 718, 720 cada 50 ms). En 390×780 con el dedo empieza 0,07 s después de soltar y llega a 780 con la misma curva. Al final la clase `bajando` se quita y la página no se recoloca.
+
 ### 2026-12-05 · Al abrirse la portada, la página baja sola a la bienvenida
 - **Qué:** cuando la portada termina de abrirse con un gesto hacia abajo (rueda, dedo o teclado), la página baja sola a la pantalla siguiente (la bienvenida "Rooftop, restaurante y piano bar…"). Antes hacía falta un segundo gesto. En el teléfono espera a que se suelte el dedo, para no pelear con él. Si la portada se abre con un enlace del menú (`#reservar`…), no baja sola: el enlace ya lleva a su sección.
 - **Por qué:** se pidió que con el scroll se haga la transición y se pase a la siguiente pantalla, sin tener que hacer doble scroll.
