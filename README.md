@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · La portada siempre empieza en el arco con el título
+- **Qué:** al entrar, recargar o volver desde la carta, la portada aparece cerrada: la ilustración dentro del arco con "EXCÉNTRICO sobre La Pradera", y se abre al bajar. Antes, si ya se había abierto una vez en la visita, empezaba abierta (la ilustración a pantalla completa) y el arco con el título solo se veía al subir.
+- **Por qué:** se pidió que la primera imagen sea la del arco con el título y que la ilustración completa aparezca al bajar.
+- **Cómo:** se quitó `sessionStorage.portadaAbierta` (fase 1 de la revisión). Solo empieza abierta con movimiento reducido o si se entra directamente a una sección (`/#reservar`). Volver desde `/carta` ya no deja la portada abierta, pero se abre en unas 4 vueltas de rueda.
+- **Archivo:** `src/components/ui/scroll-expansion-hero.tsx`.
+- **Verificado a 390×780:** al cargar, el arco mide 300 px de ancho (cerrado); tras abrirla, 371 px (abierta); al recargar y al volver desde la carta, otra vez 300 px.
+
 ### 2026-12-05 · Vuelve el encaje nativo también en computadora (desplazamiento sereno desactivado)
 - **Qué:** `Inicio.tsx` ya no llama a `useDesplazamientoSereno()`. En computadora vuelve el encaje nativo del navegador (`html.encaje` en `sitio.css`), igual que en el teléfono. El archivo `src/lib/desplazamientoSereno.ts` se deja sin usar, por si se quiere retomar.
 - **Por qué:** aun acelerado, el desplazamiento sereno se sentía lento y costaba subir y bajar; se prefirieron las transiciones de antes. No era un problema de renderizado: durante la animación de "Cómo llegar" se midieron 1078 cuadros en 7,5 s sin ningún cuadro lento (máximo 9 ms). La demora venía de la lógica del propio desplazamiento: animación por código y espera obligatoria entre gestos.
