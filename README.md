@@ -40,7 +40,26 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
-<<<<<<< HEAD
+### 2026-12-05 · "Cómo llegar" se reproduce sola al llegar (ya no depende del scroll)
+- **Qué:** la sección ahora mide **una pantalla** y su animación se reproduce automáticamente cuando la sección está casi entera en pantalla (85 %). El guion dura unos 7,5 s: el edificio quieto (1,3 s), el acercamiento a la puerta (3,2 s), una pausa frente a la puerta (0,6 s) y el paso al arco con la información (2,4 s). El acercamiento y el paso final arrancan y llegan suaves. Se reproduce una vez por visita; si se vuelve a la sección, queda en el estado final.
+- **Por qué:** se pidió que no haya que llegar a la puerta desplazándose, sino que al bajar a la sección la animación ocurra sola.
+- **Cómo:** en `Visita.tsx`, el avance (0 → 1) es un `useMotionValue` que mueve `animate()` con fotogramas clave `[0, 0, 0.5, 0.5, 1]` (0 = edificio, 0.5 = la puerta llena el marco, 1 = final), en lugar de `useScroll` + `useSpring`. Los tiempos están en `GUION`, al principio del archivo. Todo lo demás (puerta calcada dentro del edificio, relevo invisible, arco final) no cambió.
+- **Se quitó:** las paradas internas `.llegar-parada` (la sección ya no mide 400 svh), el texto "Desliza para llegar a la puerta" y sus estilos `.llegar-pista`. También se quitó `.llegar-parada` de la lista de paradas de `desplazamientoSereno.ts`.
+- **Archivos:** `src/components/secciones/Visita.tsx`, `src/styles/sitio.css` (bloque `.llegar-*`) y `src/lib/desplazamientoSereno.ts`.
+- **Verificado:** a 1440×900, tras un gesto de rueda la página llega a la sección (1800 px) y se queda ahí; la sección mide 900 px; con el tiempo, el zoom pasa por 1,00 (edificio) → 2,13 → 5,74 → 6,97 (puerta), luego el marco pasa a 576×702 y la información aparece (opacidad 1 a los 8 s). A 390×844 igual: 390×487 → zoom 6,97 → arco 351×253; la información termina en 737 de 844 px, sin desborde horizontal.
+
+### 2026-12-05 · Desplazamiento sereno: portada más fluida y pausa en cada pantalla
+- **Qué:**
+  - **Portada:** la foto ya no se expande a saltos con cada golpe de rueda. La rueda mueve un objetivo y la expansión lo sigue cuadro a cuadro con suavidad (se acerca un 7 % de lo que falta en cada cuadro). Es más lenta: hacen falta unas 9 vueltas de rueda (antes 4). Si se abre con un enlace del menú (#reservar…), se abre al instante.
+  - **Paso entre pantallas (solo en computadora):** cada gesto de rueda lleva a la siguiente parada con un movimiento suave de 1 a 1,7 s (según la distancia), que arranca y llega frenando. Al llegar, la página se queda quieta: el mismo gesto (varias vueltas seguidas o la inercia del trackpad) no la hace seguir; hay que hacer una pausa y volver a girar. Las flechas, Av Pág / Re Pág, el espacio y los enlaces del menú usan el mismo movimiento.
+  - Cuando la portada termina de abrirse, ese mismo gesto tampoco baja la página.
+- **Por qué:** se pidió una portada más fluida y que cada pantalla "tenga calma": antes un pequeño giro de la rueda pasaba enseguida a la sección siguiente.
+- **Cómo funciona:** `src/lib/desplazamientoSereno.ts` (se usa en `Inicio.tsx`). Si el dispositivo tiene mouse o trackpad (`pointer: fine`) y no pide movimiento reducido, pone la clase `sereno` en `<html>`; con ella `sitio.css` apaga el encaje nativo y el `scroll-behavior: smooth`, para que no peleen con este movimiento. Las paradas son las mismas del encaje: la pantalla de la portada, `.portada-texto`, cada `main > section` y las `.llegar-parada` de "Cómo llegar". Si una sección es más alta que 1,6 pantallas, avanza de a una pantalla para no saltarse contenido. Ajustes al inicio del archivo: `UMBRAL_GESTO` (40 px), `PAUSA_NUEVO_GESTO` (220 ms) y `QUIETUD_MINIMA` (450 ms).
+- **En el teléfono y con movimiento reducido no cambia nada:** sigue el encaje nativo de `sitio.css`.
+- **También:** el README tenía marcas de conflicto de Git (`<<<<<<<`, `=======`, `>>>>>>>`) de un merge anterior; se quitaron conservando las entradas de los dos lados.
+- **Archivos:** nuevo `src/lib/desplazamientoSereno.ts`; editados `src/components/ui/scroll-expansion-hero.tsx` (solo la forma en que avanza la expansión), `src/pages/Inicio.tsx`, `src/styles/sitio.css` (regla `html.encaje.sereno`) y este README.
+- **Verificado a 1440×900 con rueda simulada:** con 3 vueltas, el ancho de la portada pasa por 573 → 662 → 693 → 713 px en cuadros sucesivos; un gesto continuo de 40 vueltas solo abre la portada y la página se queda arriba; otro gesto de 40 vueltas avanza una sola parada (0 → 900), y el siguiente, a "Cómo llegar" (1800). El paso de 1800 a 3195 dura unos 1,5 s con arranque y llegada suaves (1800, 1803, 1825… 3166, 3190, 3195). Las flechas mueven una parada; "Reservar" en el menú baja en 1,7 s y deja la sección arriba. A 375×812 (táctil) no se activa y el encaje nativo sigue igual.
+
 ### 2026-12-05 · "Cómo llegar" con acercamiento al edificio al desplazarse
 - **Qué:** la sección se cuenta al bajar, con 3 paradas: (1) **el edificio completo** (de la azotea roja a la vereda) ocupa la mitad izquierda a toda la altura, con su proporción exacta, y a la derecha va la dirección en grande ("Av. República y Martín Carrión", "La Pradera · Edificio Presidente, pisos 10 y 11" y "Desliza para llegar a la puerta"); en el teléfono el edificio va arriba a todo el ancho y la dirección debajo. (2) Acercamiento continuo hacia la entrada, **como si uno caminara hacia la puerta**: la foto de la puerta está colocada dentro de la foto del edificio, en el lugar exacto de la entrada, así que crecen juntas y la puerta va ganando nitidez hasta llenar el marco (letrero ROOFTOP, puertas y piso). No hay una imagen que aparezca encima de otra. (3) La imagen se reduce a un arco a la izquierda (en el teléfono, arriba) y aparece la información: dirección, dónde subir, horario, reservas y los botones "Abrir en Google Maps" y "Llamar al local". Los datos de la información no cambiaron.
 - **Por qué así:** se pidió ver el edificio completo, sin espacios vacíos a los lados de la imagen, que el zoom muestre toda la entrada (no solo el logo), una transición más lenta y fluida, y que al acercarse la foto de la puerta no "se sobreponga" sino que se sienta como avanzar hacia ella. El final (paso 3) se aprobó y no se tocó.
@@ -53,7 +72,7 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - **Movimiento reducido:** sin animación; se ven la foto de la entrada y la información lado a lado.
 - **Archivos:** `src/components/secciones/Visita.tsx` y `src/styles/sitio.css` (bloque `.llegar-*`, debajo de "Visita"). No se tocó ninguna otra sección.
 - **Verificado:** a 1440×900, en la parada 1 el edificio mide 666×832 px, empieza bajo la barra (y 68) y la dirección ocupa el resto, sin espacios vacíos; recorrido cuadro a cuadro, a ×2,3 la puerta empieza a aparecer, a ×4,9 se ve la entrada con su entorno (el letrero ZETA y la fachada) y a ×7 la puerta llena el marco; en el relevo, la puerta ampliada y la capa final miden y se ubican igual (666×1050 px, en −109), y lo mismo en el teléfono (390×615, en −64); en la 3 el marco mide 576×702 px a la izquierda, en arco, con la información a la derecha. A 390×844, el edificio mide 390×487 a todo el ancho, con la dirección debajo; al final, el arco muestra el letrero ROOFTOP y la información termina en 727 px, por encima de la barra de abajo, sin desplazamiento horizontal.
-=======
+
 ### 2026-12-05 · Unión con la barra nueva de la carta
 - Se juntaron los cuatro arreglos de la carta de abajo con "Barra de la carta igual a la cabecera del inicio". Las pestañas de las partes quedan en `.menu-partes` (la barra nueva) y conservan `onClick={() => elegirParte(g)}`.
 - **Verificado de nuevo con la barra nueva** (81 px en el móvil al bajar, 113 px en escritorio): la franja queda a 32 px de la barra; todos los saltos, Cerveza incluida, dejan el título a 12-14 px; 56 toques sin fallos de resaltado; Cerveza visible y activa al final. Las medidas en píxeles de las entradas de abajo son de antes de la barra nueva.
@@ -86,7 +105,6 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - **Cómo:** `.menu-franja span` usa `top: calc(var(--alto-barra) + 4px)`; con los 28 px de padding, el texto queda a 32 px. `--alto-barra` es la altura real de la barra, que ya mide `Carta.tsx`. Se quitó el `top: 160px` del móvil.
 - **Archivos:** `src/styles/carta.css`.
 - **Verificado a 390 px y a 1440 px:** en las tres partes, el texto empieza 32 px bajo la barra (101 → 133 px en el móvil, 176 → 208 px en escritorio).
->>>>>>> 700077eb0194defe57bd9f67b5ac77914dc173f0
 
 ### 2026-12-05 · Barra de la carta igual a la cabecera del inicio
 - **Qué:** la marca de la barra de `/carta` ahora es la misma que la del inicio: logo a la izquierda y, al lado, "EXCÉNTRICO" con "Rooftop · Est. 2025" debajo (clases `.brand*` de `sitio.css`). Antes el logo, el nombre y "Rooftop" iban apilados.

@@ -53,8 +53,13 @@ export default function ScrollExpandMedia({
   const toqueY = useRef(0);
 
   useEffect(() => {
-    const aplicar = (valor: number) => {
-      const p = Math.min(Math.max(valor, 0), 1);
+    // La rueda, el dedo y el teclado mueven un OBJETIVO; el progreso visible lo sigue con suavidad cuadro a cuadro.
+    // Así la expansión no avanza a saltos y se siente pausada aunque la rueda vaya a golpes.
+    // La portada solo se da por abierta (y la página puede bajar) cuando la animación llegó al final.
+    const objetivo = { valor: progresoRef.current };
+    let cuadro = 0;
+
+    const pintar = (p: number) => {
       progresoRef.current = p;
       setProgreso(p);
       if (p >= 1) {
@@ -65,7 +70,25 @@ export default function ScrollExpandMedia({
         setMostrarContenido(false);
       }
     };
-    const abrirDelTodo = () => aplicar(1);
+    const seguir = () => {
+      const actual = progresoRef.current;
+      const resto = objetivo.valor - actual;
+      // Se acerca un 7 % de lo que falta por cuadro: arranque suave y llegada lenta.
+      const siguiente = Math.abs(resto) < 0.002 ? objetivo.valor : actual + resto * 0.07;
+      pintar(siguiente);
+      cuadro = siguiente === objetivo.valor ? 0 : requestAnimationFrame(seguir);
+    };
+    const aplicar = (valor: number) => {
+      objetivo.valor = Math.min(Math.max(valor, 0), 1);
+      if (!cuadro) cuadro = requestAnimationFrame(seguir);
+    };
+    // Con un enlace (#reservar) la portada se abre al instante para que la página pueda bajar.
+    const abrirDelTodo = () => {
+      cancelAnimationFrame(cuadro);
+      cuadro = 0;
+      objetivo.valor = 1;
+      pintar(1);
+    };
 
     const onWheel = (e: WheelEvent) => {
       if (expandido.current && e.deltaY < 0 && window.scrollY <= 5) {
@@ -73,7 +96,9 @@ export default function ScrollExpandMedia({
         e.preventDefault();
       } else if (!expandido.current) {
         e.preventDefault();
-        aplicar(progresoRef.current + e.deltaY * 0.0025);
+        // ≈ 9 vueltas de rueda para abrir (antes 4): más calma.
+        const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+        aplicar(objetivo.valor + delta * 0.0011);
       }
     };
     const onTouchStart = (e: TouchEvent) => {
@@ -88,7 +113,7 @@ export default function ScrollExpandMedia({
         e.preventDefault();
       } else if (!expandido.current) {
         e.preventDefault();
-        aplicar(progresoRef.current + delta * (delta < 0 ? 0.008 : 0.005));
+        aplicar(objetivo.valor + delta * (delta < 0 ? 0.006 : 0.0035));
         toqueY.current = y;
       }
     };
@@ -106,7 +131,7 @@ export default function ScrollExpandMedia({
       if (e.key === "End") abrirDelTodo();
       else if (TECLAS_BAJAR.includes(e.key)) {
         e.preventDefault();
-        aplicar(progresoRef.current + 0.2);
+        aplicar(objetivo.valor + 0.2);
       }
     };
     // Un enlace a otra sección (#reservar) abre la portada para que la página pueda bajar.
@@ -123,6 +148,7 @@ export default function ScrollExpandMedia({
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onClickAncla, true);
     return () => {
+      cancelAnimationFrame(cuadro);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("touchstart", onTouchStart);

@@ -1,14 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { restaurante, pendiente } from "@/data/restaurante";
 
-// "Cómo llegar", contado con el desplazamiento (4 pantallas de recorrido, 3 paradas):
+// "Cómo llegar" ocupa una pantalla y su animación se reproduce SOLA al llegar a ella (no depende del scroll):
 //   1. El edificio completo ocupa un lado a toda la altura (en el teléfono, todo el ancho) y al otro lado va la dirección.
 //   2. Acercamiento continuo hacia la entrada: la foto de la puerta está colocada DENTRO de la foto del edificio,
 //      en el lugar exacto de la entrada y a su misma escala, así que crecen juntas y la puerta va ganando nitidez.
 //   3. La imagen se reduce a un arco a la izquierda (en el teléfono, arriba) y aparece la información para llegar.
-// El avance pasa por un resorte (useSpring) para que el movimiento sea fluido aunque la rueda vaya a saltos.
+// Se reproduce una vez por visita; si se vuelve a la sección, queda en el estado final.
 // Imágenes provisionales: public/img/llegar-edificio.webp y llegar-entrada.webp (se cambiarán después).
+
+// Guion de la animación (en segundos) y en qué punto del avance (0 → 1) está cada parada.
+// avance 0 = edificio, 0.5 = puerta llenando el marco, 1 = final con la información.
+const GUION = {
+  verEdificio: 1.3, // el edificio quieto antes de acercarse
+  acercarse: 3.2, // del edificio a la puerta
+  verPuerta: 0.6, // pausa frente a la puerta
+  alFinal: 2.4, // la puerta pasa al arco y aparece la información
+};
 
 // Foto del edificio (px) y rectángulo donde cae la foto de la entrada dentro de ella (px del edificio).
 // Se calcó superponiendo ambas fotos: coinciden el logo "S", los bordes de la entrada y el pie de las puertas.
@@ -32,8 +41,35 @@ export default function Visita() {
     return () => window.removeEventListener("resize", medir);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: seccion, offset: ["start start", "end end"] });
-  const avance = useSpring(scrollYProgress, { stiffness: 70, damping: 22, mass: 0.7 });
+  // El avance lo mueve el tiempo, no el scroll: arranca cuando la sección está casi entera en pantalla.
+  const avance = useMotionValue(0);
+  useEffect(() => {
+    const el = seccion.current;
+    if (!el || reducido) return;
+    let control: ReturnType<typeof animate> | undefined;
+    const total = GUION.verEdificio + GUION.acercarse + GUION.verPuerta + GUION.alFinal;
+    const t1 = GUION.verEdificio / total;
+    const t2 = (GUION.verEdificio + GUION.acercarse) / total;
+    const t3 = (GUION.verEdificio + GUION.acercarse + GUION.verPuerta) / total;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        control = animate(avance, [0, 0, 0.5, 0.5, 1], {
+          duration: total,
+          times: [0, t1, t2, t3, 1],
+          // Acercamiento y paso al final con arranque y llegada suaves; las pausas, quietas.
+          ease: ["linear", "easeInOut", "linear", "easeInOut"],
+        });
+      },
+      { threshold: 0.85 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      control?.stop();
+    };
+  }, [reducido, avance]);
 
   // --- Marco de la imagen (en px): del edificio completo a un lado → arco final
   const razon = EDIFICIO.ancho / EDIFICIO.alto;
@@ -71,7 +107,7 @@ export default function Visita() {
   const centroPuerta = { x: puerta.x + puerta.w / 2, y: puerta.y + puerta.h / 2 };
   // Zoom final: la puerta llena el marco (como "cover").
   const zoomFinal = Math.max(inicio.w / puerta.w, inicio.h / puerta.h);
-  const TRAMO_ZOOM = [0.06, 0.5];
+  const TRAMO_ZOOM = [0, 0.5];
   // Escala exponencial: la velocidad del acercamiento se siente constante (como caminar hacia la puerta).
   const zoomLog = useTransform(avance, TRAMO_ZOOM, [0, Math.log(zoomFinal)]);
   const zoom = useTransform(zoomLog, (v) => Math.exp(v));
@@ -159,11 +195,6 @@ export default function Visita() {
 
   return (
     <section id="visita" className="llegar" ref={seccion}>
-      {/* Paradas del encaje: inicio, entrada completa y final */}
-      <span className="llegar-parada" style={{ top: 0 }} aria-hidden="true" />
-      <span className="llegar-parada" style={{ top: "155svh" }} aria-hidden="true" />
-      <span className="llegar-parada" style={{ top: "300svh" }} aria-hidden="true" />
-
       <div className="llegar-escena">
         <motion.div className="llegar-marco" style={{ x, y, width: ancho, height: alto, borderRadius }}>
           {/* Pasos 1 y 2: el edificio y, dentro de él, la foto de la puerta en su lugar exacto. Se amplían juntos. */}
@@ -210,7 +241,6 @@ export default function Visita() {
           <p className="eyebrow">Tu visita</p>
           <p className="llegar-portadilla-calle">{ubicacion.calle}</p>
           <p className="llegar-portadilla-lugar">{ubicacion.sector} · {ubicacion.edificio}</p>
-          <p className="llegar-pista">Desliza para llegar a la puerta</p>
         </motion.div>
 
         {/* Paso 3: la información */}
