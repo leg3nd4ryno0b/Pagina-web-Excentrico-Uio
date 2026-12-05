@@ -202,14 +202,12 @@ main > section > .wrap { width: 100%; }
 .visit-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 .visit-photo { aspect-ratio: 4 / 5; max-height: 72svh; }
 
-/* "Cómo llegar" contado con el desplazamiento: 4 pantallas de recorrido con 3 paradas.
-   La escena queda fija (sticky) mientras la sección avanza; Visita.tsx mueve la imagen y la información. */
+/* "Cómo llegar": una pantalla. Su animación se reproduce sola al llegar (Visita.tsx mueve la imagen y la información). */
 main > section#visita.llegar,
 html.encaje main > section#visita.llegar {
-  display: block; position: relative; padding: 0; height: 400svh; min-height: 400svh;
+  display: block; position: relative; padding: 0; height: 100svh; min-height: 100svh;
 }
-.llegar-parada { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
-.llegar-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.llegar-escena { position: relative; height: 100svh; overflow: hidden; }
 /* El marco se mueve con transform (x, y) y su tamaño con width/height desde Visita.tsx */
 .llegar-marco { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--bg); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8); will-change: transform, width, height; }
 .llegar-edificio { position: absolute; inset: 0; will-change: transform; }
@@ -227,10 +225,6 @@ html.encaje main > section#visita.llegar {
 .llegar-portadilla .eyebrow { margin: 0; }
 .llegar-portadilla-calle { font-size: clamp(34px, min(4.6vw, 7svh), 72px); line-height: 1.05; }
 .llegar-portadilla-lugar { font-size: clamp(16px, 1.5vw, 20px); color: var(--muted); font-style: italic; }
-.llegar-pista {
-  margin-top: clamp(16px, 4svh, 40px); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
-  animation: latido 2.4s ease-in-out infinite;
-}
 .llegar-info {
   position: absolute; top: 0; bottom: 0; right: 6vw; width: 42vw;
   display: grid; align-content: center; padding-top: var(--header-h);
@@ -241,7 +235,6 @@ html.encaje main > section#visita.llegar {
   .llegar-portadilla { right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); padding: 18px 5vw 12px; align-content: start; gap: 6px; }
   .llegar-portadilla-calle { font-size: clamp(26px, 7.5vw, 34px); }
   .llegar-portadilla-lugar { font-size: 15px; }
-  .llegar-pista { margin-top: 10px; font-size: 11px; }
 }
 
 .pending { color: #e8b04a; font-style: normal; }
@@ -518,6 +511,9 @@ html.encaje main > section {
 }
 html.encaje .portada-texto { display: grid; align-content: center; padding-top: var(--header-h); padding-bottom: 32px; }
 html.encaje .site-footer { scroll-snap-align: end; }
+/* En computadora el paso entre pantallas lo hace src/lib/desplazamientoSereno.ts (lento y con pausa):
+   se apaga el encaje nativo y el desplazamiento suave del navegador para que no peleen con él. */
+html.encaje.sereno { scroll-snap-type: none; scroll-behavior: auto; }
 html.encaje .section-title { font-size: clamp(32px, min(5vw, 7svh), 64px); }
 @media (max-width: 860px) {
   /* Deja libre la barra de abajo (Reservar · Carta · Llamar) */
