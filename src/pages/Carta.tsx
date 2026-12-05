@@ -13,6 +13,29 @@ export default function Carta() {
   const [activo, setActivo] = useState(carta[0].id);
   const [seccionActiva, setSeccionActiva] = useState(todasLasSecciones[0].id);
   const chips = useRef<HTMLUListElement>(null);
+  const barra = useRef<HTMLElement>(null);
+  const [compacta, setCompacta] = useState(false);
+  const [mostrarArriba, setMostrarArriba] = useState(false);
+
+  // Al bajar: la barra se reduce (en el móvil se oculta la fila del logo) y aparece "↑ Arriba" tras 2 pantallas.
+  useEffect(() => {
+    const alDesplazar = () => {
+      setCompacta(window.scrollY > 60);
+      setMostrarArriba(window.scrollY > window.innerHeight * 2);
+    };
+    alDesplazar();
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    return () => window.removeEventListener("scroll", alDesplazar);
+  }, []);
+
+  // La altura real de la barra fija define dónde se detiene cada sección al saltar a ella (scroll-margin-top).
+  useEffect(() => {
+    const el = barra.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty("--alto-barra", el.offsetHeight + "px"));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Sección visible: marca su botón, lo centra en la fila y revela la sección (una vez).
   useEffect(() => {
@@ -65,7 +88,7 @@ export default function Carta() {
   return (
     <div className="menu-papel">
       <a className="skip-link" href="#menu-contenido">Saltar a la carta</a>
-      <header className="menu-barra">
+      <header className={"menu-barra" + (compacta ? " compacta" : "")} ref={barra}>
         <div className="menu-barra-fila">
           <Link className="menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
             <span className="logo-e menu-marca-logo" aria-hidden="true" />
@@ -78,7 +101,7 @@ export default function Carta() {
           <ul className="menu-indice">
             {carta.map((g) => (
               <li key={g.id}>
-                <a href={"#" + g.id} aria-current={activo === g.id}>{g.id === "cocina" ? "Cocina" : g.franja}</a>
+                <a href={"#" + g.id} aria-current={activo === g.id}>{g.franja}</a>
               </li>
             ))}
           </ul>
@@ -111,9 +134,19 @@ export default function Carta() {
         ))}
 
         <p className="menu-fin">
+          <Link className="link-draw" to="/#reservar">Reservar otra visita</Link>
           <Link className="link-draw" to="/">Volver al inicio</Link>
         </p>
       </main>
+      <button
+        type="button"
+        className={"menu-arriba" + (mostrarArriba ? " visible" : "")}
+        aria-label="Volver arriba"
+        tabIndex={mostrarArriba ? 0 : -1}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        ↑
+      </button>
     </div>
   );
 }

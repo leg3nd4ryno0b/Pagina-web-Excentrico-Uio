@@ -52,7 +52,12 @@
   border-bottom: 2px solid transparent; transition: color 0.3s, border-color 0.3s;
 }
 .menu-indice a:hover, .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-color: var(--oro); }
-.menu-chips { gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 12px; scrollbar-width: none; }
+.menu-chips {
+  gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 12px; scrollbar-width: none;
+  /* Degradado en el borde derecho: indica que la fila se desliza */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+}
 .menu-chips::-webkit-scrollbar { display: none; }
 .menu-chips a {
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; white-space: nowrap;
@@ -91,7 +96,8 @@
 }
 
 /* Secciones: aparecen al llegar y su título dibuja dos líneas doradas */
-.menu-seccion { scroll-margin-top: 150px; opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.menu-grupo, .menu-seccion { scroll-margin-top: calc(var(--alto-barra, 150px) + 8px); }
+.menu-seccion { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .menu-seccion.visible { opacity: 1; transform: none; }
 .menu-seccion + .menu-seccion { margin-top: 64px; }
 .menu-seccion-cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
@@ -152,7 +158,20 @@
 .menu-bebida.doble h3::after { margin-right: 8px; }
 .menu-bebida .menu-desc { grid-column: 1 / -1; font-size: 14px; margin-top: 4px; max-width: 50ch; }
 
-.menu-fin { text-align: center; padding: 24px 0 72px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.menu-fin { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 24px var(--gutter) 96px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.menu-fin a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Botón "↑ Arriba" */
+.menu-arriba {
+  position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 45;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--oro); cursor: pointer;
+  background: var(--fondo); color: var(--oro); font: 20px/1 system-ui, sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s;
+}
+.menu-arriba.visible { opacity: 1; transform: none; pointer-events: auto; }
+.menu-arriba:hover { background: var(--oro); color: var(--fondo); }
 
 /* Teléfono */
 @media (max-width: 640px) {
@@ -170,6 +189,24 @@
   .menu-columnas span:first-child { width: 62px; }
   .menu-precio { letter-spacing: 0.1em; font-size: 14px; }
   .menu-seccion h2 { letter-spacing: 0.24em; font-size: 13px; white-space: normal; }
+  .menu-bebida h3 { letter-spacing: 0.05em; }
+
+  /* Bienvenida compacta: que se vea un plato con precio sin desplazarse */
+  .menu-papel main > section.menu-portada { padding: 26px var(--gutter) 22px; }
+  .menu-portada-logo { height: 48px; margin-bottom: 10px; }
+  .menu-portada-nombre { font-size: 30px; }
+  .menu-portada-nombre { margin-bottom: 10px; }
+  .menu-portada-sub { display: none; }
+  /* El título sigue para lectores de pantalla, pero no ocupa espacio */
+  .menu-portada h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-portada-texto { font-size: 15px; line-height: 1.55; margin-bottom: 0; }
+  .menu-portada-texto + .menu-portada-texto { display: none; }
+  .menu-portada-lema { font-size: 16px; margin-top: 8px; }
+  .menu-hoja { padding-top: 24px; }
+
+  /* Al bajar se oculta la fila del logo y la mesa: la barra queda en unos 100 px */
+  .menu-barra-fila { transition: none; }
+  .menu-barra.compacta .menu-barra-fila { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
