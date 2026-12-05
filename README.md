@@ -40,12 +40,20 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-04 · Nueva sección "Quiénes somos" con las redes sociales
+- **Qué:** se agregó la sección "Quiénes somos" después de "Cómo llegar", y el enlace "Quiénes somos" como primer elemento de la barra de arriba (lleva a `#nosotros`). Cuenta la historia del local, presenta al equipo (fundadores, chef y mixóloga) y tiene los botones a Instagram y TikTok.
+- **Por qué:** se pidió una sección de redes sociales o de quiénes somos; se eligió "Quiénes somos" porque incluye las redes y además presenta al local.
+- **Fuente de los datos:** el documento "excentrico_uio y Negocios Quito.pdf" (perfil de Forbes Ecuador, enero de 2026) y la bienvenida del menú impreso. **No agregues datos sin fuente** (cifras de inversión o ventas no se publican).
+- **Archivos:** nuevo `src/components/secciones/Nosotros.tsx`; editados `src/pages/Inicio.tsx`, `src/components/Cabecera.tsx` y `src/styles/sitio.css` (estilos `.nosotros-*`).
+- Usa la foto `salon-mesa-redonda.webp`, que había quedado sin usar.
+- **Pendiente:** el enlace de Facebook no está confirmado (`[completar]` en `restaurante.json`); cuando se tenga, se puede agregar un tercer botón.
+
 ### 2026-12-04 · Se quitan "Los dos pisos" y "Esculturas" de la página principal
 - **Qué:** se eliminaron las secciones "Elige tu piso antes de subir" (Piso 10 / Piso 11) y "Esculturas que te miran desde el espejo", y sus enlaces del menú de arriba ("Los dos pisos" y "Esculturas").
 - **Por qué:** se consideraron innecesarias; la página queda más corta y directa.
 - **Archivos:** borrados `src/components/secciones/Pisos.tsx` y `src/components/secciones/Esculturas.tsx`; editados `src/pages/Inicio.tsx`, `src/components/Cabecera.tsx` y `src/styles/sitio.css` (se quitaron sus estilos).
 - **Se mantiene:** en el formulario de reserva sigue la opción de elegir piso (Piso 10 · barra y acróbatas / Piso 11 · piano y esculturas), y los datos de los pisos siguen en `src/data/restaurante.json` porque los usará el chatbot.
-- **Fotos que quedaron sin usar** (siguen en `public/img/`, se pueden borrar si nadie las necesita): `barra-roja-acrobata.webp`, `busto-arcos.webp`, `barra-dorada-estatua.webp`, `arcos-cabeza.webp`, `salon-mesa-redonda.webp`.
+- **Fotos que quedaron sin usar** (siguen en `public/img/`, se pueden borrar si nadie las necesita): `barra-roja-acrobata.webp`, `busto-arcos.webp`, `barra-dorada-estatua.webp`, `arcos-cabeza.webp` (`salon-mesa-redonda.webp` se volvió a usar en "Quiénes somos").
 - **No vuelvas a agregar** estas secciones sin hablarlo con el equipo.
 
 ### 2026-12-04 · Portada con la ilustración del brindis
