@@ -20,9 +20,22 @@
     "correo": "[completar: correo para eventos y reservas corporativas]"
   },
   "horario": {
-    "confirmado": false,
-    "texto": "[completar: horario oficial definido por la gerencia]",
-    "nota": "Las fuentes públicas se contradicen: Mundo Diners indica martes a sábado de 17:30 a 03:00 y Restaurant Guru indica apertura desde las 16:30."
+    "confirmado": true,
+    "texto": "Martes a sábado, de 17:30 a 03:00",
+    "abre": "17:30",
+    "cierra": "03:00",
+    "dias_abiertos": [
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado"
+    ],
+    "dias_cerrados": [
+      "domingo",
+      "lunes"
+    ],
+    "fuente": "Imagen de horarios publicada por @excentrico_uio, entregada por el equipo el 2026-12-04."
   },
   "ticket_referencia": "Según Forbes Ecuador y Restaurant Guru, el consumo ronda los US$ 50 por persona.",
   "pisos": [
