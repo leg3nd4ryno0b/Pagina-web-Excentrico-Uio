@@ -98,16 +98,19 @@ export default function Carta() {
               <span className="brand-sub">Rooftop · Est. 2025</span>
             </span>
           </Link>
+          {/* En escritorio las partes van a la derecha, como los enlaces del inicio; en el teléfono bajan a su propia fila */}
+          <nav className="menu-partes" aria-label="Partes de la carta">
+            <ul className="menu-indice">
+              {carta.map((g) => (
+                <li key={g.id}>
+                  <a href={"#" + g.id} aria-current={activo === g.id}>{g.franja}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
         </div>
-        <nav aria-label="Partes de la carta">
-          <ul className="menu-indice">
-            {carta.map((g) => (
-              <li key={g.id}>
-                <a href={"#" + g.id} aria-current={activo === g.id}>{g.franja}</a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Secciones de esta parte">
           <ul className="menu-chips" ref={chips}>
             {todasLasSecciones
               .filter((s) => s.grupo === activo)

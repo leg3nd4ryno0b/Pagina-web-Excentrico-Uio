@@ -45,7 +45,10 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - **Por qué:** la barra se veía muy alta y no coincidía con la del inicio.
 - **Compactada en el teléfono (≤ 640 px):** marca más pequeña (logo de 26 px, nombre de 17 px), pestañas de 36 px de alto y botones de sección de 32 px, con menos relleno entre filas. Con número de mesa, "Mesa 12" queda a la derecha en la misma fila.
 - **Resultado (móvil, 390 px):** la barra pasa de 176 a **118 px** (marca 37 + pestañas 36 + botones 44); al bajar se oculta la fila de la marca, como antes.
-- **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css` (se borraron las reglas `.menu-marca-*` que ya no se usan).
+- **Escritorio:** la primera fila es igual a la cabecera del inicio: mismo ancho (`.wrap`), misma altura (`--header-h`, 68 px) y la marca exactamente en el mismo lugar. Las partes (Cocina · Cócteles · Licores) van a la derecha con el estilo de los enlaces del inicio (15 px, la activa en dorado y subrayada), seguidas de "Mesa N". Debajo, una fila fina con los botones de sección (32 px). La barra pasa de unos 140 a 113 px; antes iba centrada en 920 px y en tres filas.
+- **Teléfono:** marca y mesa arriba; las partes bajan a su propia fila (en mayúsculas, como antes). Al bajar se ocultan la marca y la mesa, y quedan las partes y los botones (81 px).
+- **Archivos:** `src/pages/Carta.tsx` (las partes pasan dentro de `.menu-barra-fila`, en un `<nav class="menu-partes">`), `src/styles/carta.css` (se borraron las reglas `.menu-marca-*` que ya no se usan).
+- **Verificado:** a 1440 px, la marca de la carta y la del inicio miden y se ubican igual (x 120, y 16, 226×36) y la primera fila mide 68 px en ambas. A 768 px la barra mide 107 px y a 390 px, 118 px (81 px al bajar).
 
 ### 2026-12-05 · Arreglo: se puede volver a la portada con el encaje por pantallas
 - **Bug (desde `7b58d27`):** al subir, la página rebotaba y no llegaba a la portada; `window.scrollTo(0,0)` terminaba en `#visita`.
