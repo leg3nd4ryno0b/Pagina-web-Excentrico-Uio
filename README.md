@@ -40,6 +40,10 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Unión con la barra nueva de la carta
+- Se juntaron los cuatro arreglos de la carta de abajo con "Barra de la carta igual a la cabecera del inicio". Las pestañas de las partes quedan en `.menu-partes` (la barra nueva) y conservan `onClick={() => elegirParte(g)}`.
+- **Verificado de nuevo con la barra nueva** (81 px en el móvil al bajar, 113 px en escritorio): la franja queda a 32 px de la barra; todos los saltos, Cerveza incluida, dejan el título a 12-14 px; 56 toques sin fallos de resaltado; Cerveza visible y activa al final. Las medidas en píxeles de las entradas de abajo son de antes de la barra nueva.
+
 ### 2026-12-05 · Carta: al tocar una pestaña o un botón, el título queda justo bajo la barra
 - **Qué:** al tocar "Tequila" la carta empieza en Tequila: el título queda a 12 px de la barra. Antes quedaba unos 70 px más abajo y se veía el final de la sección anterior.
 - **Por qué:** el `scroll-padding-top` de `html` en `sitio.css` (para la cabecera de la página principal) también actuaba en la carta y se sumaba al `scroll-margin-top`. Además, en las pestañas, el título va dentro de la hoja con 56 px de padding (24 en el móvil). Y las secciones aún no reveladas estaban desplazadas 18 px por la animación, por lo que Champagne y Whisky quedaban tapadas por la barra.
@@ -68,6 +72,34 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - **Cómo:** `.menu-franja span` usa `top: calc(var(--alto-barra) + 4px)`; con los 28 px de padding, el texto queda a 32 px. `--alto-barra` es la altura real de la barra, que ya mide `Carta.tsx`. Se quitó el `top: 160px` del móvil.
 - **Archivos:** `src/styles/carta.css`.
 - **Verificado a 390 px y a 1440 px:** en las tres partes, el texto empieza 32 px bajo la barra (101 → 133 px en el móvil, 176 → 208 px en escritorio).
+
+### 2026-12-05 · Barra de la carta igual a la cabecera del inicio
+- **Qué:** la marca de la barra de `/carta` ahora es la misma que la del inicio: logo a la izquierda y, al lado, "EXCÉNTRICO" con "Rooftop · Est. 2025" debajo (clases `.brand*` de `sitio.css`). Antes el logo, el nombre y "Rooftop" iban apilados.
+- **Por qué:** la barra se veía muy alta y no coincidía con la del inicio.
+- **Compactada en el teléfono (≤ 640 px):** marca más pequeña (logo de 26 px, nombre de 17 px), pestañas de 36 px de alto y botones de sección de 32 px, con menos relleno entre filas. Con número de mesa, "Mesa 12" queda a la derecha en la misma fila.
+- **Resultado (móvil, 390 px):** la barra pasa de 176 a **118 px** (marca 37 + pestañas 36 + botones 44); al bajar se oculta la fila de la marca, como antes.
+- **Escritorio:** la primera fila es igual a la cabecera del inicio: mismo ancho (`.wrap`), misma altura (`--header-h`, 68 px) y la marca exactamente en el mismo lugar. Las partes (Cocina · Cócteles · Licores) van a la derecha con el estilo de los enlaces del inicio (15 px, la activa en dorado y subrayada), seguidas de "Mesa N". Debajo, una fila fina con los botones de sección (32 px). La barra pasa de unos 140 a 113 px; antes iba centrada en 920 px y en tres filas.
+- **Teléfono:** marca y mesa arriba; las partes bajan a su propia fila (en mayúsculas, como antes). Al bajar se ocultan la marca y la mesa, y quedan las partes y los botones (81 px).
+- **Archivos:** `src/pages/Carta.tsx` (las partes pasan dentro de `.menu-barra-fila`, en un `<nav class="menu-partes">`), `src/styles/carta.css` (se borraron las reglas `.menu-marca-*` que ya no se usan).
+- **Verificado:** a 1440 px, la marca de la carta y la del inicio miden y se ubican igual (x 120, y 16, 226×36) y la primera fila mide 68 px en ambas. A 768 px la barra mide 107 px y a 390 px, 118 px (81 px al bajar).
+
+### 2026-12-05 · Arreglo: se puede volver a la portada con el encaje por pantallas
+- **Bug (desde `7b58d27`):** al subir, la página rebotaba y no llegaba a la portada; `window.scrollTo(0,0)` terminaba en `#visita`.
+- **Causa:** el contenedor externo de la portada usaba `overflow-x-hidden`. Eso fuerza `overflow-y: auto`, convierte ese div en un contenedor de desplazamiento propio y saca del encaje del documento a sus hijos (la pantalla de la ilustración y `.portada-texto`).
+- **Cambio:** `overflow-x-hidden` → `overflow-x-clip` en `src/components/ui/scroll-expansion-hero.tsx`. `clip` recorta igual (los títulos que se deslizan no generan desplazamiento horizontal), pero no crea un contenedor de desplazamiento. No se tocó nada más de la portada.
+- **Revisado:** se buscaron otros `overflow: hidden` que envuelvan secciones del inicio. `#carta` (`fondo-carta.css`) es en sí misma una sección y no envuelve otros puntos de encaje, así que no es el mismo caso. Los demás (`.btn`, `.photo`, botones de redes, chat, libro) son elementos internos.
+- **Verificado:** en escritorio (1440×900), subiendo desde `#horarios`: 2700 → 1800 → 900 → 0, y al seguir subiendo la portada se cierra en el arco. `scrollTo(0,0)` deja `scrollY = 0`. En el móvil (390×844): 2532 → 1688 → 844 → 0, `scrollTo(0,0)` = 0 y sin desplazamiento horizontal (`scrollWidth` 390 = `innerWidth`). Con `overflow-x-hidden` vuelve a fallar (se queda en 1800), lo que confirma la causa.
+- **Pendiente menor (no es de este arreglo):** en escritorio queda 1,5 px de desplazamiento horizontal (`scrollWidth` 1441 con ventana de 1440) que ya existía antes.
+- **Nota para pruebas:** la rueda simulada por herramientas (un solo salto "de precisión" de 300 px) rebota con cualquier encaje obligatorio, porque Chrome lo devuelve a la sección más cercana. Para probar, usa `scrollBy` o una rueda real.
+
+### 2026-12-05 · Inicio por pantallas con encaje al desplazarse
+- **Qué:** en la página de inicio cada sección ocupa una pantalla y, al desplazarse, la página se detiene en la siguiente (`scroll-snap-type: y mandatory` con `scroll-snap-stop: always`). Se activa con la clase `encaje` en `<html>`, que pone `Inicio.tsx`, así que la carta (`/carta`) se recorre libre. La portada mantiene su efecto: primero se expande y luego empieza el encaje.
+- **Por qué:** se pidió que cada vista salga completa en una pantalla, sin tener que desplazarse dentro de ella.
+- **Para que todo quepa:** los tamaños se ajustan a la altura de la pantalla (`svh`). En el móvil se ocultan las fotos de "Cómo llegar", "Quiénes somos" y "Mixología" y se compactan las listas. En la reserva, el texto de introducción se oculta en el móvil, la nota queda plegada tras "Añadir una nota (opcional)" y el aviso de confirmación solo se ve en teléfonos de 740 px de alto o más. "Quiénes somos" ya no tiene botones de Instagram y TikTok (las redes están en el pie).
+- **Seguridad:** las secciones usan `min-height` y no `height`, así que si en una pantalla muy baja algo no cabe (por ejemplo, con mensajes de error en el formulario), la sección crece en lugar de cortar el contenido.
+- **Archivos:** `src/pages/Inicio.tsx`, `src/components/secciones/Nosotros.tsx`, `src/components/secciones/Reserva.tsx`, `src/styles/sitio.css` (bloque "Encaje por pantallas").
+- **Verificado:** todas las secciones caben en 390×844, 375×667, 1280×720 y 1440×900; al bajar 300 px desde "Quiénes somos" la página encaja en la sección siguiente; en `/carta` no hay encaje.
+- **Nota para la fase 3 de la revisión:** sus puntos 7 y 8 (página de 7000 px como máximo, sin secciones de pantalla completa) quedan reemplazados por esta decisión; hay que rehacerlos con una sección por pantalla.
 
 ### 2026-12-04 · Revisión de diseño, fase 2: carta
 - **Saltos dentro de la carta:** cada parte y sección se detiene justo bajo la barra fija. `scroll-margin-top` toma la altura real de `.menu-barra`, que se mide con `ResizeObserver` en la variable `--alto-barra`.
