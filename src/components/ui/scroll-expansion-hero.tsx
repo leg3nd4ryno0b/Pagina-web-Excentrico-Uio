@@ -48,6 +48,7 @@ export default function ScrollExpandMedia({
   const expandido = useRef(empiezaAbierto);
   const progresoRef = useRef(empiezaAbierto ? 1 : 0);
   const toqueY = useRef(0);
+  const contenido = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // La rueda, el dedo y el teclado mueven un OBJETIVO; el progreso visible lo sigue con suavidad cuadro a cuadro.
@@ -55,13 +56,27 @@ export default function ScrollExpandMedia({
     // La portada solo se da por abierta (y la página puede bajar) cuando la animación llegó al final.
     const objetivo = { valor: progresoRef.current };
     let cuadro = 0;
+    // Si la portada se abre con un gesto hacia abajo, al terminar baja sola a la pantalla siguiente
+    // (la bienvenida): así no hace falta un segundo gesto. En el teléfono espera a que se suelte el dedo.
+    let bajarAlAbrir = false;
+    let bajarAlSoltar = false;
+    const bajar = () => {
+      const el = contenido.current;
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+    };
 
     const pintar = (p: number) => {
       progresoRef.current = p;
       setProgreso(p);
       if (p >= 1) {
+        const recienAbierta = !expandido.current;
         expandido.current = true;
         setMostrarContenido(true);
+        if (recienAbierta && bajarAlAbrir) {
+          bajarAlAbrir = false;
+          if (toqueY.current) bajarAlSoltar = true;
+          else requestAnimationFrame(bajar);
+        }
       } else if (p < 0.75) {
         setMostrarContenido(false);
       }
@@ -97,6 +112,7 @@ export default function ScrollExpandMedia({
         e.preventDefault();
         // ≈ 4 vueltas de rueda para abrir.
         const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+        bajarAlAbrir = delta > 0;
         aplicar(objetivo.valor + delta * 0.0025);
       }
     };
@@ -112,12 +128,17 @@ export default function ScrollExpandMedia({
         e.preventDefault();
       } else if (!expandido.current) {
         e.preventDefault();
+        bajarAlAbrir = delta > 0;
         aplicar(objetivo.valor + delta * (delta < 0 ? 0.006 : 0.0035));
         toqueY.current = y;
       }
     };
     const onTouchEnd = () => {
       toqueY.current = 0;
+      if (bajarAlSoltar) {
+        bajarAlSoltar = false;
+        bajar();
+      }
     };
     const onScroll = () => {
       if (!expandido.current) window.scrollTo(0, 0);
@@ -130,6 +151,7 @@ export default function ScrollExpandMedia({
       if (e.key === "End") abrirDelTodo();
       else if (TECLAS_BAJAR.includes(e.key)) {
         e.preventDefault();
+        bajarAlAbrir = true;
         aplicar(objetivo.valor + 0.2);
       }
     };
@@ -250,6 +272,7 @@ export default function ScrollExpandMedia({
             </div>
 
             <motion.div
+              ref={contenido}
               className="w-full"
               initial={{ opacity: empiezaAbierto ? 1 : 0 }}
               animate={{ opacity: mostrarContenido ? 1 : 0 }}

@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Al abrirse la portada, la página baja sola a la bienvenida
+- **Qué:** cuando la portada termina de abrirse con un gesto hacia abajo (rueda, dedo o teclado), la página baja sola a la pantalla siguiente (la bienvenida "Rooftop, restaurante y piano bar…"). Antes hacía falta un segundo gesto. En el teléfono espera a que se suelte el dedo, para no pelear con él. Si la portada se abre con un enlace del menú (`#reservar`…), no baja sola: el enlace ya lleva a su sección.
+- **Por qué:** se pidió que con el scroll se haga la transición y se pase a la siguiente pantalla, sin tener que hacer doble scroll.
+- **Cómo:** en `scroll-expansion-hero.tsx`, `bajarAlAbrir` recuerda si el último gesto fue hacia abajo; al llegar a 1, `bajar()` hace `scrollTo` suave hasta el contenedor de la bienvenida (`ref={contenido}`). Con el dedo, se aplaza a `touchend` (`bajarAlSoltar`).
+- **Archivo:** `src/components/ui/scroll-expansion-hero.tsx`.
+- **Verificado:** con 4 vueltas de rueda la portada se abre y la página queda en la bienvenida (720 en 1280×720, 780 en 390×780); con un deslizamiento táctil simulado se queda arriba mientras el dedo está apoyado y baja a 780 al soltar; al subir desde la bienvenida vuelve a 0 sin rebotar y la portada se cierra hacia el arco.
+
 ### 2026-12-05 · Arreglo: la bienvenida de la portada encaja sola en su pantalla
 - **Bug:** al bajar desde la portada, la página podía quedarse a medio camino entre el arco y el texto de bienvenida ("Rooftop, restaurante y piano bar…"), con espacio vacío arriba y "Ver la carta" cortado.
 - **Causa:** el punto de encaje de la portada estaba en su contenedor (`#inicio > div > section`), que mide 2 pantallas (arco + bienvenida). Cuando un punto de encaje es más alto que la pantalla, el navegador deja detenerse en cualquier punto de su interior, así que no recolocaba la página.
