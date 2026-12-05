@@ -1,0 +1,44 @@
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Cabecera from "@/components/Cabecera";
+import PieDePagina from "@/components/PieDePagina";
+import Portada from "@/components/secciones/Portada";
+import Visita from "@/components/secciones/Visita";
+import Pisos from "@/components/secciones/Pisos";
+import Esculturas from "@/components/secciones/Esculturas";
+import CartaAdelanto from "@/components/secciones/CartaAdelanto";
+import Mixologia from "@/components/secciones/Mixologia";
+import Shows from "@/components/secciones/Shows";
+import Reserva from "@/components/secciones/Reserva";
+import Cierre from "@/components/secciones/Cierre";
+import { restaurante } from "@/data/restaurante";
+
+export default function Inicio() {
+  useEffect(() => {
+    document.title = "Excéntrico UIO · Rooftop, restaurante y piano bar en La Pradera, Quito";
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <Cabecera />
+      <main id="contenido">
+        <Portada />
+        <Visita />
+        <Pisos />
+        <Esculturas />
+        <CartaAdelanto />
+        <Mixologia />
+        <Shows />
+        <Reserva />
+        <Cierre />
+      </main>
+      <PieDePagina />
+      <nav className="action-bar" aria-label="Acciones rápidas">
+        <a href="#reservar">Reservar</a>
+        <Link to="/carta">Carta</Link>
+        <a href={restaurante.contacto.telefono_enlace}>Llamar</a>
+      </nav>
+    </>
+  );
+}

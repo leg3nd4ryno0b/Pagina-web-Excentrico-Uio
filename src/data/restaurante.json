@@ -1,0 +1,125 @@
+{
+  "_fuente": "Datos tomados del documento 'excentrico_uio y Negocios Quito.pdf' (que cita a Forbes Ecuador, ene. 2026; Revista Mundo Diners, dic. 2025; Restaurant Guru). Todo lo que diga [completar: ...] debe confirmarlo la gerencia antes de publicar.",
+  "nombre": "Excéntrico UIO",
+  "tipo": "Rooftop, restaurante y piano bar",
+  "ubicacion": {
+    "calle": "Av. República y Martín Carrión",
+    "edificio": "Edificio Presidente, pisos 10 y 11",
+    "sector": "La Pradera",
+    "ciudad": "Quito",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=Edificio+Presidente+Av.+Rep%C3%BAblica+y+Mart%C3%ADn+Carri%C3%B3n+Quito"
+  },
+  "contacto": {
+    "telefono": "099 763 2138",
+    "telefono_enlace": "tel:+593997632138",
+    "whatsapp": "593997632138",
+    "nota_telefono": "Es el único canal de reservas publicado según el documento. [completar: confirmar que este número recibe WhatsApp]",
+    "instagram": "https://www.instagram.com/excentrico_uio/",
+    "tiktok": "https://www.tiktok.com/@excentrico_uio",
+    "facebook": "[completar: enlace de la página de Facebook 'Excéntrico uio']",
+    "correo": "[completar: correo para eventos y reservas corporativas]"
+  },
+  "horario": {
+    "confirmado": false,
+    "texto": "[completar: horario oficial definido por la gerencia]",
+    "nota": "Las fuentes públicas se contradicen: Mundo Diners indica martes a sábado de 17:30 a 03:00 y Restaurant Guru indica apertura desde las 16:30."
+  },
+  "ticket_referencia": "Según Forbes Ecuador y Restaurant Guru, el consumo ronda los US$ 50 por persona.",
+  "pisos": [
+    {
+      "id": "piso-10",
+      "nombre": "Piso 10",
+      "descripcion": "Coctelería, barra iluminada y el aro de acróbatas suspendido sobre la barra."
+    },
+    {
+      "id": "piso-11",
+      "nombre": "Piso 11",
+      "descripcion": "El piano de cola rojo, murales de artistas ecuatorianos y las esculturas que emergen de los espejos."
+    }
+  ],
+  "cocina": {
+    "chef": "José Rodríguez",
+    "concepto": "Cocina de fusión con productos 100 % ecuatorianos y aprovechamiento integral (zero waste).",
+    "recomendacion": "El chef recomienda probar cada plato en un bocado completo.",
+    "estructura": "7 entradas, 8 platos fuertes y 3 postres."
+  },
+  "mixologia": {
+    "autora": "Katherine Romero",
+    "concepto": "Mixología sostenible con ingredientes amazónicos y fermentados naturales."
+  },
+  "shows": {
+    "descripcion": "Tres elencos musicales rotativos (ritmos tropicales, pop anglo y pop latino), DJ y acrobacia aérea.",
+    "cartelera": "[completar: qué show hay cada noche y a qué hora]"
+  },
+  "menu": [
+    {
+      "id": "destacados",
+      "nombre": "Destacados del chef",
+      "nota": "[completar: en qué sección de la carta va cada plato]",
+      "platos": [
+        {
+          "nombre": "Tartar de lomo madurado 21 días",
+          "descripcion": "",
+          "precio": null
+        },
+        {
+          "nombre": "Pesca blanca aprovechada en tiradito",
+          "descripcion": "",
+          "precio": null
+        },
+        {
+          "nombre": "Tortellini estilo asiático de camarón y cerdo",
+          "descripcion": "Con salsa de encocado, tierra crocante de coco y aguacate.",
+          "precio": null
+        }
+      ]
+    },
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "nota": "La carta tiene 7 entradas. [completar: nombres, descripción y precio]",
+      "platos": []
+    },
+    {
+      "id": "fuertes",
+      "nombre": "Platos fuertes",
+      "nota": "La carta tiene 8 platos fuertes. [completar: nombres, descripción y precio]",
+      "platos": []
+    },
+    {
+      "id": "postres",
+      "nombre": "Postres",
+      "nota": "La carta tiene 3 postres. [completar: nombres, descripción y precio]",
+      "platos": []
+    },
+    {
+      "id": "cocteles",
+      "nombre": "Cócteles",
+      "nota": "[completar: resto de la carta de cócteles]",
+      "platos": [
+        {
+          "nombre": "Bloody Mary",
+          "descripcion": "Con ishpingo, jamón serrano y tomate cherry.",
+          "precio": null
+        }
+      ]
+    },
+    {
+      "id": "mocktails",
+      "nombre": "Mocktails",
+      "nota": "[completar: resto de mocktails]",
+      "platos": [
+        {
+          "nombre": "Raíces del Valle",
+          "descripcion": "Pulpa de ovo, pectina, agua de kéfir, soda de toronja, sirope de leche y limón.",
+          "precio": null
+        },
+        {
+          "nombre": "Flor de Colmena",
+          "descripcion": "Decorado con panal real.",
+          "precio": null
+        }
+      ]
+    }
+  ]
+}
