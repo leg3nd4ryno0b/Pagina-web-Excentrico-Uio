@@ -212,9 +212,7 @@ main > section > .wrap { width: 100%; }
 .nosotros-equipo li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .nosotros-nombre { font-size: 18px; }
 .nosotros-rol { color: var(--muted); font-size: 15px; }
-.nosotros-redes { margin-top: 30px; }
-.nosotros-lema { font-style: italic; color: var(--gold); font-size: 18px; }
-.nosotros-redes .hero-actions { margin-top: 16px; }
+.nosotros-lema { font-style: italic; color: var(--gold); font-size: 18px; margin-top: 22px; }
 .nosotros-foto { aspect-ratio: 4 / 5; max-height: 74svh; }
 
 /* ---------- Carta ---------- */
@@ -461,4 +459,88 @@ main > section > .wrap { width: 100%; }
 
 @media (max-width: 860px) {
   .chat-panel { right: 0; bottom: 0; width: 100vw; height: 100svh; border-radius: 0; }
+}
+
+/* ---------- Encaje por pantallas (solo en el inicio: <html class="encaje">) ----------
+   Cada sección mide una pantalla y, al desplazarse, la página se detiene en la siguiente.
+   Se usa min-height (no height): si en una pantalla muy baja algo no cabe, la sección crece
+   y se puede recorrer, en lugar de cortar el contenido. */
+html.encaje { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+html.encaje main > section,
+html.encaje .portada-texto,
+html.encaje #inicio > div > section {
+  min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+}
+html.encaje main > section {
+  padding: calc(var(--header-h) + clamp(16px, 4svh, 48px)) 0 clamp(16px, 4svh, 48px);
+}
+html.encaje .portada-texto { display: grid; align-content: center; padding-top: var(--header-h); padding-bottom: 32px; }
+html.encaje .site-footer { scroll-snap-align: end; }
+html.encaje .section-title { font-size: clamp(32px, min(5vw, 7svh), 64px); }
+@media (max-width: 860px) {
+  /* Deja libre la barra de abajo (Reservar · Carta · Llamar) */
+  html.encaje main > section { padding: calc(var(--header-h) + 14px) 0 calc(56px + 14px + env(safe-area-inset-bottom)); }
+}
+
+/* Nota opcional de la reserva, plegada */
+.nota-opcional summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--gold); min-height: 32px; display: flex; align-items: center; }
+.nota-opcional textarea { margin-top: 8px; }
+
+/* Que cada sección quepa en una pantalla */
+html.encaje .photo { max-height: 66svh; }
+html.encaje .visit-photo { max-height: 70svh; }
+html.encaje .nosotros-foto { max-height: 72svh; }
+html.encaje .nosotros-equipo li { padding: 10px 0; }
+html.encaje .nosotros-texto { margin-top: 14px; }
+html.encaje .shows .photo { aspect-ratio: auto; height: clamp(150px, 30svh, 360px); margin-top: clamp(14px, 3svh, 32px); }
+html.encaje .shows-row { margin-top: clamp(14px, 3svh, 32px); }
+html.encaje .booking-form { gap: clamp(8px, 1.6svh, 18px) 20px; padding: clamp(16px, 3svh, 32px); }
+html.encaje .booking-form .field input, html.encaje .booking-form .field select { min-height: 44px; padding: 8px 12px; }
+html.encaje .booking-form .field { gap: 4px; }
+html.encaje .booking-form .field-error:empty { display: none; }
+html.encaje .visit-list li { padding: clamp(10px, 1.8svh, 18px) 0; }
+html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
+
+@media (max-width: 860px) {
+  html.encaje .section-title { font-size: clamp(28px, 8vw, 38px); }
+  html.encaje .eyebrow { font-size: 12px; }
+  html.encaje .lead { font-size: 15px; line-height: 1.5; }
+  /* Fotos que no caben junto al texto en el teléfono */
+  html.encaje .visit-photo, html.encaje .nosotros-foto, html.encaje .mix .photo { display: none; }
+  html.encaje .visit-list { margin-top: 16px; }
+  html.encaje .visit-list li { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; }
+  html.encaje .visit-label { font-size: 11px; }
+  html.encaje .visit-value { font-size: 15px; }
+  html.encaje .visit-actions { margin-top: 18px; gap: 10px; }
+  html.encaje .visit-actions .btn { flex: 1 1 0; padding: 0 10px; min-height: 46px; font-size: 14px; }
+  html.encaje .nosotros-texto { font-size: 14px; }
+  html.encaje .nosotros-equipo { margin-top: 16px; }
+  html.encaje .nosotros-equipo li { padding: 8px 0; }
+  html.encaje .nosotros-nombre { font-size: 16px; }
+  html.encaje .nosotros-rol { font-size: 13px; }
+  html.encaje .nosotros-lema { font-size: 16px; margin-top: 14px; }
+  html.encaje .drink-list { margin-top: 16px; gap: 8px; }
+  html.encaje .drink-list li { padding: 10px 14px; }
+  html.encaje .drink-list strong { font-size: 19px; }
+  html.encaje .drink-list span { font-size: 14px; }
+  html.encaje .shows-row { gap: 10px; }
+  html.encaje .shows-row div { padding-top: 8px; }
+  html.encaje .shows-row strong { font-size: 20px; }
+  html.encaje .shows-row span { font-size: 14px; }
+  html.encaje .shows .photo { height: 22svh; }
+  html.encaje .booking-grid { gap: 14px; }
+  html.encaje #reservar .lead { display: none; }
+  html.encaje .booking-form { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 16px; }
+  html.encaje .booking-form .field label { font-size: 13px; }
+  html.encaje .booking-form .check { min-height: 36px; font-size: 14px; }
+  html.encaje .booking-form .form-note { display: none; }
+}
+html.encaje .horarios-lista li { padding: clamp(9px, 2.3svh, 22px) 4px; }
+html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
+@media (max-width: 860px) {
+  html.encaje .horarios-palabra { font-size: clamp(44px, min(14vw, 8svh), 72px); }
+}
+/* En teléfonos altos sí cabe el aviso de confirmación de la reserva */
+@media (max-width: 860px) and (min-height: 740px) {
+  html.encaje .booking-form .form-note { display: block; font-size: 13px; }
 }

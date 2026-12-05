@@ -40,6 +40,15 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Inicio por pantallas con encaje al desplazarse
+- **Qué:** en la página de inicio cada sección ocupa una pantalla y, al desplazarse, la página se detiene en la siguiente (`scroll-snap-type: y mandatory` con `scroll-snap-stop: always`). Se activa con la clase `encaje` en `<html>`, que pone `Inicio.tsx`, así que la carta (`/carta`) se recorre libre. La portada mantiene su efecto: primero se expande y luego empieza el encaje.
+- **Por qué:** se pidió que cada vista salga completa en una pantalla, sin tener que desplazarse dentro de ella.
+- **Para que todo quepa:** los tamaños se ajustan a la altura de la pantalla (`svh`). En el móvil se ocultan las fotos de "Cómo llegar", "Quiénes somos" y "Mixología" y se compactan las listas. En la reserva, el texto de introducción se oculta en el móvil, la nota queda plegada tras "Añadir una nota (opcional)" y el aviso de confirmación solo se ve en teléfonos de 740 px de alto o más. "Quiénes somos" ya no tiene botones de Instagram y TikTok (las redes están en el pie).
+- **Seguridad:** las secciones usan `min-height` y no `height`, así que si en una pantalla muy baja algo no cabe (por ejemplo, con mensajes de error en el formulario), la sección crece en lugar de cortar el contenido.
+- **Archivos:** `src/pages/Inicio.tsx`, `src/components/secciones/Nosotros.tsx`, `src/components/secciones/Reserva.tsx`, `src/styles/sitio.css` (bloque "Encaje por pantallas").
+- **Verificado:** todas las secciones caben en 390×844, 375×667, 1280×720 y 1440×900; al bajar 300 px desde "Quiénes somos" la página encaja en la sección siguiente; en `/carta` no hay encaje.
+- **Nota para la fase 3 de la revisión:** sus puntos 7 y 8 (página de 7000 px como máximo, sin secciones de pantalla completa) quedan reemplazados por esta decisión; hay que rehacerlos con una sección por pantalla.
+
 ### 2026-12-04 · Revisión de diseño, fase 2: carta
 - **Saltos dentro de la carta:** cada parte y sección se detiene justo bajo la barra fija. `scroll-margin-top` toma la altura real de `.menu-barra`, que se mide con `ResizeObserver` en la variable `--alto-barra`.
 - **Bienvenida compacta en el móvil:** logo de 48 px y un solo párrafo; "Rooftop" oculto y el título solo para lectores de pantalla. Al bajar, en el móvil se oculta la fila del logo y la mesa, y la barra queda en unos 100 px.
