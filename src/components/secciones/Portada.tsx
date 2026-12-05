@@ -15,6 +15,12 @@ export default function Portada() {
         tituloCompleto="Excéntrico: rooftop, restaurante y piano bar sobre La Pradera, Quito"
         arriba="Rooftop · Restaurante · Piano bar"
         pista="Desliza para entrar"
+        acciones={
+          <>
+            <p className="portada-lugar">La Pradera · Pisos 10 y 11</p>
+            <a className="btn btn-primary btn-sm portada-reservar" href="#reservar">Reservar mesa</a>
+          </>
+        }
       >
         <div className="wrap portada-texto">
           <p className="eyebrow">Pisos 10 y 11 · Edificio Presidente</p>

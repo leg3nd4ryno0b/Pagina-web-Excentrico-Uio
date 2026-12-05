@@ -40,6 +40,30 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-04 · Revisión de diseño, fase 1: arreglos rápidos
+- **Carta (móvil):** las pestañas y los botones de sección llegan con un solo toque. La fila de botones se centra con `scrollTo` sobre la propia fila; antes `scrollIntoView` cancelaba el desplazamiento de la página. Archivo: `src/pages/Carta.tsx`.
+- **Pendientes ocultos:** ya no se ve ningún `[completar]` en `/` ni en `/carta`. Se quitaron el aviso de la cartelera en Shows y la línea de créditos de fotos del pie (queda un comentario en el código hasta tener el autor). Si el horario no está confirmado, "Cómo llegar" dice "Consulta el horario por WhatsApp". Archivos: `Shows.tsx`, `PieDePagina.tsx`, `Visita.tsx`.
+- **Menú móvil:** se abre opaco y a pantalla completa. El desenfoque de la cabecera pasó a `.site-header::before`, porque el `backdrop-filter` encerraba al menú fijo en 48 px. Archivo: `sitio.css`.
+- **Portada:** se mantiene el efecto aprobado y el fondo. Se abre con unas 4 vueltas de rueda (factor 0.0009 → 0.0025). Desde el primer segundo se ven "La Pradera · Pisos 10 y 11" y el botón "Reservar mesa"; el botón solo se muestra en escritorio, porque en el móvil ya está la barra de abajo. Si ya se abrió en la visita (`sessionStorage.portadaAbierta`), empieza abierta, por ejemplo al volver desde la carta. Archivos: `scroll-expansion-hero.tsx`, `Portada.tsx`.
+- **Reserva:** solo de martes a sábado ("Abrimos de martes a sábado"). La hora es una lista cada 30 min, de `horario.abre` a `horario.limite_reserva`; si la fecha es hoy, solo horas futuras, y las de después de medianoche se marcan "(madrugada)" en el mensaje. Al enviar se muestra "Te abrimos WhatsApp… ¿No se abrió? Toca aquí"; en el teléfono WhatsApp se abre en la misma pestaña. El botón dice "Reservar por WhatsApp". Archivos: `Reserva.tsx`, `restaurante.json`.
+- **Cabecera:** "Reservar" es un botón vino pequeño y se agregó "Cómo llegar" (`#visita`). Archivos: `Cabecera.tsx`, `sitio.css`.
+- **Pendiente:** `horario.limite_reserva` = 01:30 es **provisional** (`[completar]` en `restaurante.json`); la gerencia debe confirmar la hora límite de reserva.
+- **Verificado:** a 455 px (móvil) y a 1440 px (escritorio, en un marco): un toque en "Cócteles" lleva a `#cocteles` y "Mocktails" deja su título bajo la cabecera; la portada abre con 4 vueltas y al recargar empieza abierta; el botón "Reservar mesa" se ve sin desplazarse en escritorio; un lunes da error, 10:00 no está en la lista y martes 21:00, 6 personas y cumpleaños generan el mensaje correcto; el botón ocupa 1 línea; 0 textos `[completar` en `/` y `/carta`.
+
+### 2026-12-04 · Sección "Horarios"
+- **Qué:** nueva sección después de "Cómo llegar", con enlace en el menú. La palabra HORARIOS va en vertical (en el móvil, horizontal) junto a la lista de martes a lunes. Marca la noche de hoy y dice "Abierto ahora" o "Cerrado ahora · abrimos…" con la hora de Quito; de 00:00 a 03:00 cuenta como la noche anterior.
+- **Fuente:** imagen de horarios publicada por @excentrico_uio: martes a sábado, de 17:30 a 03:00. Quedó en `restaurante.json → horario` (con `confirmado: true`).
+- **También:** se quitó la fila de redes de la sección final; las redes quedan en el pie.
+- **Archivos:** nuevo `src/components/secciones/Horarios.tsx`; editados `Inicio.tsx`, `Cabecera.tsx`, `Cierre.tsx`, `movimiento.ts`, `restaurante.json`, `sitio.css`.
+
+### 2026-12-04 · Logo, libro mate, animaciones y redes
+- **Logo:** la "E" de Excéntrico, con el fondo quitado (`public/img/logo-excentrico.png`), se usa como máscara (`.logo-e`) para pintarla en dorado, crema o tinta. Va en la cabecera, en la tapa y la última página del libro y en la carta (barra y bienvenida). Nuevos íconos de pestaña: `favicon.png` y `apple-touch-icon.png`.
+- **Libro de la carta:** tapa negra mate con grano fino y dorado de estampado sin brillo. El interior de la tapa es del mismo negro (antes vino) y hay una contratapa algo más grande que las hojas, para que se lea como un libro de tapa dura. Archivos: `LibroCarta.tsx`, `libro.css`.
+- **Ritmo:** solo la portada, la carta y el cierre ocupan una pantalla (`pantalla`); el resto toma la altura de su contenido.
+- **Movimiento:** `src/lib/movimiento.ts` hace aparecer escalonados títulos, textos, listas y fotos al bajar, y da un paralaje suave a las fotos. Se desactiva con movimiento reducido.
+- **Botones e interacciones:** el principal sigue vino plano, con una flecha que avanza; el secundario se rellena de dorado. Las fotos se acercan con el mouse, las listas se resaltan y la cabecera se compacta al bajar y marca la sección activa.
+- **Redes:** `RedesSociales.tsx`, botones redondos que se estiran y muestran el nombre (Instagram, TikTok, WhatsApp), en el pie. En pantallas táctiles se ven abiertos.
+
 ### 2026-12-04 · Nueva sección "Quiénes somos" con las redes sociales
 - **Qué:** se agregó la sección "Quiénes somos" después de "Cómo llegar", y el enlace "Quiénes somos" como primer elemento de la barra de arriba (lleva a `#nosotros`). Cuenta la historia del local, presenta al equipo (fundadores, chef y mixóloga) y tiene los botones a Instagram y TikTok.
 - **Por qué:** se pidió una sección de redes sociales o de quiénes somos; se eligió "Quiénes somos" porque incluye las redes y además presenta al local.

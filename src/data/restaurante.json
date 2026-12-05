@@ -24,6 +24,8 @@
     "texto": "Martes a sábado, de 17:30 a 03:00",
     "abre": "17:30",
     "cierra": "03:00",
+    "limite_reserva": "01:30",
+    "nota_limite_reserva": "[completar: hora límite para reservar y última llamada a cocina; 01:30 es provisional]",
     "dias_abiertos": [
       "martes",
       "miércoles",

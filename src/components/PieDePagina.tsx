@@ -22,9 +22,7 @@ export default function PieDePagina({ enCarta = false }: { enCarta?: boolean }) 
             <RedesSociales />
           </div>
         </div>
-        <p className="credits">
-          Fotografías del local: <span className="pending">[completar: autor y permiso de uso]</span>
-        </p>
+        {/* [completar: autor y permiso de uso de las fotos] Cuando se tenga, mostrar aquí la línea de créditos. */}
       </div>
     </footer>
   );
