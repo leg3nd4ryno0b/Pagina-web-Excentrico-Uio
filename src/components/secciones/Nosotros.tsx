@@ -1,8 +1,7 @@
 import Foto from "@/components/Foto";
-import { restaurante } from "@/data/restaurante";
 import { pantalla } from "@/lib/utils";
 
-// "Quiénes somos": la historia y el equipo del local, con sus redes sociales.
+// "Quiénes somos": la historia y el equipo del local (las redes están en el pie de página).
 // Todos los datos vienen del documento "excentrico_uio y Negocios Quito.pdf" (Forbes Ecuador, ene. 2026)
 // y de la bienvenida del menú impreso. No agregar datos sin fuente.
 const equipo = [
@@ -12,7 +11,6 @@ const equipo = [
 ];
 
 export default function Nosotros() {
-  const { contacto } = restaurante;
   return (
     <section id="nosotros" style={pantalla}>
       <div className="wrap nosotros-grid">
@@ -34,13 +32,7 @@ export default function Nosotros() {
               </li>
             ))}
           </ul>
-          <div className="nosotros-redes">
-            <p className="nosotros-lema">Sé audaz. Sé diferente. Sé Excéntrico.</p>
-            <div className="hero-actions">
-              <a className="btn btn-ghost" href={contacto.instagram} target="_blank" rel="noopener">Síguenos en Instagram</a>
-              <a className="btn btn-ghost" href={contacto.tiktok} target="_blank" rel="noopener">Míranos en TikTok</a>
-            </div>
-          </div>
+          <p className="nosotros-lema">Sé audaz. Sé diferente. Sé Excéntrico.</p>
         </div>
         <Foto
           arco

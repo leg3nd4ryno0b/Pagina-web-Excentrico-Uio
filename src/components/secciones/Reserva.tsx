@@ -133,10 +133,11 @@ export default function Reserva() {
               <input type="checkbox" name="celebracion" /> Celebro un cumpleaños o aniversario
             </label>
           </div>
-          <div className="field full">
-            <label htmlFor="r-nota">Algo más que debamos saber (opcional)</label>
-            <textarea id="r-nota" name="nota" />
-          </div>
+          <details className="field full nota-opcional">
+            <summary>Añadir una nota (opcional)</summary>
+            <label htmlFor="r-nota" className="sr-only">Algo más que debamos saber</label>
+            <textarea id="r-nota" name="nota" placeholder="Algo más que debamos saber" />
+          </details>
           <button className="btn btn-primary" type="submit">Reservar por WhatsApp</button>
           {enviado && (
             <p className="form-enviado" role="status">

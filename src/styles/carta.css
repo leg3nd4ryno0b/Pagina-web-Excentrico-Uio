@@ -29,38 +29,38 @@
   background: rgba(13, 11, 14, 0.9); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linea);
 }
+/* Primera fila igual a la cabecera del inicio: mismo ancho (.wrap), misma altura y marca en el mismo lugar */
 .menu-barra-fila {
-  max-width: 920px; margin: 0 auto; padding: 12px var(--gutter) 4px;
-  display: flex; align-items: center; justify-content: space-between;
+  max-width: calc(var(--wrap) + var(--gutter) * 2); height: var(--header-h); margin: 0 auto; padding: 0 var(--gutter);
+  display: flex; align-items: center; gap: 28px;
 }
-.menu-marca { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--tinta); line-height: 1; }
-.menu-marca-logo { height: 20px; margin-bottom: 5px; color: var(--oro); }
+.menu-partes { margin-left: auto; }
+.menu-marca { color: var(--tinta); }
 .menu-portada-logo { height: clamp(64px, 10vw, 96px); margin-bottom: 22px; color: var(--tinta); }
-.menu-marca-nombre { font-size: 20px; letter-spacing: 0.24em; text-transform: uppercase; margin-right: -0.24em; }
-.menu-marca-sub { font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase; margin-top: 5px; margin-right: -0.4em; color: var(--oro); }
 .menu-mesa {
   font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro);
   border: 1px solid var(--oro-suave); border-radius: 999px; padding: 6px 14px;
 }
-.menu-indice, .menu-chips {
-  max-width: 920px; margin: 0 auto; padding: 0 var(--gutter); list-style: none; display: flex;
-}
-.menu-indice { gap: 4px; }
+.menu-indice, .menu-chips { list-style: none; display: flex; margin: 0; padding: 0; }
+.menu-chips { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+/* Partes con el mismo estilo que los enlaces de la cabecera del inicio */
+.menu-indice { gap: 28px; }
 .menu-indice a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
-  font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: var(--tinta-tenue);
-  border-bottom: 2px solid transparent; transition: color 0.3s, border-color 0.3s;
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 15px; text-decoration: none; color: #b9b0a6;
+  border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s;
 }
-.menu-indice a:hover, .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-color: var(--oro); }
+.menu-indice a:hover { color: var(--tinta); }
+.menu-indice a[aria-current="true"] { color: var(--oro); border-bottom-color: var(--oro); }
 .menu-chips {
-  gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 12px; scrollbar-width: none;
+  gap: 8px; overflow-x: auto; padding-top: 2px; padding-bottom: 10px; scrollbar-width: none;
   /* Degradado en el borde derecho: indica que la fila se desliza */
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
 }
 .menu-chips::-webkit-scrollbar { display: none; }
 .menu-chips a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; white-space: nowrap;
   font-size: 14px; font-style: italic; text-decoration: none; color: var(--tinta-suave);
   border: 1px solid var(--linea); border-radius: 999px; transition: all 0.3s;
 }
@@ -188,7 +188,21 @@
   .menu-hoja { padding: 40px 16px 36px; }
   .menu-franja span { font-size: 12px; letter-spacing: 0.45em; }
   .menu-indice { gap: 0; justify-content: space-between; }
-  .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; }
+  .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; min-height: 36px; color: var(--tinta-tenue); }
+  .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-width: 2px; }
+  /* Marca y mesa arriba; las partes bajan a su propia fila a todo el ancho */
+  .menu-barra-fila { height: auto; flex-wrap: wrap; gap: 0; }
+  .menu-partes { order: 3; flex-basis: 100%; margin-left: 0; }
+  .menu-mesa { margin-left: auto; }
+  /* Barra compacta en el teléfono: marca más pequeña y filas más justas */
+  .menu-barra-fila { padding: 8px var(--gutter) 0; }
+  .menu-barra .brand { gap: 9px; }
+  .menu-barra .brand-logo { height: 26px; }
+  .menu-barra .brand-word { font-size: 17px; }
+  .menu-barra .brand-sub { font-size: 8px; margin-top: 4px; }
+  .menu-mesa { font-size: 12px; padding: 4px 12px; }
+  .menu-chips { padding-top: 4px; padding-bottom: 8px; }
+  .menu-chips a { min-height: 32px; padding: 0 12px; font-size: 13px; }
   .menu-plato { padding: 24px 6px 26px; }
   .menu-plato h3 { font-size: 17px; letter-spacing: 0.18em; }
   .menu-papel h3 { letter-spacing: 0.16em; }
@@ -216,7 +230,8 @@
 
   /* Al bajar se oculta la fila del logo y la mesa: la barra queda en unos 100 px */
   .menu-barra-fila { transition: none; }
-  .menu-barra.compacta .menu-barra-fila { display: none; }
+  .menu-barra.compacta .menu-barra-fila { padding-top: 0; }
+  .menu-barra.compacta .menu-barra-fila > .brand, .menu-barra.compacta .menu-mesa { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

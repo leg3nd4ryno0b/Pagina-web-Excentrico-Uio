@@ -166,21 +166,27 @@ export default function Carta() {
       <a className="skip-link" href="#menu-contenido">Saltar a la carta</a>
       <header className={"menu-barra" + (compacta ? " compacta" : "")} ref={barra}>
         <div className="menu-barra-fila">
-          <Link className="menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
-            <span className="logo-e menu-marca-logo" aria-hidden="true" />
-            <span className="menu-marca-nombre">Excéntrico</span>
-            <span className="menu-marca-sub">Rooftop</span>
+          {/* La misma marca que la cabecera del inicio (clases .brand de sitio.css), para que ambas barras coincidan */}
+          <Link className="brand menu-marca" to="/" aria-label="Volver al inicio de Excéntrico">
+            <span className="logo-e brand-logo" aria-hidden="true" />
+            <span className="brand-texto">
+              <span className="brand-word">Excéntrico</span>
+              <span className="brand-sub">Rooftop · Est. 2025</span>
+            </span>
           </Link>
+          {/* En escritorio las partes van a la derecha, como los enlaces del inicio; en el teléfono bajan a su propia fila */}
+          <nav className="menu-partes" aria-label="Partes de la carta">
+            <ul className="menu-indice">
+              {carta.map((g) => (
+                <li key={g.id}>
+                  <a href={"#" + g.id} aria-current={activo === g.id} onClick={() => elegirParte(g)}>{g.franja}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
         </div>
-        <nav aria-label="Partes de la carta">
-          <ul className="menu-indice">
-            {carta.map((g) => (
-              <li key={g.id}>
-                <a href={"#" + g.id} aria-current={activo === g.id} onClick={() => elegirParte(g)}>{g.franja}</a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Secciones de esta parte">
           <ul className="menu-chips" ref={chips}>
             {todasLasSecciones
               .filter((s) => s.grupo === activo)
