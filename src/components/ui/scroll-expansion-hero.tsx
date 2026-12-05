@@ -9,6 +9,8 @@ import { motion } from "motion/react";
 type Props = {
   mediaSrc: string;
   mediaAlt: string;
+  /** Tamaño real de las imágenes en píxeles (ancho, alto). */
+  tamano?: [number, number];
   bgImageSrc: string;
   /** Palabras del título: la primera se va a la izquierda y la segunda a la derecha al expandir. */
   titulo: [string, string];
@@ -24,6 +26,7 @@ const TECLAS_BAJAR = ["ArrowDown", "PageDown", " ", "Spacebar"];
 export default function ScrollExpandMedia({
   mediaSrc,
   mediaAlt,
+  tamano = [765, 1020],
   bgImageSrc,
   titulo,
   tituloCompleto,
@@ -145,7 +148,7 @@ export default function ScrollExpandMedia({
             animate={{ opacity: 1 - progreso }}
             transition={{ duration: 0.1 }}
           >
-            <img src={bgImageSrc} alt="" width={765} height={1020} className="h-screen w-screen object-cover" />
+            <img src={bgImageSrc} alt="" width={tamano[0]} height={tamano[1]} className="h-screen w-screen object-cover" />
             <div className="absolute inset-0 bg-obsidiana/70" />
           </motion.div>
 
@@ -164,7 +167,7 @@ export default function ScrollExpandMedia({
                   outlineOffset: "6px",
                 }}
               >
-                <img src={mediaSrc} alt={mediaAlt} width={765} height={1020} fetchPriority="high" className="h-full w-full object-cover" />
+                <img src={mediaSrc} alt={mediaAlt} width={tamano[0]} height={tamano[1]} fetchPriority="high" className="h-full w-full object-cover" />
                 <motion.div
                   className="absolute inset-0 bg-obsidiana"
                   initial={{ opacity: 0.6 }}

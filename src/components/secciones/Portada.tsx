@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 
 // Portada aprobada: "Scroll Media Expansion Hero" de 21st.
-// La escultura dentro del arco crece al bajar hasta llenar la pantalla; después aparece el texto.
+// La ilustración del brindis dentro del arco crece al bajar hasta llenar la pantalla; después aparece el texto.
 export default function Portada() {
   return (
     <div id="inicio" className="portada">
       <ScrollExpandMedia
-        mediaSrc="/img/arcos-cabeza.webp"
-        mediaAlt="Escultura de una cabeza que emerge del espejo dentro de un arco de neón dorado, sobre una mesa redonda servida"
+        mediaSrc="/img/portada-brindis.webp"
+        mediaAlt="Ilustración de una pareja brindando con copas de cóctel en una mesa de Excéntrico, bajo los arcos de neón y las cabezas esculpidas del salón"
+        tamano={[1672, 941]}
         bgImageSrc="/img/salon-rojo-piano.webp"
         titulo={["Excéntrico", "sobre La Pradera"]}
         tituloCompleto="Excéntrico: rooftop, restaurante y piano bar sobre La Pradera, Quito"
