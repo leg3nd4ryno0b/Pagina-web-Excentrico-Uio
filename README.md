@@ -40,6 +40,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-04 · Revisión de diseño, fase 2: carta
+- **Saltos dentro de la carta:** cada parte y sección se detiene justo bajo la barra fija. `scroll-margin-top` toma la altura real de `.menu-barra`, que se mide con `ResizeObserver` en la variable `--alto-barra`.
+- **Bienvenida compacta en el móvil:** logo de 48 px y un solo párrafo; "Rooftop" oculto y el título solo para lectores de pantalla. Al bajar, en el móvil se oculta la fila del logo y la mesa, y la barra queda en unos 100 px.
+- **"Mocktails" ahora se llama "Sin alcohol"** y es el segundo botón de Cócteles (el enlace `#mocktails` se mantiene). La fila de botones tiene un degradado a la derecha que indica que se desliza.
+- **Franja de cocina:** dice "Cocina" en vez de "Entradas".
+- **Botón "↑ Arriba"** (44×44) desde las 2 pantallas; al final de la carta, "Reservar otra visita" y "Volver al inicio".
+- **Nombres de los tragos en el móvil** con letter-spacing de 0.05em.
+- **Archivos:** `src/pages/Carta.tsx`, `src/styles/carta.css`, `src/data/carta.ts`.
+- **Verificado a 390 px:** el precio del primer plato termina en 754 px de 780; la barra mide 101 px al bajar; tras tocar "Cócteles", "Cócteles de la casa" y "Whisky sour" se ven enteros bajo la barra; "Sin alcohol" se ve sin deslizar; "Raspberry tequila mimosa" ocupa 1 línea.
+
 ### 2026-12-04 · Revisión de diseño, fase 1: arreglos rápidos
 - **Carta (móvil):** las pestañas y los botones de sección llegan con un solo toque. La fila de botones se centra con `scrollTo` sobre la propia fila; antes `scrollIntoView` cancelaba el desplazamiento de la página. Archivo: `src/pages/Carta.tsx`.
 - **Pendientes ocultos:** ya no se ve ningún `[completar]` en `/` ni en `/carta`. Se quitaron el aviso de la cartelera en Shows y la línea de créditos de fotos del pie (queda un comentario en el código hasta tener el autor). Si el horario no está confirmado, "Cómo llegar" dice "Consulta el horario por WhatsApp". Archivos: `Shows.tsx`, `PieDePagina.tsx`, `Visita.tsx`.
