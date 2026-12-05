@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Vuelve el encaje nativo también en computadora (desplazamiento sereno desactivado)
+- **Qué:** `Inicio.tsx` ya no llama a `useDesplazamientoSereno()`. En computadora vuelve el encaje nativo del navegador (`html.encaje` en `sitio.css`), igual que en el teléfono. El archivo `src/lib/desplazamientoSereno.ts` se deja sin usar, por si se quiere retomar.
+- **Por qué:** aun acelerado, el desplazamiento sereno se sentía lento y costaba subir y bajar; se prefirieron las transiciones de antes. No era un problema de renderizado: durante la animación de "Cómo llegar" se midieron 1078 cuadros en 7,5 s sin ningún cuadro lento (máximo 9 ms). La demora venía de la lógica del propio desplazamiento: animación por código y espera obligatoria entre gestos.
+- **Se mantiene:** la imagen nítida de "Cómo llegar" y la portada que se completa sola al pasar del 95 % (entrada de abajo), y la portada en unas 4 vueltas.
+- **Verificado a 1280×720:** cada cambio de pantalla tarda unos 0,63 s y se pueden encadenar gestos sin esperar (6 seguidos con 0,15 s entre ellos: 1440 → 2160 → 2880 → 3600 y de vuelta).
+- **Archivo:** `src/pages/Inicio.tsx`.
+
 ### 2026-12-05 · Desplazamiento más ágil (escritorio) y portada más rápida
 - **Qué:** se aceleró el "desplazamiento sereno", que se sentía lento, poco fluido y costaba subir y bajar.
   - **Paso entre pantallas:** dura de 0,55 a 0,85 s (antes de 1 a 1,7 s) y responde al instante con una llegada suave (`1 − (1 − t)³`); antes arrancaba despacio (curva en S).
