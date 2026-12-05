@@ -47,7 +47,7 @@ export const bienvenida = {
 export const carta: Grupo[] = [
   {
     id: "cocina",
-    franja: "Entradas",
+    franja: "Cocina",
     color: "naranja",
     estilo: "cocina",
     secciones: [
@@ -234,6 +234,16 @@ export const carta: Grupo[] = [
         ]),
       },
       {
+        id: "mocktails",
+        ...s("Sin alcohol", [
+          { nombre: "Flor de la colmena", descripcion: "Hidromiel artesanal, infusión de flor de Azahar y Jazmín, jugo de lima, miel floral, espuma de jengibre, perfume de Mushuango.", precio: 9 },
+          { nombre: "Nube andina", descripcion: "Pulpa de naranjilla, leche de coco, leche condensada, jarabe de leche, Aqua Faba, espuma de maracuyá.", precio: 9 },
+          { nombre: "Raíces del valle", descripcion: "Pulpa de ovo, pectina, agua de kéfir, soda de toronja, jarabe de leche, jugo de limón.", precio: 9 },
+          { nombre: "Mojito zero", descripcion: "Agua de coco, té de menta, limón, hierba buena, solución salina, Kombucha, nube de coco.", precio: 10 },
+          { nombre: "Bloody Mary virgen", descripcion: "Jugo de tomate, agua de tomate, Tierra Jamón serrano, tomate cherry.", precio: 11 },
+        ]),
+      },
+      {
         id: "cocteles-insignia",
         ...s("Cócteles insignia", [
           { nombre: "Black sour", descripcion: "Johnnie Walker Black Label, jugo de limón y syrup.", precio: 16 },
@@ -266,16 +276,6 @@ export const carta: Grupo[] = [
           { nombre: "Old fashion Old Parr", descripcion: "Whisky Old Parr, Angostura, Syrup", precio: 18.5 },
           { nombre: "Padrino Old Parr", descripcion: "Whisky Old Parr, Amaretto.", precio: 18.5 },
           { nombre: "Bourbon fashion", descripcion: "Wild Turkey, azúcar, amargo de angostura", precio: 24 },
-        ]),
-      },
-      {
-        id: "mocktails",
-        ...s("Mocktails", [
-          { nombre: "Flor de la colmena", descripcion: "Hidromiel artesanal, infusión de flor de Azahar y Jazmín, jugo de lima, miel floral, espuma de jengibre, perfume de Mushuango.", precio: 9 },
-          { nombre: "Nube andina", descripcion: "Pulpa de naranjilla, leche de coco, leche condensada, jarabe de leche, Aqua Faba, espuma de maracuyá.", precio: 9 },
-          { nombre: "Raíces del valle", descripcion: "Pulpa de ovo, pectina, agua de kéfir, soda de toronja, jarabe de leche, jugo de limón.", precio: 9 },
-          { nombre: "Mojito zero", descripcion: "Agua de coco, té de menta, limón, hierba buena, solución salina, Kombucha, nube de coco.", precio: 10 },
-          { nombre: "Bloody Mary virgen", descripcion: "Jugo de tomate, agua de tomate, Tierra Jamón serrano, tomate cherry.", precio: 11 },
         ]),
       },
       {
