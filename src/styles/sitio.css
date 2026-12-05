@@ -504,9 +504,14 @@ html.encaje main > section#visita.llegar {
    y se puede recorrer, en lugar de cortar el contenido. */
 html.encaje { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 html.encaje main > section,
-html.encaje .portada-texto,
-html.encaje #inicio > div > section {
+html.encaje .portada-texto {
   min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+}
+/* Portada: el punto de encaje va en su PRIMERA pantalla (la del arco), no en su contenedor, que mide
+   2 pantallas (arco + texto de bienvenida). Un punto de encaje más alto que la pantalla deja que el
+   navegador se detenga en cualquier punto de su interior, y la página quedaba a medio camino. */
+html.encaje #inicio > div > section > div > div:last-child > div:first-child {
+  scroll-snap-align: start; scroll-snap-stop: always;
 }
 html.encaje main > section {
   padding: calc(var(--header-h) + clamp(16px, 4svh, 48px)) 0 clamp(16px, 4svh, 48px);

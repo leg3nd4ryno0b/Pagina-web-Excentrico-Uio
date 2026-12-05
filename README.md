@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Arreglo: la bienvenida de la portada encaja sola en su pantalla
+- **Bug:** al bajar desde la portada, la página podía quedarse a medio camino entre el arco y el texto de bienvenida ("Rooftop, restaurante y piano bar…"), con espacio vacío arriba y "Ver la carta" cortado.
+- **Causa:** el punto de encaje de la portada estaba en su contenedor (`#inicio > div > section`), que mide 2 pantallas (arco + bienvenida). Cuando un punto de encaje es más alto que la pantalla, el navegador deja detenerse en cualquier punto de su interior, así que no recolocaba la página.
+- **Cambio:** el encaje va en la primera pantalla de la portada (`#inicio > div > section > div > div:last-child > div:first-child`, la del arco), que mide exactamente una pantalla. `.portada-texto` conserva el suyo. Si cambia la estructura de `scroll-expansion-hero.tsx`, hay que revisar este selector en `sitio.css`.
+- **Archivo:** `src/styles/sitio.css` (bloque "Encaje por pantallas").
+- **Verificado a 390×780 y 1280×720:** dejando la página en puntos intermedios, encaja sola: 200 → 0; 500, 700 y 1000 → la bienvenida (780 / 720); 1300 → "Cómo llegar" (1560). Un desplazamiento corto hacia abajo desde el arco lleva a la bienvenida, el siguiente a "Cómo llegar", y hacia arriba vuelve a la bienvenida.
+
 ### 2026-12-05 · La portada siempre empieza en el arco con el título
 - **Qué:** al entrar, recargar o volver desde la carta, la portada aparece cerrada: la ilustración dentro del arco con "EXCÉNTRICO sobre La Pradera", y se abre al bajar. Antes, si ya se había abierto una vez en la visita, empezaba abierta (la ilustración a pantalla completa) y el arco con el título solo se veía al subir.
 - **Por qué:** se pidió que la primera imagen sea la del arco con el título y que la ilustración completa aparezca al bajar.
