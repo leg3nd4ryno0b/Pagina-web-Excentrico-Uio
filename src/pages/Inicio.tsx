@@ -4,6 +4,7 @@ import Cabecera from "@/components/Cabecera";
 import PieDePagina from "@/components/PieDePagina";
 import Portada from "@/components/secciones/Portada";
 import Visita from "@/components/secciones/Visita";
+import Horarios from "@/components/secciones/Horarios";
 import Nosotros from "@/components/secciones/Nosotros";
 import CartaAdelanto from "@/components/secciones/CartaAdelanto";
 import Mixologia from "@/components/secciones/Mixologia";
@@ -26,6 +27,7 @@ export default function Inicio() {
       <main id="contenido">
         <Portada />
         <Visita />
+        <Horarios />
         <Nosotros />
         <CartaAdelanto />
         <Mixologia />

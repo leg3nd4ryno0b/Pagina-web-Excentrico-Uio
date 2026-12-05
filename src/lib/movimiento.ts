@@ -17,6 +17,9 @@ const REVELAR = [
   ".shows-row > div",
   ".booking-form",
   ".closing .wrap > *",
+  ".horarios-palabra",
+  ".horarios-estado",
+  ".horarios-lista li",
 ].join(", ");
 
 export function useMovimientoPagina() {

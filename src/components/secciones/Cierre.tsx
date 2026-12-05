@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { pantalla } from "@/lib/utils";
-import RedesSociales from "@/components/RedesSociales";
 
 export default function Cierre() {
   return (
@@ -13,7 +12,6 @@ export default function Cierre() {
           <a className="btn btn-primary" href="#reservar">Reservar mesa</a>
           <Link className="btn btn-ghost" to="/carta">Ver la carta</Link>
         </div>
-        <RedesSociales className="redes-cierre" />
       </div>
     </section>
   );

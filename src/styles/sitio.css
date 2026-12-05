@@ -271,6 +271,40 @@ main > section > .wrap { width: 100%; }
 .closing p:not(.closing-word) { font-size: clamp(18px, 2vw, 24px); color: var(--muted); margin-top: 28px; }
 .closing .hero-actions { justify-content: center; }
 
+/* ---------- Horarios ---------- */
+.horarios { background: radial-gradient(ellipse at 20% 50%, #1b1420 0%, var(--bg) 60%); }
+.horarios-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 7vw, 110px); align-items: center; max-width: 980px; }
+/* La palabra en vertical, leída de abajo arriba, como en la pieza del local */
+.horarios-palabra {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--serif); font-weight: 400; text-transform: uppercase; line-height: 0.82;
+  font-size: clamp(64px, 7.6vw, 108px); letter-spacing: -0.01em;
+  color: transparent; -webkit-text-stroke: 1.2px var(--gold);
+}
+/* Mantiene el giro de la palabra durante la aparición al bajar */
+.horarios-palabra.revelar { transform: rotate(180deg) translateY(-32px); }
+.horarios-palabra.revelar.visible { transform: rotate(180deg); }
+.horarios-estado { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 18px; }
+.horarios-punto { width: 9px; height: 9px; border-radius: 50%; background: #8a7f76; }
+.horarios-estado.abierto { color: var(--ink); }
+.horarios-estado.abierto .horarios-punto { background: #5fd38d; box-shadow: 0 0 0 0 rgba(95, 211, 141, 0.6); animation: pulso 2s ease-out infinite; }
+@keyframes pulso { to { box-shadow: 0 0 0 10px rgba(95, 211, 141, 0); } }
+.horarios-lista { list-style: none; margin: 0; padding: 0; }
+.horarios-lista li {
+  position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 22px 4px; border-bottom: 1px solid var(--line);
+}
+.horarios-lista li::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--gold);
+  transition: width 0.6s var(--ease);
+}
+.horarios-lista li:hover::after, .horarios-lista li.hoy::after { width: 100%; }
+.horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(15px, 1.4vw, 18px); }
+.horarios-dia small { font-size: 11px; letter-spacing: 0.2em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
+.horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
+.horarios-lista li.cerrado { color: #6f6760; }
+.horarios-lista li.hoy .horarios-hora { color: var(--gold); }
+
 /* ---------- Pie ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 40px 0 120px; font-size: 14px; color: var(--muted); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
@@ -298,7 +332,6 @@ main > section > .wrap { width: 100%; }
 @media (hover: none) {
   .red-texto { max-width: 120px; opacity: 1; padding-right: 18px; }
 }
-.redes-cierre { justify-content: center; margin-top: 28px; }
 .footer-links .redes { margin-left: 8px; }
 
 /* ---------- Aparición al bajar (la clase la pone src/lib/movimiento.ts) ---------- */
@@ -350,6 +383,9 @@ main > section > .wrap { width: 100%; }
   .hero-actions .btn, .visit-actions .btn { flex: 1 1 100%; }
   .visit-list li { grid-template-columns: 1fr; gap: 4px; }
   .shows-row { grid-template-columns: 1fr; }
+  .horarios-grid { grid-template-columns: 1fr; gap: 12px; }
+  .horarios-palabra { writing-mode: horizontal-tb; transform: none; font-size: clamp(52px, 16vw, 84px); line-height: 1; }
+  .horarios-palabra.revelar, .horarios-palabra.revelar.visible { transform: none; }
   .shows .photo { aspect-ratio: 4 / 3; }
   .booking-form { grid-template-columns: 1fr; }
   .menu-photos .photo:first-child { margin-top: 32px; }
