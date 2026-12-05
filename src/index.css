@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Estilos propios del sitio en la capa "components": así las clases de Tailwind
+   que traen los componentes de 21st pueden ajustarlos sin pelear con ellos. */
+@import "./styles/sitio.css" layer(components);
+@import "./styles/carta.css" layer(components);
+@import "./styles/fondo-carta.css" layer(components);
+@import "./styles/libro.css" layer(components);
+
+/* Portada (scroll expansion hero) */
+.portada { background: radial-gradient(ellipse at 50% 40%, #1b2340 0%, #0d0b0e 65%); }
+.portada-texto { padding-top: 72px; padding-bottom: 96px; text-align: center; display: grid; justify-items: center; }
+.portada-frase {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.08;
+  margin: 18px 0 22px;
+  max-width: 18ch;
+}
+.portada-frase em { font-style: italic; color: var(--gold); white-space: nowrap; }
+.portada-texto .hero-fact { margin: 0 auto; }
+.portada-texto .hero-actions { justify-content: center; }
+
+/* Paleta y tipografía de Excéntrico disponibles también como clases de Tailwind
+   (bg-obsidiana, text-oro, bg-vino, font-serif...). */
+@theme {
+  --font-serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --font-sans: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --color-obsidiana: #0d0b0e;
+  --color-carbon: #1a171c;
+  --color-marfil: #f5efe6;
+  --color-gris-calido: #b9b0a6;
+  --color-vino: #5a1520;
+  --color-vino-claro: #661925;
+  --color-oro: #d4af37;
+  --color-azul-noche: #1b2340;
+  --color-verde-selva: #2a4d3e;
+}
