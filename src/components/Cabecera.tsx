@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const enlaces = [
-  { href: "#pisos", texto: "Los dos pisos" },
-  { href: "#esculturas", texto: "Esculturas" },
+  { href: "#nosotros", texto: "Quiénes somos" },
   { href: "/carta", texto: "La carta", ruta: true },
   { href: "#shows", texto: "Shows" },
   { href: "#reservar", texto: "Reservar" },
