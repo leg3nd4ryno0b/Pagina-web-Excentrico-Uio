@@ -23,8 +23,6 @@ type Props = {
   children?: ReactNode;
 };
 
-const CLAVE_ABIERTA = "portadaAbierta";
-
 const TECLAS_BAJAR = ["ArrowDown", "PageDown", " ", "Spacebar"];
 
 export default function ScrollExpandMedia({
@@ -40,10 +38,9 @@ export default function ScrollExpandMedia({
   children,
 }: Props) {
   const reducido = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Empieza abierta con movimiento reducido, si se llega a una sección (#reservar) o si ya se abrió en esta visita.
-  const empiezaAbierto =
-    reducido ||
-    (typeof window !== "undefined" && (window.location.hash.length > 1 || sessionStorage.getItem(CLAVE_ABIERTA) === "1"));
+  // Empieza siempre cerrada, en el arco con el título; se abre al bajar.
+  // Solo empieza abierta con movimiento reducido o si se llega directo a una sección (#reservar...).
+  const empiezaAbierto = reducido || (typeof window !== "undefined" && window.location.hash.length > 1);
 
   const [progreso, setProgreso] = useState(empiezaAbierto ? 1 : 0);
   const [mostrarContenido, setMostrarContenido] = useState(empiezaAbierto);
@@ -65,7 +62,6 @@ export default function ScrollExpandMedia({
       if (p >= 1) {
         expandido.current = true;
         setMostrarContenido(true);
-        sessionStorage.setItem(CLAVE_ABIERTA, "1");
       } else if (p < 0.75) {
         setMostrarContenido(false);
       }
