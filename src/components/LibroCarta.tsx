@@ -1,20 +1,31 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // Libro de la carta hecho a medida con la estética de Excéntrico (tapa negra mate con el logo y filetes dorados).
 // - Al pasar el mouse (o al primer toque en el teléfono) la tapa se abre y el índice aparece escrito en la página.
-// - Solo un clic en el libro abierto entra a la carta: pasan las hojas una por una, el libro se acerca y se entra.
+// - Un clic en el libro abierto entra a la carta: pasan las hojas una por una, el libro se acerca y se entra.
+//   Si el clic cae sobre una parte del índice (Cocina, Cócteles, Licores), se entra directo a esa parte.
+// - Debajo, enlaces directos a cada parte, sin animación (para quien tiene prisa, el teclado y los lectores de pantalla).
+// - Los textos de ayuda dicen "toca" en pantallas táctiles y "haz clic" con mouse.
 
 type Estado = "cerrado" | "abierto" | "entrando";
 
-const DURACION_ENTRADA = 4300; // ms: hojas (≈2.9 s) + acercamiento y velo (≈1.4 s)
+const DURACION_ENTRADA = 2600; // ms: hojas (≈1.9 s) + acercamiento y velo (≈0.7 s). Debe coincidir con libro.css
+
+const PARTES = [
+  { id: "cocina", nombre: "Cocina", detalle: "Entradas · Platos fuertes · Postres" },
+  { id: "cocteles", nombre: "Cócteles", detalle: "De la casa · De autor · Mocktails" },
+  { id: "licores", nombre: "Licores", detalle: "Vinos · Whisky · Tequila · Cerveza" },
+];
 
 export default function LibroCarta() {
   const navigate = useNavigate();
   const [estado, setEstado] = useState<Estado>("cerrado");
   const cierre = useRef<number | undefined>(undefined);
   const tactil = useRef(false);
+  // Pantalla táctil sin mouse: cambia el texto de las indicaciones.
+  const [esTactil] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches);
 
   useEffect(() => () => window.clearTimeout(cierre.current), []);
 
@@ -27,20 +38,22 @@ export default function LibroCarta() {
     cierre.current = window.setTimeout(() => setEstado((e) => (e === "abierto" ? "cerrado" : e)), 900);
   };
 
-  function entrar() {
+  function entrar(parte?: string) {
     if (estado === "entrando") return;
+    const destino = "/carta" + (parte ? "#" + parte : "");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      navigate("/carta");
+      navigate(destino);
       return;
     }
     setEstado("entrando");
-    window.setTimeout(() => navigate("/carta"), DURACION_ENTRADA);
+    window.setTimeout(() => navigate(destino), DURACION_ENTRADA);
   }
 
-  function alHacerClic() {
-    // En el teléfono el primer toque abre el libro y el segundo entra.
-    if (estado === "cerrado") abrir();
-    else entrar();
+  function alHacerClic(e?: MouseEvent) {
+    // En el teléfono el primer toque abre el libro y el segundo entra (a la parte tocada del índice, si la hay).
+    if (estado === "cerrado") return abrir();
+    const parte = e?.target instanceof Element ? e.target.closest<HTMLElement>("[data-parte]")?.dataset.parte : undefined;
+    entrar(parte);
   }
 
   function alTeclear(e: KeyboardEvent) {
@@ -97,11 +110,11 @@ export default function LibroCarta() {
             <div className="cara frente indice">
               <p className="pagina-encabezado">La carta</p>
               <ol>
-                <li><span>Cocina</span><small>Entradas · Platos fuertes · Postres</small></li>
-                <li><span>Cócteles</span><small>De la casa · De autor · Mocktails</small></li>
-                <li><span>Licores</span><small>Vinos · Whisky · Tequila · Cerveza</small></li>
+                {PARTES.map((p) => (
+                  <li key={p.id} data-parte={p.id}><span>{p.nombre}</span><small>{p.detalle}</small></li>
+                ))}
               </ol>
-              <p className="pagina-pie">Toca para entrar</p>
+              <p className="pagina-pie">Elige una parte</p>
             </div>
             <div className="cara dorso"><span className="pagina-ornamento" /></div>
           </div>
@@ -125,8 +138,19 @@ export default function LibroCarta() {
         </div>
       </div>
       <p className="libro-pista" aria-live="polite">
-        {estado === "cerrado" ? "Pasa el mouse o toca la carta para abrirla" : estado === "abierto" ? "Haz clic en la carta para entrar" : " "}
+        {estado === "cerrado"
+          ? esTactil ? "Toca la carta para abrirla" : "Pasa el mouse por la carta para abrirla"
+          : estado === "abierto"
+            ? esTactil ? "Toca una parte del índice para entrar" : "Haz clic en una parte del índice para entrar"
+            : " "}
       </p>
+      {/* Atajo sin animación a cada parte de la carta */}
+      <nav className="libro-atajos" aria-label="Ir directo a una parte de la carta">
+        <span className="libro-atajos-titulo">O ve directo a</span>
+        {PARTES.map((p) => (
+          <Link key={p.id} className="link-draw" to={"/carta#" + p.id}>{p.nombre}</Link>
+        ))}
+      </nav>
       {estado === "entrando" && createPortal(<div className="velo-entrada" aria-hidden="true" />, document.body)}
     </div>
   );

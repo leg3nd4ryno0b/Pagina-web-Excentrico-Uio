@@ -44,6 +44,7 @@ export default function Inicio() {
       <nav className="action-bar" aria-label="Acciones rápidas">
         <a href="#reservar">Reservar</a>
         <Link to="/carta">Carta</Link>
+        <a href="#visita">Llegar</a>
         <a href={restaurante.contacto.telefono_enlace}>Llamar</a>
       </nav>
     </>

@@ -524,4 +524,12 @@ export const carta: Grupo[] = [
   },
 ];
 
-export const formatoPrecio = (n: number) => n.toFixed(2);
+// Siempre con signo de dólar y coma decimal, igual que los suplementos de la carta impresa ("+$3,00").
+export const formatoPrecio = (n: number) => "$" + n.toFixed(2).replace(".", ",");
+
+// Nota de precios que se muestra al principio y al final de la carta.
+// Falta que el local confirme si los precios ya incluyen IVA y servicio: hasta entonces queda como pendiente.
+export const notaPrecios = {
+  moneda: "Precios en dólares estadounidenses (USD).",
+  impuestos: "[completar: ¿los precios incluyen IVA y servicio?]",
+};

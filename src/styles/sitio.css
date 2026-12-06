@@ -190,6 +190,14 @@ main > section > .wrap { width: 100%; }
 /* Portada: lugar y botón de reserva visibles desde el primer segundo */
 .portada-acciones { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
 .portada-lugar { font-size: 14px; letter-spacing: 0.12em; color: var(--ink); }
+/* Pie de la ilustración ya abierta: el nombre y la indicación para seguir (si no, al volver se ve solo el dibujo) */
+.portada-pie {
+  position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
+  padding: 48px clamp(16px, 3vw, 32px) 16px; background: linear-gradient(to top, rgba(13, 11, 14, 0.85), transparent); pointer-events: none;
+}
+.portada-pie-nombre { font-size: clamp(18px, 2.2vw, 28px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.portada-pie-nombre em { text-transform: none; letter-spacing: 0; color: var(--gold); }
+.portada-pie-pista { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Visita ---------- */
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -227,13 +235,19 @@ html.encaje main > section#visita.llegar {
 .llegar-portadilla .eyebrow { margin: 0; }
 .llegar-portadilla-calle { font-size: clamp(34px, min(4.6vw, 7svh), 72px); line-height: 1.05; }
 .llegar-portadilla-lugar { font-size: clamp(16px, 1.5vw, 20px); color: var(--muted); font-style: italic; }
+/* Los botones de Maps y Llamar, visibles desde el primer momento (la animación sigue detrás) */
+.llegar-portadilla-botones .visit-actions { margin-top: 10px; }
+.llegar-marco { cursor: pointer; }
+.visit-actions .btn { white-space: nowrap; }
 .llegar-info {
   position: absolute; top: 0; bottom: 0; right: 6vw; width: 42vw;
   display: grid; align-content: center; padding-top: var(--header-h);
 }
-.llegar-quieta .llegar-foto-quieta { width: 100%; max-height: 72svh; object-fit: cover; border-radius: 999px 999px 6px 6px; }
+.llegar-quieta .llegar-foto-quieta { width: 100%; max-height: 72svh; object-fit: cover; border-radius: 4px; } /* rectángulo, sin arco, como el final animado */
 @media (max-width: 860px) {
-  .llegar-info { left: 5vw; right: 5vw; width: auto; top: calc(41svh + 12px); bottom: calc(56px + env(safe-area-inset-bottom)); align-content: start; padding-top: 0; }
+  /* top lo calcula Visita.tsx (justo bajo el arco); si aun así no cabe, se puede desplazar dentro */
+  .llegar-info { left: 5vw; right: 5vw; width: auto; top: 41svh; bottom: calc(56px + env(safe-area-inset-bottom)); align-content: start; padding-top: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .llegar-portadilla-botones .visit-actions { margin-top: 6px; }
   .llegar-portadilla { right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); padding: 18px 5vw 12px; align-content: start; gap: 6px; }
   .llegar-portadilla-calle { font-size: clamp(26px, 7.5vw, 34px); }
   .llegar-portadilla-lugar { font-size: 15px; }
@@ -425,6 +439,12 @@ html.encaje main > section#visita.llegar {
     background: none; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink);
     font: 600 14px var(--sans); padding: 0 14px; cursor: pointer;
   }
+  /* Ícono de tres líneas (se vuelve una X al abrir) junto a "Secciones" */
+  .menu-icono { display: inline-grid; grid-template-columns: 16px; gap: 4px; flex: none; width: 16px; margin-right: 8px; }
+  .menu-icono span { display: block; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease), opacity 0.2s; }
+  .menu-icono.abierto span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .menu-icono.abierto span:nth-child(2) { opacity: 0; }
+  .menu-icono.abierto span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
   main > section { min-height: auto; padding: 72px 0; }
   .hero { min-height: 100svh !important; }
   .hero-grid, .visit-grid, .menu-teaser-grid, .mix-grid, .booking-grid, .nosotros-grid { grid-template-columns: 1fr; }
@@ -441,7 +461,7 @@ html.encaje main > section#visita.llegar {
   .menu-photos .photo:first-child { margin-top: 32px; }
 
   .action-bar {
-    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40;
     background: rgba(13, 11, 14, 0.94); border-top: 1px solid var(--line); backdrop-filter: blur(8px);
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -560,6 +580,8 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .visit-value { font-size: 15px; }
   html.encaje .visit-actions { margin-top: 18px; gap: 10px; }
   html.encaje .visit-actions .btn { flex: 1 1 0; padding: 0 10px; min-height: 46px; font-size: 14px; }
+  html.encaje .visit-actions .btn:first-child { flex-grow: 1.5; gap: 6px; letter-spacing: 0.02em; } /* "Abrir en Google Maps" en una sola línea */
+  html.encaje .visit-actions .btn { padding: 0 8px; }
   html.encaje .nosotros-texto { font-size: 14px; }
   html.encaje .nosotros-equipo { margin-top: 16px; }
   html.encaje .nosotros-equipo li { padding: 8px 0; }
@@ -590,4 +612,14 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
 /* En teléfonos altos sí cabe el aviso de confirmación de la reserva */
 @media (max-width: 860px) and (min-height: 740px) {
   html.encaje .booking-form .form-note { display: block; font-size: 13px; }
+}
+
+/* "Cómo llegar" en teléfonos bajos: todo debe caber con los botones a la vista.
+   El teléfono de reservas ya está en "Llamar al local" y en la barra de abajo, así que esa fila se omite. */
+@media (max-width: 860px) and (max-height: 760px) {
+  .llegar .visit-reservas { display: none; }
+  html.encaje .llegar-info .section-title { font-size: clamp(24px, 7vw, 30px); }
+  html.encaje .llegar-info .visit-list { margin-top: 10px; }
+  html.encaje .llegar-info .visit-list li { padding: 7px 0; }
+  html.encaje .llegar-info .visit-actions { margin-top: 12px; }
 }
