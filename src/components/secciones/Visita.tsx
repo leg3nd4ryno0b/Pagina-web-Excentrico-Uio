@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { restaurante, pendiente } from "@/data/restaurante";
+import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 // "Cómo llegar" ocupa una pantalla y su animación se reproduce SOLA al llegar a ella (no depende del scroll):
 //   1. El edificio completo ocupa un lado a toda la altura (en el teléfono, todo el ancho) y al otro lado va la dirección.
@@ -208,7 +209,7 @@ export default function Visita() {
   // Con enfocables = false (copia de la portadilla) no se alcanzan con el teclado: ya están en la información.
   const botones = (enfocables = true) => (
     <div className="visit-actions">
-      <a className="btn btn-primary" href={ubicacion.mapa} target="_blank" rel="noopener" tabIndex={enfocables ? undefined : -1}>Abrir en Google Maps</a>
+      <BotonMagnetico className="btn btn-primary" href={ubicacion.mapa} target="_blank" rel="noopener" tabIndex={enfocables ? undefined : -1}>Abrir en Google Maps</BotonMagnetico>
       <a className="btn btn-ghost" href={contacto.telefono_enlace} tabIndex={enfocables ? undefined : -1}>Llamar al local</a>
     </div>
   );

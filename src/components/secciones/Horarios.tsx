@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { restaurante } from "@/data/restaurante";
+import Spotlight from "@/components/ui/spotlight";
 
 // Horarios: la palabra HORARIOS en vertical (como en la pieza de Instagram del local) y la lista de días.
 // Marca la noche de hoy y dice si el local está abierto ahora, con la hora de Quito.
@@ -58,6 +59,8 @@ export default function Horarios() {
             <span className="horarios-punto" aria-hidden="true" />
             {ahora.abierto ? `Abierto ahora · hasta las ${horario.cierra}` : `Cerrado ahora · abrimos ${ahora.proximo} a las ${horario.abre}`}
           </p>
+          {/* Luz dorada que sigue al cursor sobre la lista de días */}
+          <Spotlight className="horarios-luz" tamano={260}>
           <ul className="horarios-lista">
             {SEMANA.map((d) => {
               const abierto = abiertos.has(d);
@@ -72,6 +75,7 @@ export default function Horarios() {
               );
             })}
           </ul>
+          </Spotlight>
         </div>
       </div>
     </section>

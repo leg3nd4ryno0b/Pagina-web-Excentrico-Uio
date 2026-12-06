@@ -1,4 +1,5 @@
 import Foto from "@/components/Foto";
+import Spotlight from "@/components/ui/spotlight";
 
 export default function Mixologia() {
   return (
@@ -11,9 +12,10 @@ export default function Mixologia() {
           <h2 className="section-title">Mixología con plantas amazónicas</h2>
           <p className="lead" style={{ marginTop: 20 }}>Ingredientes amazónicos y fermentados naturales, sin desperdicio.</p>
           <ul className="drink-list">
-            <li><strong>Bloody Mary</strong><span>Con ishpingo, jamón serrano y tomate cherry.</span></li>
-            <li><strong>Raíces del Valle</strong><span>Mocktail de pulpa de ovo, agua de kéfir y soda de toronja.</span></li>
-            <li><strong>Flor de Colmena</strong><span>Mocktail decorado con panal real.</span></li>
+            {/* Cada cóctel con una luz dorada que sigue al cursor */}
+            <Spotlight como="li" tamano={220}><strong>Bloody Mary</strong><span>Con ishpingo, jamón serrano y tomate cherry.</span></Spotlight>
+            <Spotlight como="li" tamano={220}><strong>Raíces del Valle</strong><span>Mocktail de pulpa de ovo, agua de kéfir y soda de toronja.</span></Spotlight>
+            <Spotlight como="li" tamano={220}><strong>Flor de Colmena</strong><span>Mocktail decorado con panal real.</span></Spotlight>
           </ul>
         </div>
       </div>

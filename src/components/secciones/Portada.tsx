@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
+import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 // Portada aprobada: "Scroll Media Expansion Hero" de 21st.
 // La ilustración del brindis dentro del arco crece al bajar hasta llenar la pantalla; después aparece el texto.
@@ -18,7 +19,7 @@ export default function Portada() {
         acciones={
           <>
             <p className="portada-lugar">La Pradera · Pisos 10 y 11</p>
-            <a className="btn btn-primary btn-sm portada-reservar" href="#reservar">Reservar mesa</a>
+            <BotonMagnetico className="btn btn-primary btn-sm portada-reservar" href="#reservar">Reservar mesa</BotonMagnetico>
           </>
         }
       >
@@ -32,7 +33,7 @@ export default function Portada() {
             República y Martín Carrión, Quito.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#reservar">Reservar mesa</a>
+            <BotonMagnetico className="btn btn-primary" href="#reservar">Reservar mesa</BotonMagnetico>
             <Link className="btn btn-ghost" to="/carta">Ver la carta</Link>
           </div>
         </div>
