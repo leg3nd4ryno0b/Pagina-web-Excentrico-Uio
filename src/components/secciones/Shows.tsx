@@ -27,6 +27,22 @@ export default function Shows() {
         </div>
 
         <aside className="eventos-lado">
+          {/* Foto grande de una noche en vivo, con las fechas recientes encima (en el teléfono es el fondo de la sección) */}
+          <figure className="eventos-foto">
+            <img src="/img/barra-banda.webp" width={1360} height={1020} loading="lazy"
+              alt="Noche en vivo en Excéntrico: barra con botellas iluminadas en rojo y una banda tocando al fondo" />
+            <figcaption className="eventos-recientes">
+              <h3 className="lista-titulo">Así lo vivimos</h3>
+              <ul className="eventos-lista">
+                {recientes.map((r) => (
+                  <li key={r.titulo}>
+                    <span className="eventos-cuando">{r.cuando}</span>
+                    <a href={r.fuente} target="_blank" rel="noopener">{r.titulo}</a>
+                  </li>
+                ))}
+              </ul>
+            </figcaption>
+          </figure>
           {proximos.length > 0 && (
             <div className="eventos-bloque">
               <h3 className="lista-titulo">Próximamente</h3>
@@ -55,23 +71,6 @@ export default function Shows() {
             </div>
           </div>
 
-          <div className="eventos-bloque eventos-recientes">
-            <h3 className="lista-titulo">Así lo vivimos</h3>
-            <ul className="eventos-lista">
-              {recientes.map((r) => (
-                <li key={r.titulo} className={r.imagen ? "con-imagen" : undefined}>
-                  {r.imagen && (
-                    <a className="eventos-miniatura" href={r.fuente} target="_blank" rel="noopener" aria-label={`${r.titulo} en Instagram`}>
-                      <img src={r.imagen} alt={r.alt ?? ""} width={72} height={72} loading="lazy" />
-                    </a>
-                  )}
-                  <span className="eventos-cuando">{r.cuando}</span>
-                  <strong>{r.titulo}</strong>
-                  {r.texto && <span className="eventos-texto">{r.texto}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
         </aside>
       </div>
     </section>

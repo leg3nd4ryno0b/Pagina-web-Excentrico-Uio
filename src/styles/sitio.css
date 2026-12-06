@@ -665,21 +665,9 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
 .eventos-cuando { grid-row: span 2; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding-top: 3px; }
 .eventos-lista strong { font-family: var(--serif); font-weight: 500; font-size: 17px; }
 .eventos-texto { color: var(--muted); font-size: 14px; }
-/* Miniatura del evento (de la publicación de Instagram): a la derecha de la fila, así fechas y títulos
-   quedan alineados aunque solo algunas filas tengan imagen */
-.eventos-lista li { grid-template-columns: 110px 1fr auto; }
-.eventos-lista li > strong, .eventos-lista li > .eventos-texto { grid-column: 2; }
-.eventos-miniatura {
-  grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 64px; height: 64px; border-radius: 4px; overflow: hidden;
-  border: 1px solid var(--gold-soft); transition: border-color 0.3s, transform 0.3s var(--ease);
-}
-.eventos-miniatura img { width: 100%; height: 100%; object-fit: cover; }
-.eventos-miniatura:hover { border-color: var(--gold); transform: scale(1.06); }
 @media (max-width: 860px) {
   .eventos-grid { grid-template-columns: 1fr; gap: 16px; }
   .eventos-tambien { display: none; }
-  /* En el teléfono, para que quepa en una pantalla: sin la lista de fechas pasadas */
-  .eventos-recientes { display: none; }
   .eventos-privados { padding: 14px; }
   .eventos-privados h3 { font-size: 19px; }
   .eventos-privados p { font-size: 14px; }
@@ -699,4 +687,28 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
 }
 @media (max-width: 860px) and (max-height: 700px) {
   .eventos .shows-row span { display: none; }
+}
+
+/* Foto grande de Eventos: una noche en vivo, con "Así lo vivimos" encima como un cartel */
+.eventos-foto { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; height: clamp(260px, 56svh, 540px); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8); }
+.eventos-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: brightness(1.12) saturate(1.1); transition: transform 1.2s var(--ease); }
+.eventos-foto:hover img { transform: scale(1.04); }
+.eventos-recientes {
+  position: absolute; inset: auto 0 0 0; padding: 30px 18px 12px;
+  background: linear-gradient(180deg, transparent, rgba(13, 11, 14, 0.78) 30%, rgba(13, 11, 14, 0.92));
+}
+.eventos-recientes .eventos-lista { border-top: 1px solid rgba(212, 175, 55, 0.35); }
+.eventos-recientes .eventos-lista li { grid-template-columns: 120px 1fr; padding: 4px 0; border-bottom: 0; align-items: baseline; }
+.eventos-recientes .eventos-cuando { grid-row: auto; padding-top: 0; }
+.eventos-recientes a { font-family: var(--serif); font-size: 17px; color: var(--ink); text-decoration: none; }
+.eventos-recientes a:hover { color: var(--gold); }
+@media (max-width: 860px) {
+  /* En el teléfono la foto es el fondo de toda la sección, oscurecida para que el texto se lea */
+  .eventos { position: relative; isolation: isolate; }
+  .eventos::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(13, 11, 14, 0.78), rgba(13, 11, 14, 0.9) 55%, rgba(13, 11, 14, 0.97)),
+      url("/img/barra-banda.webp") center 30% / cover no-repeat;
+  }
+  .eventos-foto { display: none; }
 }

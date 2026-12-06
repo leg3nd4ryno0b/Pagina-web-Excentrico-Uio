@@ -40,6 +40,15 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Eventos con una foto grande de una noche en vivo (reemplaza la miniatura)
+- **Qué:** la miniatura de "Fiestas de Quito" (entrada de abajo) era muy pequeña. Se reemplazó por una **foto grande** de una noche en vivo (`public/img/barra-banda.webp`, 1360×1020: la barra iluminada en rojo con la banda al fondo), ya incluida en el proyecto.
+  - **Computadora:** la foto ocupa la parte de arriba de la columna derecha (482×403 px en 1280×720 y 486×504 en 1440×900), algo más brillante, con un leve acercamiento al pasar el mouse. Sobre su borde de abajo, con un degradado, va "Así lo vivimos" (fecha y evento; cada evento enlaza a su publicación de Instagram). Debajo queda el recuadro de eventos privados.
+  - **Teléfono:** la misma foto es el **fondo de toda la sección**, oscurecida para que el texto se lea; así llama la atención sin quitar espacio.
+- **Por qué:** se pidió una imagen general (no solo de los eventos de temporada) que se vea y llame la atención.
+- **Se quitó:** `public/img/eventos-fiestas-quito.webp` y los campos `imagen`/`alt` de `recientes` en `eventos.ts`. Las fotos originales de Instagram (640 px) son demasiado pequeñas para mostrarse grandes.
+- **Archivos:** `src/components/secciones/Shows.tsx`, `src/data/eventos.ts`, `src/styles/sitio.css` (bloque "Foto grande de Eventos").
+- **Verificado:** la sección mide exactamente una pantalla en 1440×900, 1280×720, 390×844, 375×667 y 360×640.
+
 ### 2026-12-06 · Imagen de referencia en "Así lo vivimos" (Eventos)
 - **Qué:** "Fiestas de Quito" lleva una miniatura del cartel "Celebra a Quito", a la derecha de la fila. Un clic abre la publicación de Instagram. Las filas sin imagen quedan alineadas igual (fecha, título y texto en las mismas columnas).
 - **Imagen:** `public/img/eventos-fiestas-quito.webp` (360×360, 9 KB), hecha a partir de la imagen de la publicación https://www.instagram.com/excentrico_uio/p/Df0VLN6IIWc/ (640×640, la que Instagram muestra al compartir). Es de **baja resolución**: sirve como miniatura, no para mostrarla grande.
