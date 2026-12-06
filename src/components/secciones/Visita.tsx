@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { restaurante, pendiente } from "@/data/restaurante";
 
@@ -6,17 +6,20 @@ import { restaurante, pendiente } from "@/data/restaurante";
 //   1. El edificio completo ocupa un lado a toda la altura (en el teléfono, todo el ancho) y al otro lado va la dirección.
 //   2. Acercamiento continuo hacia la entrada: la foto de la puerta está colocada DENTRO de la foto del edificio,
 //      en el lugar exacto de la entrada y a su misma escala, así que crecen juntas y la puerta va ganando nitidez.
-//   3. La imagen se reduce a un arco a la izquierda (en el teléfono, arriba) y aparece la información para llegar.
+//   3. Sin cambiar de forma (rectángulo, sin arco), la imagen se reduce a un rectángulo simétrico en la página
+//      mientras sigue acercándose a las puertas. Las letras de la derecha cambian durante el paso 2, a la vez que el edificio.
 // Se reproduce una vez por visita; si se vuelve a la sección, queda en el estado final.
+// Los botones (Google Maps y Llamar) están visibles desde el primer momento, y un toque en la imagen salta al final.
+// En teléfonos bajos el rectángulo final se achica lo necesario para que la información y los botones quepan enteros.
 // Imágenes provisionales: public/img/llegar-edificio.webp y llegar-entrada.webp (se cambiarán después).
 
 // Guion de la animación (en segundos) y en qué punto del avance (0 → 1) está cada parada.
 // avance 0 = edificio, 0.5 = puerta llenando el marco, 1 = final con la información.
 const GUION = {
-  verEdificio: 1.3, // el edificio quieto antes de acercarse
-  acercarse: 3.2, // del edificio a la puerta
-  verPuerta: 0.6, // pausa frente a la puerta
-  alFinal: 2.4, // la puerta pasa al arco y aparece la información
+  verEdificio: 0.8, // el edificio quieto antes de acercarse
+  acercarse: 2.6, // del edificio a la puerta
+  verPuerta: 0.15, // un respiro frente a la puerta
+  alFinal: 1.1, // el rectángulo se reduce y se centra mientras se acerca a las puertas
 };
 
 // Foto del edificio (px) y rectángulo donde cae la foto de la entrada dentro de ella (px del edificio).
@@ -25,14 +28,33 @@ const GUION = {
 const EDIFICIO = { ancho: 1122, alto: 1402 };
 const PUERTA_EN_EDIFICIO = { x: 488.8, y: 1016, ancho: 161, alto: 254 };
 const FOTO_ENTRADA = { ancho: 1024, alto: 1536 };
+// Acercamiento extra hacia las puertas de vidrio en el paso 3, y hacia dónde (en % de la foto de la entrada).
+const ZOOM_EXTRA = 1.3;
+const PUERTAS_EN_ENTRADA = "50% 60%";
 
 type Medidas = { w: number; h: number; movil: boolean };
+
+const BARRA_MOVIL = 56; // la barra fija de abajo en el teléfono
+const ALTO_PORTADILLA_MOVIL = 210; // lo que necesita la dirección con sus botones bajo el edificio, en el teléfono
 
 export default function Visita() {
   const { ubicacion, contacto, horario } = restaurante;
   const seccion = useRef<HTMLElement>(null);
   const reducido = useReducedMotion();
   const [m, setM] = useState<Medidas>({ w: 1440, h: 900, movil: false });
+  // Alto real de la información final, para que en el teléfono quepa entera (se mide, no se adivina).
+  const refInfo = useRef<HTMLDivElement>(null);
+  const [altoInfo, setAltoInfo] = useState(420);
+  useLayoutEffect(() => {
+    const el = refInfo.current;
+    if (!el) return;
+    const medir = () => setAltoInfo(el.scrollHeight);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const control = useRef<ReturnType<typeof animate> | undefined>(undefined);
 
   useEffect(() => {
     const medir = () => setM({ w: window.innerWidth, h: window.innerHeight, movil: window.innerWidth <= 860 });
@@ -43,57 +65,93 @@ export default function Visita() {
 
   // El avance lo mueve el tiempo, no el scroll: arranca cuando la sección está casi entera en pantalla.
   const avance = useMotionValue(0);
+  // En computadora la animación TERMINA al llegar a la puerta (avance 0.5): la puerta llena la imagen a la izquierda
+  // y la información queda a la derecha (pedido expreso: "tiene que quedar así, hasta ahí").
+  // En el teléfono sigue hasta 1: la imagen se reduce para que la información y los botones quepan debajo.
+  const movilRef = useRef(m.movil);
+  movilRef.current = m.movil;
+  const meta = () => (movilRef.current ? 1 : 0.5);
   useEffect(() => {
     const el = seccion.current;
     if (!el || reducido) return;
-    let control: ReturnType<typeof animate> | undefined;
-    const total = GUION.verEdificio + GUION.acercarse + GUION.verPuerta + GUION.alFinal;
-    const t1 = GUION.verEdificio / total;
-    const t2 = (GUION.verEdificio + GUION.acercarse) / total;
-    const t3 = (GUION.verEdificio + GUION.acercarse + GUION.verPuerta) / total;
     const io = new IntersectionObserver(
       (entradas) => {
         if (!entradas.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        control = animate(avance, [0, 0, 0.5, 0.5, 1], {
-          duration: total,
-          times: [0, t1, t2, t3, 1],
-          // Acercamiento y paso al final con arranque y llegada suaves; las pausas, quietas.
-          ease: ["linear", "easeInOut", "linear", "easeInOut"],
-        });
+        if (movilRef.current) {
+          const total = GUION.verEdificio + GUION.acercarse + GUION.verPuerta + GUION.alFinal;
+          const t1 = GUION.verEdificio / total;
+          const t2 = (GUION.verEdificio + GUION.acercarse) / total;
+          const t3 = (GUION.verEdificio + GUION.acercarse + GUION.verPuerta) / total;
+          control.current = animate(avance, [0, 0, 0.5, 0.5, 1], {
+            duration: total,
+            times: [0, t1, t2, t3, 1],
+            // Acercamiento y paso al final con arranque y llegada suaves; las pausas, quietas.
+            ease: ["linear", "easeInOut", "linear", "easeInOut"],
+          });
+        } else {
+          const total = GUION.verEdificio + GUION.acercarse;
+          control.current = animate(avance, [0, 0, 0.5], {
+            duration: total,
+            times: [0, GUION.verEdificio / total, 1],
+            ease: ["linear", "easeInOut"],
+          });
+        }
       },
       { threshold: 0.85 },
     );
     io.observe(el);
     return () => {
       io.disconnect();
-      control?.stop();
+      control.current?.stop();
     };
   }, [reducido, avance]);
 
-  // --- Marco de la imagen (en px): del edificio completo a un lado → arco final
+  // Un toque en la imagen salta al final (para quien tiene prisa).
+  const saltarAlFinal = () => {
+    if (avance.get() >= meta()) return;
+    control.current?.stop();
+    control.current = animate(avance, meta(), { duration: 0.9, ease: "easeInOut" });
+  };
+
+  // --- Marco de la imagen (en px): del edificio completo a un lado → rectángulo final centrado
   const razon = EDIFICIO.ancho / EDIFICIO.alto;
   const cabecera = m.movil ? 62 : 68;
   // Paso 1: edificio entero, sin espacios a los lados.
   // En escritorio empieza bajo la barra de arriba para que no tape la azotea roja.
   const altoEscritorio = m.h - cabecera;
   const inicio = m.movil
-    ? { x: 0, y: cabecera, w: m.w, h: Math.min(m.w / razon, m.h * 0.62) }
+    ? { x: 0, y: cabecera, w: m.w, h: Math.max(200, Math.min(m.w / razon, m.h * 0.62, m.h - cabecera - BARRA_MOVIL - ALTO_PORTADILLA_MOVIL)) }
     : { x: 0, y: cabecera, w: Math.min(altoEscritorio * razon, m.w * 0.55), h: altoEscritorio };
-  // Paso 3: arco final (igual que antes).
-  const fin = m.movil
-    ? { x: m.w * 0.05, y: m.h * 0.11, w: m.w * 0.9, h: m.h * 0.3 }
-    : { x: m.w * 0.06, y: m.h * 0.12, w: m.w * 0.4, h: m.h * 0.78 };
 
-  const TRAMO_MARCO = [0.6, 0.88];
+  // Paso 3: el MISMO rectángulo de la puerta (misma proporción que el marco del paso 1, sin arco), más pequeño
+  // y simétrico en la página:
+  // - Escritorio: rectángulo + espacio + información forman un bloque centrado (mismo margen a izquierda y derecha),
+  //   y el rectángulo queda centrado en vertical bajo la barra de arriba (mismo aire arriba y abajo).
+  // - Teléfono: centrado de lado a lado, arriba; su alto es lo que sobra tras la información (96 px a 30 % de la pantalla).
+  const proporcion = inicio.w / inicio.h;
+  const separacion = Math.min(110, Math.max(48, m.w * 0.06));
+  const altoFinalEscritorio = altoEscritorio * 0.8;
+  const anchoFinalEscritorio = altoFinalEscritorio * proporcion;
+  const anchoInfo = Math.min(m.w * 0.42, 620, m.w - anchoFinalEscritorio - separacion - 96);
+  const margenEscritorio = (m.w - (anchoFinalEscritorio + separacion + anchoInfo)) / 2;
+  const arribaMovil = cabecera + 10;
+  const altoFinalMovil = Math.max(96, Math.min(m.h * 0.3, m.h - arribaMovil - 14 - altoInfo - BARRA_MOVIL - 6));
+  const anchoFinalMovil = Math.min(m.w * 0.9, altoFinalMovil * proporcion);
+  const fin = m.movil
+    ? { x: (m.w - anchoFinalMovil) / 2, y: arribaMovil, w: anchoFinalMovil, h: altoFinalMovil }
+    : { x: margenEscritorio, y: cabecera + (altoEscritorio - altoFinalEscritorio) / 2, w: anchoFinalEscritorio, h: altoFinalEscritorio };
+
+  // Tramos del avance: 0 → 0.5 acercamiento a la puerta (no cambia); 0.5 → 1 el rectángulo se reduce y centra
+  // mientras la imagen sigue acercándose a la puerta.
+  const TRAMO_ZOOM = [0, 0.5];
+  const TRAMO_MARCO = [0.5, 1];
   const x = useTransform(avance, TRAMO_MARCO, [inicio.x, fin.x]);
   const y = useTransform(avance, TRAMO_MARCO, [inicio.y, fin.y]);
   const ancho = useTransform(avance, TRAMO_MARCO, [inicio.w, fin.w]);
   const alto = useTransform(avance, TRAMO_MARCO, [inicio.h, fin.h]);
-  const radio = useTransform(avance, [0.64, 0.88], [0, 999]);
-  const borderRadius = useMotionTemplate`${radio}px ${radio}px 6px 6px`;
 
-  // --- Paso 1 → 2: acercamiento continuo
+  // --- Paso 1 → 2: acercamiento continuo (igual que antes)
   // Dónde queda la puerta dentro del marco del paso 1 (el edificio se dibuja "cover" en el marco).
   const c = Math.max(inicio.w / EDIFICIO.ancho, inicio.h / EDIFICIO.alto);
   const ox = (inicio.w - EDIFICIO.ancho * c) / 2;
@@ -107,7 +165,6 @@ export default function Visita() {
   const centroPuerta = { x: puerta.x + puerta.w / 2, y: puerta.y + puerta.h / 2 };
   // Zoom final: la puerta llena el marco (como "cover").
   const zoomFinal = Math.max(inicio.w / puerta.w, inicio.h / puerta.h);
-  const TRAMO_ZOOM = [0, 0.5];
   // Escala exponencial: la velocidad del acercamiento se siente constante (como caminar hacia la puerta).
   const zoomLog = useTransform(avance, TRAMO_ZOOM, [0, Math.log(zoomFinal)]);
   const zoom = useTransform(zoomLog, (v) => Math.exp(v));
@@ -120,35 +177,41 @@ export default function Visita() {
   const pluma = useTransform(zoom, [zoomFinal * 0.55, zoomFinal * 0.97], [14, 0]);
   const mascara = useMotionTemplate`linear-gradient(to right, transparent, #000 ${pluma}%, #000 calc(100% - ${pluma}%), transparent), linear-gradient(to bottom, transparent, #000 ${pluma}%, #000 calc(100% - ${pluma}%), transparent)`;
 
-  // --- Paso 2 → 3: relevo invisible a la capa de la entrada que se usa en el final aprobado.
-  // En el relevo esa capa ocupa exactamente el mismo lugar que la puerta ampliada; luego pasa a "cover" del arco.
-  const altoRelevo = (puerta.h * zoomFinal) / inicio.h; // en fracción del marco
-  const arribaRelevo = (1 - altoRelevo) / 2;
-  const anchoRelevo = (puerta.w * zoomFinal) / inicio.w;
-  const izqRelevo = (1 - anchoRelevo) / 2;
-  const izqEntrada = useTransform(avance, TRAMO_MARCO, [izqRelevo * 100, 0]);
-  const anchoEntrada = useTransform(avance, TRAMO_MARCO, [anchoRelevo * 100, 100]);
-  const leftEntrada = useMotionTemplate`${izqEntrada}%`;
-  const widthEntrada = useMotionTemplate`${anchoEntrada}%`;
-  const posFinal = m.movil ? 0.22 : 0.5; // encuadre vertical del arco final (en el teléfono, el letrero)
-  const altoFin = (fin.w * (FOTO_ENTRADA.alto / FOTO_ENTRADA.ancho)) / fin.h;
-  const arribaFin = -(altoFin - 1) * posFinal;
-  const arribaEntrada = useTransform(avance, TRAMO_MARCO, [arribaRelevo * 100, arribaFin * 100]);
-  const altoEntrada = useTransform(avance, TRAMO_MARCO, [altoRelevo * 100, altoFin * 100]);
-  const topEntrada = useMotionTemplate`${arribaEntrada}%`;
-  const heightEntrada = useMotionTemplate`${altoEntrada}%`;
-  const opacidadRelevo = useTransform(avance, [0.52, 0.535], [0, 1]);
-  const opacidadEdificio = useTransform(avance, [0.55, 0.57], [1, 0]);
+  // --- Paso 2 → 3: relevo invisible a una capa propia con la foto de la entrada, en el mismo lugar que la puerta ampliada.
+  // Como el rectángulo conserva su proporción, la capa se queda con las mismas medidas (en % del marco): la imagen no se
+  // deforma ni se descuadra al reducirse. Encima, un acercamiento extra suave hacia las puertas de vidrio.
+  const relevo = {
+    left: ((1 - (puerta.w * zoomFinal) / inicio.w) / 2) * 100 + "%",
+    width: ((puerta.w * zoomFinal) / inicio.w) * 100 + "%",
+    top: ((1 - (puerta.h * zoomFinal) / inicio.h) / 2) * 100 + "%",
+    height: ((puerta.h * zoomFinal) / inicio.h) * 100 + "%",
+  };
+  const zoomExtra = useTransform(avance, TRAMO_MARCO, [1, ZOOM_EXTRA]);
+  const opacidadRelevo = useTransform(avance, [0.5, 0.505], [0, 1]);
+  const opacidadEdificio = useTransform(avance, [0.505, 0.52], [1, 0]);
 
-  // --- Lado de la dirección (pasos 1 y 2) y la información final (paso 3)
-  const opacidadPortadilla = useTransform(avance, [0, 0.05, 0.5, 0.62], [1, 1, 1, 0]);
-  const subirPortadilla = useTransform(avance, [0.5, 0.62], [0, -30]);
-  const opacidadInfo = useTransform(avance, [0.72, 0.94], [0, 1]);
-  const desplazamientoInfo = useTransform(avance, [0.72, 0.94], [40, 0]);
-  const clicsInfo = useTransform(avance, (v) => (v > 0.85 ? "auto" : "none"));
+  // --- Las letras de la derecha cambian AL MISMO TIEMPO que el acercamiento (mismo tramo 0 → 0.5):
+  // la dirección en grande se va en la primera mitad y la información llega en la segunda.
+  const opacidadPortadilla = useTransform(avance, [0, 0.25], [1, 0]);
+  const subirPortadilla = useTransform(avance, [0, 0.25], [0, -24]);
+  const opacidadInfo = useTransform(avance, [0.25, 0.5], [0, 1]);
+  const desplazamientoInfo = useTransform(avance, [0.25, 0.5], [24, 0]);
+  // La información acompaña al rectángulo: al costado en escritorio, debajo en el teléfono.
+  const izquierdaInfo = useTransform([x, ancho], ([px, pw]: number[]) => px + pw + separacion);
+  const arribaInfo = useTransform([y, alto], ([py, ph]: number[]) => py + ph + 14);
+  const clicsInfo = useTransform(avance, (v) => (v > 0.4 ? "auto" : "none"));
+  const clicsPortadilla = useTransform(avance, (v) => (v < 0.2 ? "auto" : "none"));
+
+  // Con enfocables = false (copia de la portadilla) no se alcanzan con el teclado: ya están en la información.
+  const botones = (enfocables = true) => (
+    <div className="visit-actions">
+      <a className="btn btn-primary" href={ubicacion.mapa} target="_blank" rel="noopener" tabIndex={enfocables ? undefined : -1}>Abrir en Google Maps</a>
+      <a className="btn btn-ghost" href={contacto.telefono_enlace} tabIndex={enfocables ? undefined : -1}>Llamar al local</a>
+    </div>
+  );
 
   const info = (
-    <div className="llegar-info-contenido">
+    <div className="llegar-info-contenido" ref={refInfo}>
       <p className="eyebrow">Tu visita</p>
       <h2 className="section-title">Cómo llegar a Excéntrico</h2>
       <ul className="visit-list">
@@ -166,17 +229,14 @@ export default function Visita() {
             {pendiente(horario.texto) || !horario.confirmado ? "Consulta el horario por WhatsApp" : horario.texto}
           </span>
         </li>
-        <li>
+        <li className="visit-reservas">
           <span className="visit-label">Reservas</span>
           <span className="visit-value">
             <a className="link-draw" href={contacto.telefono_enlace}>{contacto.telefono}</a>
           </span>
         </li>
       </ul>
-      <div className="visit-actions">
-        <a className="btn btn-primary" href={ubicacion.mapa} target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a className="btn btn-ghost" href={contacto.telefono_enlace}>Llamar al local</a>
-      </div>
+      {botones()}
     </div>
   );
 
@@ -196,7 +256,8 @@ export default function Visita() {
   return (
     <section id="visita" className="llegar" ref={seccion}>
       <div className="llegar-escena">
-        <motion.div className="llegar-marco" style={{ x, y, width: ancho, height: alto, borderRadius }}>
+        <motion.div className="llegar-marco" style={{ x, y, width: ancho, height: alto }}
+          onClick={saltarAlFinal} title="Toca para ver la información">
           {/* Pasos 1 y 2: el edificio y, dentro de él, la foto de la puerta en su lugar exacto. Se amplían juntos. */}
           <motion.div
             className="llegar-edificio"
@@ -226,25 +287,40 @@ export default function Visita() {
               }}
             />
           </motion.div>
-          {/* Paso 3: la misma foto de la puerta, que releva a la anterior en el mismo lugar y luego se adapta al arco */}
+          {/* Paso 3: la misma foto de la puerta, que releva a la anterior en el mismo lugar y se sigue acercando a las puertas */}
           <motion.img className="llegar-entrada" src="/img/llegar-entrada.webp" width={FOTO_ENTRADA.ancho} height={FOTO_ENTRADA.alto}
             alt="Entrada de Excéntrico Rooftop: puertas de vidrio bajo el logo iluminado"
-            style={{ opacity: opacidadRelevo, left: leftEntrada, width: widthEntrada, top: topEntrada, height: heightEntrada }} />
+            style={{ opacity: opacidadRelevo, ...relevo, scale: zoomExtra, transformOrigin: PUERTAS_EN_ENTRADA }} />
         </motion.div>
 
         {/* Al otro lado del edificio: la dirección en grande (pasos 1 y 2) */}
         <motion.div
           className="llegar-portadilla"
-          style={{ opacity: opacidadPortadilla, y: subirPortadilla, left: m.movil ? 0 : inicio.w, top: m.movil ? inicio.y + inicio.h : 0 }}
+          style={{ opacity: opacidadPortadilla, y: subirPortadilla, pointerEvents: clicsPortadilla, left: m.movil ? 0 : inicio.w, top: m.movil ? inicio.y + inicio.h : 0 }}
           aria-hidden="true"
         >
           <p className="eyebrow">Tu visita</p>
           <p className="llegar-portadilla-calle">{ubicacion.calle}</p>
           <p className="llegar-portadilla-lugar">{ubicacion.sector} · {ubicacion.edificio}</p>
+          {/* Los mismos botones del final, ya desde el principio: no hay que esperar la animación.
+              (Para lectores de pantalla y teclado cuentan los de la información final.) */}
+          <div className="llegar-portadilla-botones">{botones(false)}</div>
         </motion.div>
 
         {/* Paso 3: la información */}
-        <motion.div className="llegar-info" style={{ opacity: opacidadInfo, pointerEvents: clicsInfo, x: m.movil ? 0 : desplazamientoInfo, y: m.movil ? desplazamientoInfo : 0 }}>
+        <motion.div
+          className="llegar-info"
+          style={{
+            opacity: opacidadInfo,
+            pointerEvents: clicsInfo,
+            x: m.movil ? 0 : desplazamientoInfo,
+            y: m.movil ? desplazamientoInfo : 0,
+            // Siempre las cuatro medidas: al pasar de escritorio a teléfono no deben quedar restos de la otra disposición.
+            ...(m.movil
+              ? { top: arribaInfo, left: "5vw", right: "5vw", width: "auto" }
+              : { top: 0, left: izquierdaInfo, right: "auto", width: anchoInfo }),
+          }}
+        >
           {info}
         </motion.div>
       </div>

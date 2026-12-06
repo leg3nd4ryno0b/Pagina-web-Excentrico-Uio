@@ -63,7 +63,9 @@ export default function Cabecera() {
           aria-controls="nav-principal"
           onClick={() => setAbierto((v) => !v)}
         >
-          {abierto ? "Cerrar" : "Menú"}
+          {/* "Secciones" y no "Menú": en un restaurante, "menú" se confunde con la carta de comida */}
+          <span className={"menu-icono" + (abierto ? " abierto" : "")} aria-hidden="true"><span /><span /><span /></span>
+          {abierto ? "Cerrar" : "Secciones"}
         </button>
         <ul className={"nav-links" + (abierto ? " open" : "")} id="nav-principal" onClick={() => setAbierto(false)}>
           {enlaces.map((e) => (

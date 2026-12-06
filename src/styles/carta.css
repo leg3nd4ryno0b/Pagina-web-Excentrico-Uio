@@ -239,3 +239,29 @@
   .menu-seccion, .menu-seccion > * { opacity: 1; transform: none; transition: none; }
   .menu-seccion h2::after, .menu-seccion h2::before { transform: none; transition: none; }
 }
+
+/* Botón "English": muestra u oculta las descripciones en inglés de la cocina */
+.menu-idioma {
+  min-height: 32px; padding: 0 12px; margin-left: 14px; border: 1px solid var(--oro-suave); border-radius: 999px;
+  background: none; color: var(--tinta-tenue); font: 13px var(--serif); letter-spacing: 0.08em; cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.menu-idioma[aria-pressed="true"] { background: rgba(212, 175, 55, 0.14); color: var(--tinta); }
+.menu-idioma:hover { color: var(--oro); }
+.sin-ingles .menu-desc-en { display: none; }
+
+/* Moneda e impuestos (al principio y al final de la carta) */
+.menu-nota-precios { margin-top: 14px; font-size: 13px; letter-spacing: 0.04em; color: var(--tinta-tenue); }
+.menu-nota-final { text-align: center; padding: 8px var(--gutter) 0; }
+
+/* Teléfono: platos más compactos (antes cada uno ocupaba casi una pantalla) */
+@media (max-width: 640px) {
+  .menu-idioma { margin-left: 8px; min-height: 30px; padding: 0 10px; font-size: 12px; }
+  .menu-mesa + .menu-idioma { margin-left: 8px; }
+  .menu-barra-fila > .menu-idioma:not(.menu-mesa + .menu-idioma) { margin-left: auto; }
+  .menu-barra.compacta .menu-idioma { display: none; }
+  .menu-plato { padding: 16px 4px 18px; }
+  .menu-plato h3 { margin-bottom: 6px; }
+  .menu-plato .menu-desc { font-size: 14px; line-height: 1.5; }
+  .menu-plato .menu-precio { margin-top: 10px; padding: 2px 12px; }
+}

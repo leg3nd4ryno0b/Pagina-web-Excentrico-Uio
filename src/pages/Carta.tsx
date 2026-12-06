@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { bienvenida, carta, formatoPrecio, type Grupo, type Item, type Seccion } from "@/data/carta";
+import { bienvenida, carta, formatoPrecio, notaPrecios, type Grupo, type Item, type Seccion } from "@/data/carta";
+import { pendiente } from "@/data/restaurante";
+
+// Moneda e impuestos, una sola línea. Si falta confirmar los impuestos, se ve marcado como pendiente.
+function NotaPrecios({ className }: { className: string }) {
+  return (
+    <p className={className}>
+      {notaPrecios.moneda}{" "}
+      {pendiente(notaPrecios.impuestos) ? <em className="pending">{notaPrecios.impuestos}</em> : notaPrecios.impuestos}
+    </p>
+  );
+}
 
 const todasLasSecciones = carta.flatMap((g) => g.secciones.map((s) => ({ id: s.id, titulo: s.titulo, grupo: g.id })));
 const estaAlFinal = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -17,6 +28,8 @@ export default function Carta() {
   const barra = useRef<HTMLElement>(null);
   const [compacta, setCompacta] = useState(false);
   const [mostrarArriba, setMostrarArriba] = useState(false);
+  // Descripciones en inglés: a la vista en computadora; en el teléfono se muestran solo si se piden (la carta era muy larga).
+  const [ingles, setIngles] = useState(() => typeof window === "undefined" || window.innerWidth > 640);
   // Tras tocar una pestaña o un botón, el resaltado queda fijo en lo tocado hasta que la página se detiene;
   // si no, durante el desplazamiento se iluminaban la sección anterior y las que se iban pasando.
   const fijado = useRef(false);
@@ -145,8 +158,20 @@ export default function Carta() {
   useEffect(() => {
     document.title = "La carta · Excéntrico UIO, Quito";
     const destino = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (destino) destino.scrollIntoView();
-    else window.scrollTo(0, 0);
+    if (!destino) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Llegada a una parte (/carta#cocteles, desde el libro del inicio): el título queda justo bajo la barra.
+    // Se repite cuando carga la tipografía, porque cambia el alto de lo que hay encima.
+    const irAlDestino = () => {
+      let arriba = 0;
+      for (let n: HTMLElement | null = destino; n; n = n.offsetParent as HTMLElement | null) arriba += n.offsetTop;
+      window.scrollTo(0, arriba - (barra.current?.offsetHeight ?? 0) - 12);
+    };
+    irAlDestino();
+    requestAnimationFrame(irAlDestino);
+    document.fonts?.ready.then(irAlDestino);
   }, []);
 
   useEffect(() => {
@@ -185,6 +210,9 @@ export default function Carta() {
             </ul>
           </nav>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
+          <button type="button" className="menu-idioma" aria-pressed={ingles} onClick={() => setIngles((v) => !v)}>
+            <span lang="en">English</span>
+          </button>
         </div>
         <nav aria-label="Secciones de esta parte">
           <ul className="menu-chips" ref={chips}>
@@ -199,7 +227,7 @@ export default function Carta() {
         </nav>
       </header>
 
-      <main id="menu-contenido" className="menu-entrada">
+      <main id="menu-contenido" className={"menu-entrada" + (ingles ? "" : " sin-ingles")}>
         <section className="menu-portada" aria-label="Bienvenida">
           <span className="logo-e menu-portada-logo" aria-hidden="true" />
           <p className="menu-portada-nombre">Excéntrico</p>
@@ -209,12 +237,14 @@ export default function Carta() {
             <p key={t} className="menu-portada-texto">{t}</p>
           ))}
           <p className="menu-portada-lema">{bienvenida.lema}</p>
+          <NotaPrecios className="menu-nota-precios" />
         </section>
 
         {carta.map((g) => (
           <GrupoCarta key={g.id} grupo={g} />
         ))}
 
+        <NotaPrecios className="menu-nota-precios menu-nota-final" />
         <p className="menu-fin" ref={fin}>
           <Link className="link-draw" to="/#reservar">Reservar otra visita</Link>
           <Link className="link-draw" to="/">Volver al inicio</Link>

@@ -3,7 +3,7 @@
 // - Colores, tipografía y forma de arco del local en lugar del estilo original.
 // - El scroll queda "atrapado" hasta que la foto se expande, igual que el original, pero sin romper:
 //   los enlaces del menú (#reservar...), el teclado y la preferencia de movimiento reducido.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 
 type Props = {
@@ -45,6 +45,27 @@ export default function ScrollExpandMedia({
   const [progreso, setProgreso] = useState(empiezaAbierto ? 1 : 0);
   const [mostrarContenido, setMostrarContenido] = useState(empiezaAbierto);
   const [esMovil, setEsMovil] = useState(false);
+  // Alto de la ventana, de la barra de arriba y de la barra de abajo (teléfono), y alto real de los textos bajo el arco:
+  // con ellos el arco y sus textos se centran como un bloque y "Reservar mesa" nunca queda cortado.
+  const [ventana, setVentana] = useState({ alto: 900, arriba: 68, abajo: 0 });
+  const [altoPie, setAltoPie] = useState(150);
+  // Se mide con un ResizeObserver puesto al montar el bloque de textos (ref con función: siempre encuentra el elemento).
+  const observador = useRef<ResizeObserver | null>(null);
+  const elPie = useRef<HTMLDivElement | null>(null);
+  const pantalla = useRef<HTMLDivElement>(null);
+  const pie = useCallback((el: HTMLDivElement | null) => {
+    observador.current?.disconnect();
+    elPie.current = el;
+    if (!el) return;
+    setAltoPie(el.offsetHeight);
+    observador.current = new ResizeObserver(() => setAltoPie(el.offsetHeight));
+    observador.current.observe(el);
+  }, []);
+  useEffect(() => () => observador.current?.disconnect(), []);
+  // También al cambiar el tamaño de la ventana, sin esperar al observador (que en pestañas en segundo plano se retrasa).
+  useLayoutEffect(() => {
+    if (elPie.current) setAltoPie(elPie.current.offsetHeight);
+  }, [ventana, esMovil]);
   const expandido = useRef(empiezaAbierto);
   const progresoRef = useRef(empiezaAbierto ? 1 : 0);
   const toqueY = useRef(0);
@@ -215,14 +236,30 @@ export default function ScrollExpandMedia({
   }, []);
 
   useEffect(() => {
-    const revisar = () => setEsMovil(window.innerWidth < 768);
+    const revisar = () => {
+      setEsMovil(window.innerWidth < 768);
+      const conBarra = window.innerWidth <= 860; // la barra fija de abajo (Reservar, Carta...) existe hasta 860 px
+      // Alto real de la pantalla de la portada (100dvh): es la referencia del 50 % con que se centra el arco.
+      setVentana({ alto: pantalla.current?.offsetHeight || window.innerHeight, arriba: conBarra ? 62 : 68, abajo: conBarra ? 56 : 0 });
+    };
     revisar();
     window.addEventListener("resize", revisar);
     return () => window.removeEventListener("resize", revisar);
   }, []);
 
-  const ancho = 300 + progreso * (esMovil ? 650 : 1250);
-  const alto = 400 + progreso * (esMovil ? 200 : 400);
+  // Arco cerrado: 300 × 400 px como siempre, pero en pantallas bajas se achica (con su misma forma) para que
+  // arco + 18 px + textos quepan entre la barra de arriba y el borde de abajo, con 16 px de aire.
+  const AIRE = 16;
+  const libre = ventana.alto - ventana.arriba - ventana.abajo;
+  const altoCerrado = Math.max(200, Math.min(400, libre - altoPie - 18 - AIRE * 2));
+  const anchoCerrado = altoCerrado * 0.75;
+  const ancho = anchoCerrado + progreso * (esMovil ? 950 - anchoCerrado : 1550 - anchoCerrado);
+  const alto = altoCerrado + progreso * (esMovil ? 600 - altoCerrado : 800 - altoCerrado);
+  // Bloque centrado: con el arco cerrado, el centro del arco sube lo necesario para que arco + textos queden
+  // a la misma distancia de la barra de arriba que del borde de abajo. Al abrirse vuelve al centro de la pantalla.
+  const centroBloque = ventana.arriba + libre / 2 - ventana.alto / 2;
+  const desfase = (1 - progreso) * (centroBloque - (18 + altoPie) / 2);
+  const altoVisible = Math.min(alto, ventana.alto * 0.85);
   const desplazamientoTexto = progreso * (esMovil ? 180 : 150);
   // El marco empieza como uno de los arcos de neón del local y se abre al expandirse.
   const radioArco = Math.round((1 - progreso) * 999);
@@ -243,10 +280,11 @@ export default function ScrollExpandMedia({
           </motion.div>
 
           <div className="relative z-10 mx-auto flex w-full flex-col items-center justify-start">
-            <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center">
+            <div ref={pantalla} className="relative flex h-[100dvh] w-full flex-col items-center justify-center">
               <div
                 className="absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
                 style={{
+                  top: `calc(50% + ${desfase}px)`,
                   width: `${ancho}px`,
                   height: `${alto}px`,
                   maxWidth: "95vw",
@@ -264,9 +302,22 @@ export default function ScrollExpandMedia({
                   animate={{ opacity: 0.45 - progreso * 0.3 }}
                   transition={{ duration: 0.2 }}
                 />
+                {/* Ya abierta (por ejemplo, al volver desde la carta) la ilustración no queda muda: nombre e indicación abajo */}
+                <div
+                  className="portada-pie"
+                  aria-hidden="true"
+                  style={{ opacity: Math.min(1, Math.max(0, (progreso - 0.9) * 10)) }}
+                >
+                  <span className="portada-pie-nombre">{titulo[0]} <em>{titulo[1]}</em></span>
+                  {pista && <span className="portada-pie-pista">Desliza para ver más ↓</span>}
+                </div>
               </div>
 
-              <div className="pointer-events-none absolute inset-x-0 top-[calc(50%+min(42.5vh,200px)+18px)] z-10 flex flex-col items-center gap-1 text-center">
+              <div
+                ref={pie}
+                className="pointer-events-none absolute inset-x-0 z-10 flex flex-col items-center gap-1 text-center"
+                style={{ top: `calc(50% + ${desfase + altoVisible / 2 + 18}px)` }}
+              >
                 {arriba && (
                   <p className="eyebrow" style={{ transform: `translateX(-${desplazamientoTexto}vw)` }}>{arriba}</p>
                 )}
@@ -285,7 +336,7 @@ export default function ScrollExpandMedia({
                 )}
               </div>
 
-              <div className="relative z-10 w-full" data-enter>
+              <div className="relative z-10 w-full" data-enter style={{ transform: `translateY(${desfase}px)` }}>
               <h1 className="flex w-full flex-col items-center justify-center gap-3 text-center" aria-label={tituloCompleto}>
                 <span
                   aria-hidden="true"
