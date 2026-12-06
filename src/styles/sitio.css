@@ -665,6 +665,16 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
 .eventos-cuando { grid-row: span 2; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding-top: 3px; }
 .eventos-lista strong { font-family: var(--serif); font-weight: 500; font-size: 17px; }
 .eventos-texto { color: var(--muted); font-size: 14px; }
+/* Miniatura del evento (de la publicación de Instagram): a la derecha de la fila, así fechas y títulos
+   quedan alineados aunque solo algunas filas tengan imagen */
+.eventos-lista li { grid-template-columns: 110px 1fr auto; }
+.eventos-lista li > strong, .eventos-lista li > .eventos-texto { grid-column: 2; }
+.eventos-miniatura {
+  grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 64px; height: 64px; border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--gold-soft); transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+.eventos-miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.eventos-miniatura:hover { border-color: var(--gold); transform: scale(1.06); }
 @media (max-width: 860px) {
   .eventos-grid { grid-template-columns: 1fr; gap: 16px; }
   .eventos-tambien { display: none; }

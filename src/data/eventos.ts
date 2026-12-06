@@ -22,13 +22,16 @@ export const habituales = [
   },
 ];
 
-/** Fechas especiales ya realizadas (se muestran como pasadas). Lo más nuevo, primero. */
-export const recientes = [
+/** Fechas especiales ya realizadas (se muestran como pasadas). Lo más nuevo, primero.
+ *  `imagen` (opcional): miniatura en public/img, sacada de la misma publicación de Instagram (360 px, WebP). */
+export const recientes: { cuando: string; titulo: string; texto: string; fuente: string; imagen?: string; alt?: string }[] = [
   {
     cuando: "Nov – dic 2026",
     titulo: "Fiestas de Quito",
     texto: "Pregón con la Banda Excéntrico, noche de son cubano y Rumbolé con Amaya Lucena desde España.",
     fuente: IG + "p/Df0VLN6IIWc/",
+    imagen: "/img/eventos-fiestas-quito.webp",
+    alt: "Cartel de Excéntrico Rooftop para las Fiestas de Quito: «Celebra a Quito»",
   },
   { cuando: "Oct 2026", titulo: "Halloween", texto: "", fuente: IG + "p/DfkmzpxmKUd/" },
   {

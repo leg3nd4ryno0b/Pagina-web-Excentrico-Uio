@@ -40,6 +40,15 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Imagen de referencia en "Así lo vivimos" (Eventos)
+- **Qué:** "Fiestas de Quito" lleva una miniatura del cartel "Celebra a Quito", a la derecha de la fila. Un clic abre la publicación de Instagram. Las filas sin imagen quedan alineadas igual (fecha, título y texto en las mismas columnas).
+- **Imagen:** `public/img/eventos-fiestas-quito.webp` (360×360, 9 KB), hecha a partir de la imagen de la publicación https://www.instagram.com/excentrico_uio/p/Df0VLN6IIWc/ (640×640, la que Instagram muestra al compartir). Es de **baja resolución**: sirve como miniatura, no para mostrarla grande.
+- **Para agregar las demás:** guardar la imagen en `public/img/` (360 px, WebP) y añadir `imagen` y `alt` al evento en `src/data/eventos.ts → recientes`. Faltan **Halloween** (publicación `p/DfkmzpxmKUd`) y **Primer aniversario** (`p/De2D3RVoHWd`).
+- **Derechos:** son imágenes publicadas por el propio local en su Instagram; el permiso de uso y el crédito de las fotos siguen pendientes de confirmar con la gerencia.
+- **En el teléfono** "Así lo vivimos" sigue oculto (para que la sección quepa en una pantalla), así que la miniatura solo se ve en computadora.
+- **Archivos:** `src/data/eventos.ts`, `src/components/secciones/Shows.tsx`, `src/styles/sitio.css`, `public/img/eventos-fiestas-quito.webp`.
+- **Verificado:** a 1280×720 y 1440×900 la sección sigue midiendo una pantalla; fecha y título empiezan en la misma columna en las tres filas; la imagen carga y enlaza a la publicación.
+
 ### 2026-12-06 · Sección "Eventos" con datos de Instagram, y Facebook en el pie
 - **Qué:** la sección `#shows` pasa a llamarse **"Eventos"** (también en el menú) y se rehízo con datos reales:
   - **Noches habituales** (tarjetas inclinables): Miércoles · Open Mic, Banda Excéntrico y Piano & voz (como los shows de Rosario Ricci). Debajo: "tres elencos en rotación, DJ y acrobacia aérea", que ya estaba en el sitio.

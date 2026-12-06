@@ -59,7 +59,12 @@ export default function Shows() {
             <h3 className="lista-titulo">Así lo vivimos</h3>
             <ul className="eventos-lista">
               {recientes.map((r) => (
-                <li key={r.titulo}>
+                <li key={r.titulo} className={r.imagen ? "con-imagen" : undefined}>
+                  {r.imagen && (
+                    <a className="eventos-miniatura" href={r.fuente} target="_blank" rel="noopener" aria-label={`${r.titulo} en Instagram`}>
+                      <img src={r.imagen} alt={r.alt ?? ""} width={72} height={72} loading="lazy" />
+                    </a>
+                  )}
                   <span className="eventos-cuando">{r.cuando}</span>
                   <strong>{r.titulo}</strong>
                   {r.texto && <span className="eventos-texto">{r.texto}</span>}
