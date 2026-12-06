@@ -3,12 +3,13 @@ import { Link, useSearchParams } from "react-router-dom";
 import { bienvenida, carta, formatoPrecio, notaPrecios, type Grupo, type Item, type Seccion } from "@/data/carta";
 import { pendiente } from "@/data/restaurante";
 
-// Moneda e impuestos, una sola línea. Si falta confirmar los impuestos, se ve marcado como pendiente.
+// Moneda e impuestos, una sola línea. Mientras falte confirmar los impuestos (pendiente en carta.ts),
+// no se muestra nada sobre ellos: el público no debe ver textos internos [completar].
 function NotaPrecios({ className }: { className: string }) {
   return (
     <p className={className}>
-      {notaPrecios.moneda}{" "}
-      {pendiente(notaPrecios.impuestos) ? <em className="pending">{notaPrecios.impuestos}</em> : notaPrecios.impuestos}
+      {notaPrecios.moneda}
+      {!pendiente(notaPrecios.impuestos) && " " + notaPrecios.impuestos}
     </p>
   );
 }

@@ -40,6 +40,13 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · La carta ya no muestra el pendiente del IVA al público
+- **Qué:** la nota de precios de la carta (arriba y abajo) muestra solo "Precios en dólares estadounidenses (USD)." Mientras `notaPrecios.impuestos` en `carta.ts` siga como `[completar: ¿los precios incluyen IVA y servicio?]`, no se muestra nada sobre impuestos. Cuando el local lo confirme, basta con escribir el texto en `carta.ts` y aparecerá solo.
+- **Por qué:** la fase 1 de la revisión dejó 0 textos `[completar]` visibles para el público, y este volvía a verse al principio y al final de la carta.
+- **Pendiente para la gerencia (sigue en `carta.ts`):** confirmar si los precios incluyen IVA y servicio.
+- **Archivo:** `src/pages/Carta.tsx` (`NotaPrecios`).
+- **Verificado:** 0 textos `[completar` en `/carta` a 1280×720, en `/carta` a 390×780 con el inglés activado y en `/`; la nota visible dice "Precios en dólares estadounidenses (USD)."
+
 ### 2026-12-06 · Interacciones de 21st.dev: botón magnético, luz que sigue al cursor y tarjetas inclinables
 - **Qué se eligió** (entre 6 propuestas de 21st.dev): Magnetic Button, Spotlight y Tilt Card.
 - **Botón magnético** (`src/components/ui/boton-magnetico.tsx`, de [Magnetic Button](https://21st.dev/@mohammadshehadeh/components/magnetic-button), MIT): con el mouse encima, el botón se acerca al cursor y vuelve con un resorte al salir. Está en todos los "Reservar" y "Reservar mesa" (cabecera, portada, cierre) y en "Abrir en Google Maps". El botón del formulario de reservas **no se tocó**.
