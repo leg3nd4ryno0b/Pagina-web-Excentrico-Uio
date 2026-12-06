@@ -33,6 +33,9 @@
 *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+/* Nada puede hacer que la página se desplace a lo ancho (barra horizontal abajo). "clip" no crea otro contenedor de
+   desplazamiento, así que el encaje por pantallas y los enlaces internos siguen funcionando igual. */
+html { overflow-x: clip; }
 
 body {
   margin: 0;

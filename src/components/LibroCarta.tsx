@@ -147,9 +147,11 @@ export default function LibroCarta() {
       {/* Atajo sin animación a cada parte de la carta */}
       <nav className="libro-atajos" aria-label="Ir directo a una parte de la carta">
         <span className="libro-atajos-titulo">O ve directo a</span>
-        {PARTES.map((p) => (
-          <Link key={p.id} className="link-draw" to={"/carta#" + p.id}>{p.nombre}</Link>
-        ))}
+        <div className="libro-atajos-lista">
+          {PARTES.map((p) => (
+            <Link key={p.id} to={"/carta#" + p.id}>{p.nombre}</Link>
+          ))}
+        </div>
       </nav>
       {estado === "entrando" && createPortal(<div className="velo-entrada" aria-hidden="true" />, document.body)}
     </div>
