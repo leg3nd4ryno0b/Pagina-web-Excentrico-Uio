@@ -57,7 +57,8 @@ export default function Visita() {
   const control = useRef<ReturnType<typeof animate> | undefined>(undefined);
 
   useEffect(() => {
-    const medir = () => setM({ w: window.innerWidth, h: window.innerHeight, movil: window.innerWidth <= 860 });
+    // Ancho sin la barra de desplazamiento vertical (clientWidth): así los márgenes calculados quedan exactos.
+    const medir = () => setM({ w: document.documentElement.clientWidth, h: window.innerHeight, movil: window.innerWidth <= 860 });
     medir();
     window.addEventListener("resize", medir);
     return () => window.removeEventListener("resize", medir);
@@ -133,7 +134,9 @@ export default function Visita() {
   const separacion = Math.min(110, Math.max(48, m.w * 0.06));
   const altoFinalEscritorio = altoEscritorio * 0.8;
   const anchoFinalEscritorio = altoFinalEscritorio * proporcion;
-  const anchoInfo = Math.min(m.w * 0.42, 620, m.w - anchoFinalEscritorio - separacion - 96);
+  // En computadora la animación termina con el marco grande a la izquierda (avance 0.5): la información usa el espacio
+  // que queda a su derecha, con 48 px de margen al borde (antes se salía de la pantalla en ventanas de ~1100 px).
+  const anchoInfo = Math.min(m.w * 0.42, 620, m.w - inicio.w - separacion - 48);
   const margenEscritorio = (m.w - (anchoFinalEscritorio + separacion + anchoInfo)) / 2;
   const arribaMovil = cabecera + 10;
   const altoFinalMovil = Math.max(96, Math.min(m.h * 0.3, m.h - arribaMovil - 14 - altoInfo - BARRA_MOVIL - 6));

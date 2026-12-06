@@ -40,6 +40,18 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-05 · Sin barra horizontal y "Cómo llegar" dentro de la pantalla
+- **Barra horizontal:** `html { overflow-x: clip; }` en `sitio.css`. Nada puede hacer que la página se desplace a lo ancho, ni siquiera un pequeño desborde (fondos animados, `100vw` que incluye la barra vertical, títulos que se deslizan). `clip` no crea otro contenedor de desplazamiento: el encaje por pantallas y los enlaces internos se probaron y siguen igual.
+- **"Cómo llegar" se salía por la derecha** en ventanas de ~1100 px: la información se medía para el final antiguo (rectángulo reducido) y no para el final actual (puerta grande a la izquierda). Ahora usa el espacio a la derecha de la imagen, con 48 px de margen al borde. Además el ancho se mide sin la barra de desplazamiento vertical (`clientWidth`), para que los márgenes sean exactos.
+- **Archivos:** `src/styles/sitio.css`, `src/components/secciones/Visita.tsx`.
+- **Verificado:** 1082×760: ancho de la página = ancho visible (1067), cabecera con 43 px a cada lado, información de "Cómo llegar" a 48 px del borde derecho. 1903×870: cabecera con 344 px a cada lado, sin desplazamiento horizontal.
+
+### 2026-12-05 · Atajos bajo el libro de la carta, separados
+- **Qué:** "O ve directo a" queda como una línea pequeña en mayúsculas espaciadas y, debajo, **tres botones redondeados separados** (Cocina, Cócteles, Licores) con borde dorado suave; al pasar el mouse se iluminan en dorado.
+- **Por qué:** se veía todo junto ("O ve directo aCocinaCóctelesLicores"): el servidor de la carpeta del Escritorio no había recargado `libro.css` tras copiar los archivos. Además se pidió que se viera más bonito.
+- **Archivos:** `src/components/LibroCarta.tsx` (lista `.libro-atajos-lista`), `src/styles/libro.css`.
+- **Nota:** desde ahora se trabaja en la copia del Escritorio (`OneDrive/Escritorio/Pagina web Excentrico`), que es la que sirve `localhost:5173`.
+
 ### 2026-12-05 · "Cómo llegar" termina en la puerta (computadora)
 - **Qué:** en computadora la animación ahora **termina al llegar a la puerta** (avance 0.5): la puerta llena la imagen a la izquierda, a toda la altura, y la información queda a la derecha. Ya no hay paso final de reducir y centrar. Guion: edificio 0,8 s + acercamiento 2,6 s = 3,4 s. Un toque en la imagen salta a ese mismo final.
 - **Por qué:** pedido expreso con captura: "tiene que quedar así la transición, hasta ahí".
