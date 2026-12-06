@@ -6,7 +6,7 @@ const enlaces = [
   { href: "#nosotros", texto: "Quiénes somos" },
   { href: "/carta", texto: "La carta", ruta: true },
   { href: "#horarios", texto: "Horarios" },
-  { href: "#shows", texto: "Shows" },
+  { href: "#shows", texto: "Eventos" },
   { href: "#visita", texto: "Cómo llegar" },
   { href: "#reservar", texto: "Reservar", boton: true },
 ];

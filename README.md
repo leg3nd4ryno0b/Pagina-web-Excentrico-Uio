@@ -40,6 +40,19 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Sección "Eventos" con datos de Instagram, y Facebook en el pie
+- **Qué:** la sección `#shows` pasa a llamarse **"Eventos"** (también en el menú) y se rehízo con datos reales:
+  - **Noches habituales** (tarjetas inclinables): Miércoles · Open Mic, Banda Excéntrico y Piano & voz (como los shows de Rosario Ricci). Debajo: "tres elencos en rotación, DJ y acrobacia aérea", que ya estaba en el sitio.
+  - **Eventos privados y corporativos:** "nos adaptamos a lo que necesites" y el Menú de Navidad de esta temporada, con los botones **Cotizar un evento** (WhatsApp con el mensaje listo) y **Agenda en Instagram**.
+  - **Así lo vivimos** (fechas ya pasadas): Fiestas de Quito (nov – dic 2026), Halloween y el primer aniversario (oct 2026).
+  - **Próximamente:** solo aparece si hay eventos con fecha confirmada en `proximos` (ahora está vacío). No se inventa agenda: se remite a Instagram.
+- **Fuentes:** publicaciones de Instagram de @excentrico_uio, leídas el 2026-12-06. Cada dato lleva su enlace en el nuevo `src/data/eventos.ts`. **No agregues eventos sin fuente.** Facebook (última publicación de enero de 2026) no aportó fechas vigentes, y la historia destacada "Eventos" es de hace 74 semanas.
+- **Facebook:** `contacto.facebook` en `restaurante.json` = `https://www.facebook.com/profile.php?id=100066536590598` (sin los parámetros de seguimiento del enlace compartido). Se agregó el botón de Facebook a las redes del pie (`RedesSociales.tsx`).
+- **Que quepa en una pantalla:** se quitó la foto de la banda de esta sección. En el teléfono no se muestra "Así lo vivimos"; en teléfonos de 760 px de alto o menos se ocultan la frase del piano y el texto de eventos privados; en los de 700 px o menos, la descripción de las tarjetas (quedan los títulos).
+- **Archivos:** nuevo `src/data/eventos.ts`; `src/components/secciones/Shows.tsx`, `src/components/Cabecera.tsx`, `src/components/RedesSociales.tsx`, `src/data/restaurante.json`, `src/styles/sitio.css` (bloque "Eventos").
+- **Verificado:** la sección mide exactamente una pantalla en 1440×900, 1280×720, 390×844, 375×667 y 360×640; el menú dice "Eventos"; el pie tiene Facebook; 0 textos `[completar` visibles; los botones del móvil ocupan una sola línea.
+- **Pendiente para la gerencia:** la cartelera fija (qué show hay cada noche y a qué hora) y los próximos eventos con fecha, para llenar `proximos`.
+
 ### 2026-12-06 · La carta ya no muestra el pendiente del IVA al público
 - **Qué:** la nota de precios de la carta (arriba y abajo) muestra solo "Precios en dólares estadounidenses (USD)." Mientras `notaPrecios.impuestos` en `carta.ts` siga como `[completar: ¿los precios incluyen IVA y servicio?]`, no se muestra nada sobre impuestos. Cuando el local lo confirme, basta con escribir el texto en `carta.ts` y aparecerá solo.
 - **Por qué:** la fase 1 de la revisión dejó 0 textos `[completar]` visibles para el público, y este volvía a verse al principio y al final de la carta.

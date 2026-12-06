@@ -5,6 +5,11 @@ import { cn } from "@/lib/utils";
 // (o con el teclado), se estira y muestra el nombre. En pantallas táctiles se ven abiertos.
 
 const iconos = {
+  facebook: (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3Z" />
+    </svg>
+  ),
   instagram: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
       <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -27,6 +32,7 @@ const iconos = {
 
 const redes = [
   { id: "instagram", nombre: "Instagram", href: restaurante.contacto.instagram },
+  { id: "facebook", nombre: "Facebook", href: restaurante.contacto.facebook },
   { id: "tiktok", nombre: "TikTok", href: restaurante.contacto.tiktok },
   { id: "whatsapp", nombre: "WhatsApp", href: enlaceWhatsApp() },
 ] as const;
