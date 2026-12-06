@@ -22,6 +22,39 @@ export const habituales = [
   },
 ];
 
+/** Galería de Eventos (fotos del local, en public/img). El pie dice qué se vive ahí; la fuente es la del evento. */
+export const galeria: {
+  src: string; ancho: number; alto: number; alt: string;
+  etiqueta: string; titulo: string; texto: string; enlace?: "cotizar";
+}[] = [
+  {
+    src: "/img/barra-banda.webp", ancho: 1360, alto: 1020,
+    alt: "Noche en vivo en Excéntrico: barra con botellas iluminadas en rojo y una banda tocando al fondo",
+    etiqueta: "Cada noche", titulo: "Música en vivo", texto: "Banda Excéntrico y tres elencos en rotación.",
+  },
+  {
+    src: "/img/salon-rojo-piano.webp", ancho: 765, alto: 1020,
+    alt: "Piano de cola rojo junto a los ventanales, con el mural floral del salón",
+    etiqueta: "Piano bar", titulo: "Piano & voz", texto: "Y los miércoles, Open Mic: sube a cantar.",
+  },
+  {
+    src: "/img/barra-roja-acrobata.webp", ancho: 765, alto: 1020,
+    alt: "Acróbata suspendida en un aro sobre la barra iluminada en rojo",
+    etiqueta: "Show", titulo: "Acrobacia aérea", texto: "Sobre la barra del piso 10.",
+  },
+  {
+    src: "/img/cortina-dorada-ciudad.webp", ancho: 765, alto: 1020,
+    alt: "Cortina de malla dorada frente al ventanal, con Quito de noche al fondo",
+    etiqueta: "Al cierre", titulo: "DJ", texto: "Para cerrar la noche frente a la ciudad.",
+  },
+  {
+    src: "/img/barra-dorada-estatua.webp", ancho: 1360, alto: 1020,
+    alt: "Barra dorada del local con una escultura blanca",
+    etiqueta: "A tu medida", titulo: "Eventos privados", texto: "Corporativos y celebraciones. Toca para cotizar.",
+    enlace: "cotizar",
+  },
+];
+
 /** Fechas especiales ya realizadas (se muestran como pasadas, sobre la foto). Lo más nuevo, primero. */
 export const recientes: { cuando: string; titulo: string; texto: string; fuente: string }[] = [
   {

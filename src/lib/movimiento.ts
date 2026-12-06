@@ -20,6 +20,7 @@ const REVELAR = [
   ".horarios-palabra",
   ".horarios-estado",
   ".horarios-lista li",
+  ".galeria-item",
 ].join(", ");
 
 export function useMovimientoPagina() {

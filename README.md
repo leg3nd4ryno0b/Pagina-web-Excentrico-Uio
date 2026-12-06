@@ -40,6 +40,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Eventos como galería de fotos minimalista
+- **Qué:** la sección Eventos (`#shows`) ahora es una **galería**: título y lema arriba, un mosaico de fotos y una línea con "Cotizar un evento" y "Agenda en Instagram →".
+  - **Computadora:** una foto grande a la izquierda (Música en vivo) y cuatro más pequeñas en 2×2 (Piano & voz, Acrobacia aérea, DJ, Eventos privados).
+  - **Teléfono:** la grande arriba, Piano & voz y Acrobacia en una fila y Eventos privados a lo ancho (sin la del DJ, para que quepa en una pantalla).
+- **Minimalista y llamativo:** sin marcos ni tarjetas; cada foto lleva solo una etiqueta dorada y un título. La foto grande se acerca muy despacio todo el tiempo (18 s, ida y vuelta). Al pasar el mouse, la foto se amplía y se aclara y aparece una descripción corta. Al llegar a la sección, las fotos entran escalonadas (`.galeria-item` en `movimiento.ts`). "Eventos privados" abre la cotización por WhatsApp. Con "reducir movimiento" no hay animaciones.
+- **Fotos:** todas ya estaban en el proyecto y tienen buena resolución: `barra-banda`, `salon-rojo-piano`, `barra-roja-acrobata`, `cortina-dorada-ciudad` y `barra-dorada-estatua`. El pie de cada foto dice qué se vive ahí, con datos de Instagram (`galeria` en `src/data/eventos.ts`); no afirma que la foto sea de ese evento en concreto.
+- **Salen de la vista:** las tarjetas inclinables (`tarjeta-inclinable.tsx` queda sin usar), el recuadro de eventos privados y "Así lo vivimos". Sus datos se quedan en `eventos.ts` (`habituales`, `recientes`, `privados`, `proximos`) por si se quieren volver a mostrar.
+- **Archivos:** `src/components/secciones/Shows.tsx`, `src/data/eventos.ts`, `src/lib/movimiento.ts`, `src/styles/sitio.css` (bloque "Eventos: galería minimalista", que reemplaza los estilos anteriores de Eventos).
+- **Verificado:** la sección mide exactamente una pantalla en 1440×900, 1280×720, 390×844, 375×667 y 360×640; en el teléfono los botones y el enlace quedan en una línea.
+
 ### 2026-12-06 · Eventos con una foto grande de una noche en vivo (reemplaza la miniatura)
 - **Qué:** la miniatura de "Fiestas de Quito" (entrada de abajo) era muy pequeña. Se reemplazó por una **foto grande** de una noche en vivo (`public/img/barra-banda.webp`, 1360×1020: la barra iluminada en rojo con la banda al fondo), ya incluida en el proyecto.
   - **Computadora:** la foto ocupa la parte de arriba de la columna derecha (482×403 px en 1280×720 y 486×504 en 1440×900), algo más brillante, con un leve acercamiento al pasar el mouse. Sobre su borde de abajo, con un degradado, va "Así lo vivimos" (fecha y evento; cada evento enlaza a su publicación de Instagram). Debajo queda el recuadro de eventos privados.

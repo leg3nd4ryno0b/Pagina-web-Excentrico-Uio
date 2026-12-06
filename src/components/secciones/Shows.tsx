@@ -1,77 +1,53 @@
-import TarjetaInclinable from "@/components/ui/tarjeta-inclinable";
 import { restaurante, enlaceWhatsApp } from "@/data/restaurante";
-import { habituales, recientes, privados, proximos } from "@/data/eventos";
+import { galeria } from "@/data/eventos";
 
-// Eventos: noches habituales, eventos privados y fechas recientes. Fuente: Instagram del local (ver src/data/eventos.ts).
-// No hay agenda futura inventada: si no hay próximos eventos confirmados, se invita a ver la agenda en Instagram.
+// Eventos como galería minimalista: una foto grande (con un acercamiento lento) y cuatro más pequeñas.
+// Cada foto lleva un pie corto con lo que se vive ahí; al pasar el mouse se amplía y aparece la descripción.
+// Fuentes de los eventos: Instagram del local (ver src/data/eventos.ts).
+const COTIZAR = enlaceWhatsApp("Hola, quiero cotizar un evento en Excéntrico.");
+
 export default function Shows() {
   return (
-    <section className="shows eventos" id="shows">
-      <div className="wrap eventos-grid">
-        <div>
-          <p className="eyebrow">Eventos</p>
-          <h2 className="section-title">Noches en vivo sobre Quito</h2>
-          <p className="lead eventos-lead">
-            El piano rojo es el alma de nuestras noches: fuimos los primeros en traer el piano bar a Quito.
-          </p>
-          <div className="shows-row">
-            {/* Tarjetas que se inclinan en 3D hacia el cursor, con brillo (en el celular quedan planas) */}
-            {habituales.map((h) => (
-              <TarjetaInclinable key={h.titulo}>
-                <strong>{h.titulo}</strong>
-                <span>{h.texto}</span>
-              </TarjetaInclinable>
-            ))}
+    <section className="shows galeria-eventos" id="shows">
+      <div className="wrap">
+        <div className="galeria-cabeza">
+          <div>
+            <p className="eyebrow">Eventos</p>
+            <h2 className="section-title">Noches en vivo sobre Quito</h2>
           </div>
-          <p className="eventos-tambien">También: tres elencos en rotación, DJ y acrobacia aérea sobre la barra del piso 10.</p>
+          <p className="galeria-lema">Fuimos los primeros en traer el piano bar a Quito.</p>
         </div>
 
-        <aside className="eventos-lado">
-          {/* Foto grande de una noche en vivo, con las fechas recientes encima (en el teléfono es el fondo de la sección) */}
-          <figure className="eventos-foto">
-            <img src="/img/barra-banda.webp" width={1360} height={1020} loading="lazy"
-              alt="Noche en vivo en Excéntrico: barra con botellas iluminadas en rojo y una banda tocando al fondo" />
-            <figcaption className="eventos-recientes">
-              <h3 className="lista-titulo">Así lo vivimos</h3>
-              <ul className="eventos-lista">
-                {recientes.map((r) => (
-                  <li key={r.titulo}>
-                    <span className="eventos-cuando">{r.cuando}</span>
-                    <a href={r.fuente} target="_blank" rel="noopener">{r.titulo}</a>
-                  </li>
-                ))}
-              </ul>
-            </figcaption>
-          </figure>
-          {proximos.length > 0 && (
-            <div className="eventos-bloque">
-              <h3 className="lista-titulo">Próximamente</h3>
-              <ul className="eventos-lista">
-                {proximos.map((p) => (
-                  <li key={p.fecha + p.titulo}>
-                    <span className="eventos-cuando">{p.fecha}</span>
-                    <strong>{p.titulo}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        <ul className="galeria">
+          {galeria.map((f, i) => {
+            const contenido = (
+              <>
+                <img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" />
+                <span className="galeria-pie">
+                  <span className="galeria-etiqueta">{f.etiqueta}</span>
+                  <strong>{f.titulo}</strong>
+                  <span className="galeria-texto">{f.texto}</span>
+                </span>
+              </>
+            );
+            return (
+              <li key={f.src} className={"galeria-item" + (i === 0 ? " galeria-grande" : "")}>
+                {f.enlace === "cotizar" ? (
+                  <a className="galeria-marco" href={COTIZAR} target="_blank" rel="noopener" aria-label="Cotizar un evento privado por WhatsApp">
+                    {contenido}
+                  </a>
+                ) : (
+                  <figure className="galeria-marco">{contenido}</figure>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-          <div className="eventos-privados">
-            <h3>Eventos privados y corporativos</h3>
-            <p>{privados.texto} <em>{privados.temporada}</em></p>
-            <div className="eventos-acciones">
-              <a className="btn btn-primary btn-sm" target="_blank" rel="noopener"
-                href={enlaceWhatsApp("Hola, quiero cotizar un evento en Excéntrico.")}>
-                Cotizar un evento
-              </a>
-              <a className="btn btn-ghost btn-sm" href={restaurante.contacto.instagram} target="_blank" rel="noopener">
-                Agenda en Instagram
-              </a>
-            </div>
-          </div>
-
-        </aside>
+        <div className="galeria-acciones">
+          <a className="btn btn-primary btn-sm" href={COTIZAR} target="_blank" rel="noopener">Cotizar un evento</a>
+          <a className="link-draw" href={restaurante.contacto.instagram} target="_blank" rel="noopener">Agenda en Instagram →</a>
+        </div>
       </div>
     </section>
   );
