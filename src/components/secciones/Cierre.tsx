@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { pantalla } from "@/lib/utils";
+import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 export default function Cierre() {
   return (
@@ -9,7 +10,7 @@ export default function Cierre() {
         <h2 className="sr-only">Te esperamos en Excéntrico</h2>
         <p>Av. República y Martín Carrión · La Pradera, Quito</p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href="#reservar">Reservar mesa</a>
+          <BotonMagnetico className="btn btn-primary" href="#reservar">Reservar mesa</BotonMagnetico>
           <Link className="btn btn-ghost" to="/carta">Ver la carta</Link>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 const enlaces = [
   { href: "#nosotros", texto: "Quiénes somos" },
@@ -72,9 +73,14 @@ export default function Cabecera() {
             <li key={e.href}>
               {e.ruta ? (
                 <Link className="link-draw" to={e.href}>{e.texto}</Link>
+              ) : e.boton ? (
+                // "Reservar": botón magnético (se acerca al cursor)
+                <BotonMagnetico className="btn btn-primary btn-sm nav-reservar" href={e.href}>
+                  {e.texto}
+                </BotonMagnetico>
               ) : (
                 <a
-                  className={e.boton ? "btn btn-primary btn-sm nav-reservar" : "link-draw"}
+                  className="link-draw"
                   href={e.href}
                   aria-current={activa === e.href ? "location" : undefined}
                 >

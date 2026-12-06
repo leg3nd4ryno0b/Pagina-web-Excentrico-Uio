@@ -626,3 +626,22 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   html.encaje .llegar-info .visit-list li { padding: 7px 0; }
   html.encaje .llegar-info .visit-actions { margin-top: 12px; }
 }
+
+/* ---------- Interacciones de 21st.dev (src/components/ui) ---------- */
+/* Spotlight: luz dorada que sigue al cursor (Horarios y Mixología) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight-luz {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  opacity: 0; transition: opacity 0.3s;
+}
+.spotlight-luz.spotlight-borde { inset: -1px; padding: 1px; }
+.spotlight:hover > .spotlight-luz, .spotlight:focus-within > .spotlight-luz { opacity: 1; }
+.horarios-luz { border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+/* Tarjetas inclinables de Shows: superficie suave para que se note la inclinación y el brillo */
+.shows-row .inclinable { padding: 16px 18px 20px; border-radius: 6px; transition: background-color 0.3s; }
+.shows-row .inclinable:hover { background: rgba(245, 239, 230, 0.03); }
+.inclinable-brillo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+/* En pantallas táctiles no hay cursor que seguir */
+@media (hover: none) {
+  .spotlight-luz, .inclinable-brillo { display: none; }
+}

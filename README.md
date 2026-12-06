@@ -40,6 +40,15 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Interacciones de 21st.dev: botón magnético, luz que sigue al cursor y tarjetas inclinables
+- **Qué se eligió** (entre 6 propuestas de 21st.dev): Magnetic Button, Spotlight y Tilt Card.
+- **Botón magnético** (`src/components/ui/boton-magnetico.tsx`, de [Magnetic Button](https://21st.dev/@mohammadshehadeh/components/magnetic-button), MIT): con el mouse encima, el botón se acerca al cursor y vuelve con un resorte al salir. Está en todos los "Reservar" y "Reservar mesa" (cabecera, portada, cierre) y en "Abrir en Google Maps". El botón del formulario de reservas **no se tocó**.
+- **Spotlight** (`src/components/ui/spotlight.tsx`, de [Spotlight](https://21st.dev/@kevingirelli/components/spotlight)): una luz dorada suave sigue al cursor y el borde más cercano brilla un poco. Está sobre la lista de **Horarios** y en cada cóctel de **Mixología**.
+- **Tarjeta inclinable** (`src/components/ui/tarjeta-inclinable.tsx`, basada en [Tilt Card](https://21st.dev/@my/components/tilt-card)): las tres tarjetas de **Shows** se inclinan en 3D hacia el cursor (máx. 8°) con un brillo que sigue al puntero. Su código no se pudo descargar (límite gratuito de 21st, 2 componentes por día), así que se escribió aquí a partir de su descripción.
+- **Adaptación:** sin dependencias nuevas (solo `motion`, que ya estaba; se quitó `@radix-ui/react-slot` de los originales); dorado del sitio; estilos en `sitio.css` (bloque "Interacciones de 21st.dev"). Los tres respetan "reducir movimiento" y no hacen nada en pantallas táctiles (solo reaccionan al mouse).
+- **Archivos:** los tres componentes nuevos, `Cabecera.tsx`, `Portada.tsx`, `Cierre.tsx`, `Visita.tsx`, `Shows.tsx`, `Horarios.tsx`, `Mixologia.tsx`, `sitio.css`.
+- **Verificado** en `localhost:5173` a 1440×900: "Reservar" se desplaza (19, 9) px hacia el cursor y vuelve a su sitio al salir; la tarjeta "DJ" se inclina y muestra el brillo (opacidad 1 → 0 al salir); la luz dorada aparece sobre Horarios. Un movimiento táctil no mueve el botón. `npm run build` sin errores.
+
 ### 2026-12-05 · Sin barra horizontal y "Cómo llegar" dentro de la pantalla
 - **Barra horizontal:** `html { overflow-x: clip; }` en `sitio.css`. Nada puede hacer que la página se desplace a lo ancho, ni siquiera un pequeño desborde (fondos animados, `100vw` que incluye la barra vertical, títulos que se deslizan). `clip` no crea otro contenedor de desplazamiento: el encaje por pantallas y los enlaces internos se probaron y siguen igual.
 - **"Cómo llegar" se salía por la derecha** en ventanas de ~1100 px: la información se medía para el final antiguo (rectángulo reducido) y no para el final actual (puerta grande a la izquierda). Ahora usa el espacio a la derecha de la imagen, con 48 px de margen al borde. Además el ancho se mide sin la barra de desplazamiento vertical (`clientWidth`), para que los márgenes sean exactos.
