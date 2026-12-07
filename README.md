@@ -40,6 +40,20 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-06 · Mixología interactiva con vaso que se sirve, portada con "Edificio Presidente" y carta siempre bilingüe
+- **Portada:** bajo el arco ahora dice **"Edificio Presidente · Pisos 10 y 11"** (antes "La Pradera · Pisos 10 y 11"). `Portada.tsx`.
+- **Carta:** se quitó el botón "English". Las descripciones en inglés se ven **siempre**, en computadora y en el teléfono, y no se pueden ocultar. `Carta.tsx` (sin el estado `ingles`) y `carta.css` (sin `.menu-idioma` ni `.sin-ingles`).
+- **Mixología (sección nueva):**
+  - **Fondo:** la foto real de la barra (`public/img/barra-mixologia.webp`, enviada por el equipo) a toda la sección, que se acerca despacio al desplazarse, con un velo oscuro donde va el texto.
+  - **Vaso sobre la barra** (`src/components/ui/copa-liquida.tsx`, SVG): se llena con un **chorro** al llegar a la sección. Tiene dos olas animadas, burbujas que suben, hielos que flotan, y el líquido **se inclina hacia el mouse**.
+  - **Elegir un cóctel** (pasar el mouse o tocar): el vaso se vacía y se vuelve a servir con el color de ese cóctel y su decoración en el borde: tomate cherry (Bloody Mary), rodaja de toronja (Raíces del Valle) o panal (Flor de Colmena). Si se pasa el mouse por varios seguidos, termina el servido y sirve el último. Tocar el vaso sirve el siguiente.
+  - **Turnos automáticos:** si nadie toca nada, los cócteles se turnan solos cada 5 s; se detienen al primer toque.
+  - **Hojas amazónicas** dibujadas en SVG en las esquinas: se mecen y se desplazan con el mouse.
+  - **De 21st.dev:** se buscaron efectos de líquido y no había ninguno que sirviera un vaso; las burbujas toman la idea de [Floating Bubbles Background](https://21st.dev/@uniquesonu/components/floating-bubbles-background) y el resto se hizo a medida. La lista sigue usando el Spotlight dorado.
+  - **Rendimiento y accesibilidad:** las animaciones se pausan cuando la sección no está a la vista; con "reducir movimiento" el vaso queda lleno y quieto, sin turnos automáticos. Cada cóctel es un botón (`aria-pressed`) y el vaso tiene texto alternativo.
+  - **Teléfono:** una columna (título, vaso al centro, lista a todo el ancho). En pantallas de hasta 760 px de alto el vaso se achica y solo el cóctel elegido muestra su descripción.
+  - Archivos: `Mixologia.tsx`, `copa-liquida.tsx`, `src/styles/mixologia.css` (importado en `index.css`).
+- **Verificado** en `localhost:5173`: 1440×900, el vaso se llena con el chorro y cambia a Raíces del Valle (toronja) y Flor de Colmena (panal, color `rgb(217, 156, 43)`). 390×844: vaso centrado (119 px a cada lado) y la lista termina a 744 px (barra en 787). 375×667: termina a 611 px (barra en 635). Sin desplazamiento horizontal. Carta: 0 botones "English" y 23 de 23 descripciones en inglés visibles. `npm run build` sin errores.
 ### 2026-12-06 · Eventos como galería de fotos minimalista
 - **Qué:** la sección Eventos (`#shows`) ahora es una **galería**: título y lema arriba, un mosaico de fotos y una línea con "Cotizar un evento" y "Agenda en Instagram →".
   - **Computadora:** una foto grande a la izquierda (Música en vivo) y cuatro más pequeñas en 2×2 (Piano & voz, Acrobacia aérea, DJ, Eventos privados).

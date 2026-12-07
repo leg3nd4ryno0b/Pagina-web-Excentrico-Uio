@@ -6,6 +6,7 @@
 @import "./styles/carta.css" layer(components);
 @import "./styles/fondo-carta.css" layer(components);
 @import "./styles/libro.css" layer(components);
+@import "./styles/mixologia.css" layer(components);
 
 /* Portada (scroll expansion hero) */
 .portada { background: radial-gradient(ellipse at 50% 40%, #1b2340 0%, #0d0b0e 65%); }

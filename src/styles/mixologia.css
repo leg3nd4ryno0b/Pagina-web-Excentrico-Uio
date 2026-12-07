@@ -1,0 +1,125 @@
+/* ======================================================================
+   MIXOLOGÍA (Mixologia.tsx + components/ui/copa-liquida.tsx)
+   Foto de la barra de fondo, hojas amazónicas, vaso con líquido y lista de cócteles.
+   ====================================================================== */
+
+main > section.mix-wow { position: relative; overflow: hidden; isolation: isolate; background: #0d0b0e; }
+
+/* Fondo: la barra real, con un velo oscuro más fuerte donde va el texto */
+.mix-fondo {
+  position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 30% 55%; transform-origin: 30% 60%;
+}
+.mix-velo {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    linear-gradient(180deg, #0d0b0e 0%, rgba(13, 11, 14, 0) 16%, rgba(13, 11, 14, 0) 84%, #0d0b0e 100%),
+    linear-gradient(90deg, rgba(13, 11, 14, 0.35) 0%, rgba(13, 11, 14, 0.45) 34%, rgba(13, 11, 14, 0.9) 58%, #0d0b0e 100%);
+}
+
+/* Hojas amazónicas en los bordes: se mecen despacio y se desplazan con el mouse (Mixologia.tsx) */
+.mix-hojas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.mix-hoja { position: absolute; width: clamp(110px, 13vw, 210px); height: auto; overflow: visible; animation: mecer 7s ease-in-out infinite; }
+.mix-hoja-lamina { fill: #1d3a2d; stroke: rgba(212, 175, 55, 0.35); stroke-width: 1.2; }
+.mix-hoja-nervio, .mix-hoja-nervio path { fill: none; stroke: rgba(212, 175, 55, 0.45); stroke-width: 1.4; stroke-linecap: round; }
+.mix-hoja.h1 { left: -3%; top: 4%; transform-origin: 50% 100%; rotate: 128deg; animation-duration: 8s; }
+.mix-hoja.h2 { left: -7%; bottom: -16%; transform-origin: 50% 100%; rotate: 38deg; animation-duration: 6.5s; animation-delay: -2s; }
+.mix-hoja.h3 { right: -4%; top: -6%; transform-origin: 50% 100%; rotate: -150deg; width: clamp(90px, 10vw, 160px); animation-duration: 7.5s; animation-delay: -4s; opacity: 0.8; }
+.mix-hoja.h4 { right: -3%; bottom: -10%; transform-origin: 50% 100%; rotate: -30deg; animation-duration: 9s; animation-delay: -1s; }
+@keyframes mecer { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+
+/* Escena: el vaso sobre la barra (izquierda) y el texto con la lista (derecha) */
+.mix-escena { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.mix-vaso { position: relative; justify-self: center; display: grid; place-items: center; cursor: pointer; }
+.mix-halo {
+  position: absolute; inset: 12% -10% 0; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--color-coctel), transparent);
+  opacity: 0.42; filter: blur(30px); transition: background 0.8s;
+  animation: latir 4s ease-in-out infinite;
+}
+@keyframes latir { 0%, 100% { opacity: 0.32; } 50% { opacity: 0.5; } }
+.mix-texto .lead { margin-top: 16px; }
+
+/* El vaso */
+.copa { width: auto; height: clamp(260px, 54svh, 480px); overflow: visible; display: block; }
+.copa-sombra { fill: rgba(0, 0, 0, 0.55); }
+.copa-vidrio { fill: rgba(245, 239, 230, 0.05); }
+.copa-contorno { fill: none; stroke: rgba(245, 239, 230, 0.6); stroke-width: 2.4; stroke-linejoin: round; }
+.copa-brillo { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 5; stroke-linecap: round; }
+.copa-brillo-fino { stroke-width: 2.5; stroke: rgba(255, 255, 255, 0.22); }
+.palillo { stroke: #e9dcc0; stroke-width: 2.6; stroke-linecap: round; }
+.ola-frente { animation: ola 3.2s linear infinite; }
+.ola-atras { animation: ola-atras 4.8s linear infinite; }
+@keyframes ola { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+@keyframes ola-atras { from { transform: translateX(-200px); } to { transform: translateX(0); } }
+.burbuja { opacity: 0; animation: subir 3s ease-in infinite; }
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.85; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(var(--recorrido, -150px)); opacity: 0; }
+}
+.hielo { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
+.hielo-1 { animation: flotar 3.6s ease-in-out infinite; }
+.hielo-2 { animation: flotar 4.2s ease-in-out infinite reverse; }
+@keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(4px) rotate(5deg); } }
+
+/* Las animaciones descansan cuando la sección no se ve (no gastan batería ni procesador) */
+.mix-wow:not(.en-vista) :is(.mix-hoja, .mix-halo, .ola-frente, .ola-atras, .burbuja, .hielo-1, .hielo-2) { animation-play-state: paused; }
+
+/* Lista de cócteles: cada uno es un botón que lo sirve en el vaso */
+.mix-lista li { padding: 0; cursor: pointer; }
+.mix-lista li.activo { border-color: var(--gold); background: rgba(42, 77, 62, 0.6); transform: translateX(8px); }
+.mix-lista button {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center;
+  width: 100%; padding: 14px 18px; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer;
+}
+.mix-lista button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--radius); }
+.mix-gota {
+  width: 14px; height: 14px; border-radius: 50% 50% 50% 0; rotate: -45deg;
+  box-shadow: 0 0 12px currentColor; transition: transform 0.3s;
+}
+.mix-lista li.activo .mix-gota { transform: scale(1.35); }
+.mix-nombre { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.mix-lista .mix-nombre strong { font-size: 22px; }
+.mix-nombre small { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.mix-desc { grid-column: 2; }
+
+/* Teléfono y tablet: una columna. Título, el vaso al centro y la lista a todo el ancho */
+@media (max-width: 860px) {
+  .mix-velo { background: linear-gradient(180deg, #0d0b0e 0%, rgba(13, 11, 14, 0.6) 20%, rgba(13, 11, 14, 0.78) 62%, #0d0b0e 100%); }
+  .mix-escena { grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+  .mix-texto { display: contents; }
+  .mix-texto .eyebrow { grid-row: 1; margin: 0; }
+  .mix-texto .section-title { grid-row: 2; }
+  .mix-texto .mix-lead { display: none; }
+  .mix-vaso { grid-row: 3; justify-self: center; }
+  .mix-lista { grid-row: 4; margin: 0; gap: 8px; }
+  .copa { height: clamp(150px, 27svh, 240px); }
+  .mix-lista li.activo { transform: none; }
+  .mix-lista button { padding: 9px 12px; column-gap: 10px; }
+  .mix-lista .mix-nombre strong { font-size: 17px; }
+  .mix-nombre small { font-size: 10px; }
+  .mix-desc { font-size: 13px !important; line-height: 1.35; }
+  .mix-hoja { width: 92px; opacity: 0.55; }
+  .mix-hoja.h1, .mix-hoja.h3 { display: none; }
+  .mix-hoja.h2 { left: -12%; bottom: 8%; }
+  .mix-hoja.h4 { right: -12%; bottom: 6%; }
+}
+
+/* Teléfonos bajos: vaso más pequeño y solo el cóctel elegido muestra su descripción */
+@media (max-width: 860px) and (max-height: 760px) {
+  .copa { height: clamp(120px, 23svh, 175px); }
+  .mix-lista li:not(.activo) .mix-desc { display: none; }
+  html.encaje #mixologia .section-title { font-size: clamp(24px, 7vw, 30px); }
+}
+
+/* Chorro al servir y salpicadura */
+.chorro-brillo { fill: rgba(255, 255, 255, 0.35); }
+.gotita { opacity: 0; animation: salpicar 0.6s ease-out infinite; transform-box: fill-box; }
+.gotita:nth-child(odd) { --lado: -1; }
+.gotita:nth-child(even) { --lado: 1; }
+@keyframes salpicar {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(calc(var(--lado) * 6px), -16px); opacity: 0; }
+}

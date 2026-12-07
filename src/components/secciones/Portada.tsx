@@ -18,7 +18,7 @@ export default function Portada() {
         pista="Desliza para entrar"
         acciones={
           <>
-            <p className="portada-lugar">La Pradera · Pisos 10 y 11</p>
+            <p className="portada-lugar">Edificio Presidente · Pisos 10 y 11</p>
             <BotonMagnetico className="btn btn-primary btn-sm portada-reservar" href="#reservar">Reservar mesa</BotonMagnetico>
           </>
         }

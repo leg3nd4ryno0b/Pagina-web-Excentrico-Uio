@@ -29,8 +29,6 @@ export default function Carta() {
   const barra = useRef<HTMLElement>(null);
   const [compacta, setCompacta] = useState(false);
   const [mostrarArriba, setMostrarArriba] = useState(false);
-  // Descripciones en inglés: a la vista en computadora; en el teléfono se muestran solo si se piden (la carta era muy larga).
-  const [ingles, setIngles] = useState(() => typeof window === "undefined" || window.innerWidth > 640);
   // Tras tocar una pestaña o un botón, el resaltado queda fijo en lo tocado hasta que la página se detiene;
   // si no, durante el desplazamiento se iluminaban la sección anterior y las que se iban pasando.
   const fijado = useRef(false);
@@ -211,9 +209,6 @@ export default function Carta() {
             </ul>
           </nav>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
-          <button type="button" className="menu-idioma" aria-pressed={ingles} onClick={() => setIngles((v) => !v)}>
-            <span lang="en">English</span>
-          </button>
         </div>
         <nav aria-label="Secciones de esta parte">
           <ul className="menu-chips" ref={chips}>
@@ -228,7 +223,8 @@ export default function Carta() {
         </nav>
       </header>
 
-      <main id="menu-contenido" className={"menu-entrada" + (ingles ? "" : " sin-ingles")}>
+      {/* Las descripciones en inglés se ven siempre (no hay botón para ocultarlas) */}
+      <main id="menu-contenido" className="menu-entrada">
         <section className="menu-portada" aria-label="Bienvenida">
           <span className="logo-e menu-portada-logo" aria-hidden="true" />
           <p className="menu-portada-nombre">Excéntrico</p>
