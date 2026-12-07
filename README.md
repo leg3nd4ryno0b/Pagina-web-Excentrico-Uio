@@ -40,6 +40,11 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-07 · Libro: "Toca la carta" también en ventanas estrechas y la tapa cerrada sin texto encima
+- **Texto:** el cambio anterior solo detectaba pantallas táctiles, y una sola vez al cargar; en un navegador de computadora con la ventana estrecha seguía diciendo "Pasa el cursor…". Ahora `LibroCarta.tsx` usa `(hover: none), (pointer: coarse), (max-width: 860px)` y se actualiza si cambia el tamaño de la ventana: en pantallas de hasta 860 px siempre dice **"Toca la carta para abrirla"** (y "Toca una parte del índice…").
+- **"ELIGE UNA PARTE" se veía encima de "LA CARTA" con el libro cerrado:** el texto del pie del índice parpadeaba (animación de opacidad), y eso lo ponía en una capa propia que el navegador dibujaba por encima de la tapa. Ahora (`libro.css`) solo parpadea con el libro abierto (`.estado-abierto .pagina-pie`), y con el libro cerrado las hojas interiores se ocultan (`visibility: hidden`). Al cerrar, se ocultan 1,4 s después, cuando la tapa ya terminó de cerrarse, para que no se vea una página equivocada durante el cierre.
+- **Verificado a 390×844:** el texto dice "Toca la carta para abrirla"; la página no contiene "mouse"; la tapa cerrada se ve limpia (solo "LA CARTA"); al abrir y entrar, las hojas vuelven a verse y pasan hasta la última página.
+
 ### 2026-12-07 · Revisión: textos sin "mouse", fuente del lema, paleta en La carta y Mixología, pie
 - **Libro de la carta:** el texto para computadora dice "Pasa el cursor sobre la carta para abrirla" (antes "…el mouse…"). En pantallas táctiles sigue "Toca la carta para abrirla"; ahora se detecta con `(hover: none), (pointer: coarse)`. Ningún texto del sitio dice "mouse". `LibroCarta.tsx`.
 - **Lema de Eventos con fuente:** "Fuimos los primeros en traer el piano bar a Quito." sale de `lema` en `eventos.ts`, con su fuente: publicación de Instagram del 11 de octubre de 2026 sobre el Piano Rojo (`reel/DeYVCACuBuf`). Es lo que afirma el propio local.

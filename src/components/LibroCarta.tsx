@@ -25,7 +25,15 @@ export default function LibroCarta() {
   const cierre = useRef<number | undefined>(undefined);
   const tactil = useRef(false);
   // Pantalla táctil sin mouse: cambia el texto de las indicaciones.
-  const [esTactil] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches);
+  // Pantalla táctil o estrecha (teléfono, o ventana angosta): textos de "Toca…". Se actualiza si cambia la ventana.
+  const CONSULTA_TACTIL = "(hover: none), (pointer: coarse), (max-width: 860px)";
+  const [esTactil, setEsTactil] = useState(() => typeof window !== "undefined" && window.matchMedia(CONSULTA_TACTIL).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(CONSULTA_TACTIL);
+    const alCambiar = () => setEsTactil(mq.matches);
+    mq.addEventListener("change", alCambiar);
+    return () => mq.removeEventListener("change", alCambiar);
+  }, []);
 
   useEffect(() => () => window.clearTimeout(cierre.current), []);
 

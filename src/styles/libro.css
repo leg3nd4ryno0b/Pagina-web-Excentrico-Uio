@@ -119,9 +119,13 @@
 .indice li small { font-size: calc(var(--pw) * 0.036); letter-spacing: 0.06em; color: #5b4f49; }
 .pagina-pie {
   text-align: center; font-size: calc(var(--pw) * 0.034); letter-spacing: 0.3em; text-transform: uppercase; color: var(--oro-tinta);
-  animation: latido 2.4s ease-in-out infinite;
 }
 @keyframes latido { 50% { opacity: 0.45; } }
+/* El parpadeo solo con el libro abierto: una animación de opacidad crea una capa propia que el navegador
+   dibujaba encima de la tapa cerrada ("ELIGE UNA PARTE" sobre "LA CARTA"). Además, con el libro cerrado
+   las hojas interiores se ocultan (nadie debe verlas a través de la tapa). */
+.estado-abierto .pagina-pie { animation: latido 2.4s ease-in-out infinite; }
+.estado-cerrado .hoja { visibility: hidden; transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.3, 1), visibility 0s linear 1.4s; } /* se ocultan cuando la tapa ya se cerró */
 
 .pagina-titulo { margin-top: 30%; text-align: center; font-size: calc(var(--pw) * 0.12); font-style: italic; color: var(--vino); }
 .pagina-lista { margin-top: 10%; text-align: center; font-size: calc(var(--pw) * 0.04); line-height: 1.7; color: #5b4f49; letter-spacing: 0.04em; }
