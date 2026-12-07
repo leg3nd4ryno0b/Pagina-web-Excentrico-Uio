@@ -368,7 +368,9 @@ html.encaje main > section#visita.llegar {
 .horarios-lista li.hoy .horarios-hora { color: var(--gold); }
 
 /* ---------- Pie ---------- */
-.site-footer { border-top: 1px solid var(--line); padding: 40px 0 120px; font-size: 14px; color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; color: var(--muted); }
+/* En el teléfono, espacio para la barra fija de abajo (Reservar · Carta · Llegar · Llamar) */
+@media (max-width: 860px) { .site-footer { padding-bottom: 120px; } }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }

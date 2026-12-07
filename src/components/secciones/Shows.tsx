@@ -1,5 +1,5 @@
 import { restaurante, enlaceWhatsApp } from "@/data/restaurante";
-import { galeria } from "@/data/eventos";
+import { galeria, lema } from "@/data/eventos";
 
 // Eventos como galería minimalista: una foto grande (con un acercamiento lento) y cuatro más pequeñas.
 // Cada foto lleva un pie corto con lo que se vive ahí; al pasar el mouse se amplía y aparece la descripción.
@@ -15,7 +15,7 @@ export default function Shows() {
             <p className="eyebrow">Eventos</p>
             <h2 className="section-title">Noches en vivo sobre Quito</h2>
           </div>
-          <p className="galeria-lema">Fuimos los primeros en traer el piano bar a Quito.</p>
+          <p className="galeria-lema">{lema.texto}</p>
         </div>
 
         <ul className="galeria">

@@ -1,5 +1,5 @@
 // Fondo elegido por la clienta para la sección de la carta (opción A):
-// manchas de luz vino, dorado y azul noche que se mueven despacio, como la luz del local.
+// manchas de luz vino y dorado que se mueven despacio, como la luz del local (sin azul ni verde desde 2026-12-07).
 export default function FondoCarta() {
   return (
     <div className="fondo-aurora" aria-hidden="true">

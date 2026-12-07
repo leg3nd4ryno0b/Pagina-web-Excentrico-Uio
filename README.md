@@ -40,6 +40,19 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-07 · Revisión: textos sin "mouse", fuente del lema, paleta en La carta y Mixología, pie
+- **Libro de la carta:** el texto para computadora dice "Pasa el cursor sobre la carta para abrirla" (antes "…el mouse…"). En pantallas táctiles sigue "Toca la carta para abrirla"; ahora se detecta con `(hover: none), (pointer: coarse)`. Ningún texto del sitio dice "mouse". `LibroCarta.tsx`.
+- **Lema de Eventos con fuente:** "Fuimos los primeros en traer el piano bar a Quito." sale de `lema` en `eventos.ts`, con su fuente: publicación de Instagram del 11 de octubre de 2026 sobre el Piano Rojo (`reel/DeYVCACuBuf`). Es lo que afirma el propio local.
+- **Fondo de "La carta" (`fondo-carta.css`, `FondoCarta.tsx`):** sin azul ni verde. Las manchas de luz son solo vino (`#5a1520`, `#b81d24`) y dorado (`#d4af37`) sobre noche.
+- **Hojas de Mixología:** casi negras (paleta noche) con el reflejo dorado; antes, verde. `Mixologia.tsx`.
+- **Pie:** el relleno inferior de 120 px (espacio para la barra fija de abajo) solo se aplica en pantallas de hasta 860 px; en escritorio es de 40 px. `sitio.css`.
+- **No se hizo, y por qué:**
+  - **"Bloody Mary clarificado":** no se renombró. En la carta oficial (PDF del menú, `carta.ts`) se llama **"Bloody Mary clásico"** y su descripción ya dice "jugo de tomate clarificado". Cambiar el nombre sería inventar uno que el local no usa. Si la gerencia lo quiere así, se cambia en `carta.ts` y en `Mixologia.tsx`.
+  - **Prueba final en un teléfono real:** no se puede hacer desde aquí (solo hay navegador de escritorio con tamaños de teléfono simulados). **Pendiente:** en un teléfono real, abrir la portada deslizando, recorrer todo, volver al arco, abrir la carta desde la barra de abajo y tocar el libro; anotar los resultados aquí.
+- **Pendiente para la gerencia:** la foto de la puerta (`public/img/llegar-entrada.webp`, final de "Cómo llegar") muestra el letrero **"EST. 2023"**, pero el local abrió en 2025 y el sitio dice "Est. 2025". **No se edita con IA:** hace falta una foto real de la entrada o que la gerencia confirme el año.
+- **Archivos:** `src/components/LibroCarta.tsx`, `src/data/eventos.ts`, `src/components/secciones/Shows.tsx`, `src/styles/fondo-carta.css`, `src/components/FondoCarta.tsx`, `src/components/secciones/Mixologia.tsx`, `src/styles/sitio.css`.
+- **Verificado:** a 390×844 la página no contiene "mouse"; pie con 40 px abajo en 1440×900 y 120 px en 390×844; "La carta" solo con vino y dorado; hojas de Mixología oscuras con reflejo dorado.
+
 ### 2026-12-07 · Transición del libro más suave, carta arriba al instante y hojas de Mixología fotográficas
 - **Libro → carta (`libro.css`, `LibroCarta.tsx`, `carta.css`):** la versión de 1,7 s (entrada de abajo) se sentía rápida y tosca. Ahora dura **2,6 s**: la tapa termina de abrirse (0,6 s); cada hoja pasa en 0,9 s con arranque y llegada suaves (a los 0,45 / 0,8 / 1,15 s); el acercamiento (`ease-in-out`, hasta ×2,6 en vez de ×3,4) y el fundido a negro empiezan al 60 % y al 66 % y se solapan con la última hoja. La carta aparece con un fundido más suave (1,2 s, 14 px). Se mantiene el arreglo de que las hojas no pasen encima de la tapa.
 - **"Ver la carta" bajaba y luego subía (`Carta.tsx`):** la carta se mostraba con la posición que traía el inicio (muy abajo) y después volvía arriba con la animación de `html { scroll-behavior: smooth }`. Ahora la posición se pone en un `useLayoutEffect` (antes de pintarse) y con `behavior: "instant"`, también al llegar a `/carta#parte`. Verificado: desde "Ver la carta" del cierre (página en 7308 px), el primer cuadro de la carta ya está en 0.

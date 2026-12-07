@@ -25,7 +25,7 @@ export default function LibroCarta() {
   const cierre = useRef<number | undefined>(undefined);
   const tactil = useRef(false);
   // Pantalla táctil sin mouse: cambia el texto de las indicaciones.
-  const [esTactil] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches);
+  const [esTactil] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches);
 
   useEffect(() => () => window.clearTimeout(cierre.current), []);
 
@@ -139,7 +139,7 @@ export default function LibroCarta() {
       </div>
       <p className="libro-pista" aria-live="polite">
         {estado === "cerrado"
-          ? esTactil ? "Toca la carta para abrirla" : "Pasa el mouse por la carta para abrirla"
+          ? esTactil ? "Toca la carta para abrirla" : "Pasa el cursor sobre la carta para abrirla"
           : estado === "abierto"
             ? esTactil ? "Toca una parte del índice para entrar" : "Haz clic en una parte del índice para entrar"
             : " "}

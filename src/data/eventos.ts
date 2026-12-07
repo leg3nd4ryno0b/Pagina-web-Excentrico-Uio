@@ -3,6 +3,10 @@
 
 const IG = "https://www.instagram.com/excentrico_uio/";
 
+/** Lema de la sección. Fuente: publicación del 11 de octubre de 2026 sobre el Piano Rojo
+ *  ("fuimos los primeros en traer el concepto de Piano Bar a la ciudad de Quito"). Es lo que afirma el propio local. */
+export const lema = { texto: "Fuimos los primeros en traer el piano bar a Quito.", fuente: IG + "reel/DeYVCACuBuf/" };
+
 /** Lo que se repite: shows y noches habituales. */
 export const habituales = [
   {

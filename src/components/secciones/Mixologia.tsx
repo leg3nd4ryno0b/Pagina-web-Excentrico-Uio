@@ -24,7 +24,7 @@ const TURNO_MS = 6000;
 
 const HOJA = "M100 416 C97 346 22 306 16 206 C10 112 58 44 100 6 C146 46 192 116 184 210 C176 306 103 344 100 416 Z";
 
-// Hoja tropical en primer plano: solo la silueta, rellena con un degradado verde muy oscuro y un leve reflejo dorado.
+// Hoja tropical en primer plano: solo la silueta, casi negra (paleta noche) con un reflejo dorado.
 // Sin nervios ni contornos (se veían dibujos); el desenfoque de mixologia.css la hace parecer una hoja real fuera de foco.
 function Hoja({ className }: { className: string }) {
   const id = useId().replace(/:/g, "");
@@ -32,9 +32,9 @@ function Hoja({ className }: { className: string }) {
     <svg className={"mix-hoja " + className} viewBox="0 0 200 420" aria-hidden="true">
       <defs>
         <linearGradient id={"hg" + id} x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stopColor="#3a6b48" />
-          <stop offset="0.5" stopColor="#1c3d29" />
-          <stop offset="1" stopColor="#0b1810" />
+          <stop offset="0" stopColor="#2e2a22" />
+          <stop offset="0.5" stopColor="#16140f" />
+          <stop offset="1" stopColor="#070605" />
         </linearGradient>
         {/* Pliegue central: una mitad más iluminada y la otra en sombra, en vez de nervios dibujados */}
         <linearGradient id={"hp" + id} x1="0" y1="0" x2="1" y2="0">
