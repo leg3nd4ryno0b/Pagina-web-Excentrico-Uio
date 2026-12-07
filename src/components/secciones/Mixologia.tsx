@@ -4,7 +4,6 @@ import Spotlight from "@/components/ui/spotlight";
 
 // Mixología con plantas amazónicas.
 // - Fondo: la barra real (public/img/barra-mixologia.webp), que se acerca despacio al desplazarse.
-// - Hojas amazónicas en los bordes que se mecen y se mueven con el mouse (profundidad).
 // - Al centro, el cóctel elegido en video: bucles de 4 s renderizados en Unreal Engine (Path Tracer) a partir de la
 //   foto real del Bloody Mary y del estilo de fotos del local (ver docs/cocteles-unreal-v2.md). La tarjeta se inclina
 //   un poco hacia el mouse. Al elegir otro cóctel, su video aparece encima con un fundido.
@@ -21,22 +20,6 @@ const COCTELES: Coctel[] = [
 ];
 
 const TURNO_MS = 6000;
-
-// Hoja amazónica (tipo costilla de Adán simplificada): silueta, nervio central y nervios laterales.
-function Hoja({ className }: { className: string }) {
-  return (
-    <svg className={"mix-hoja " + className} viewBox="0 0 120 260" aria-hidden="true">
-      <path d="M60 255 C58 200 10 170 12 110 C14 55 48 18 60 4 C72 18 106 55 108 110 C110 170 62 200 60 255 Z" className="mix-hoja-lamina" />
-      <path d="M60 252 L60 12" className="mix-hoja-nervio" />
-      {[40, 70, 100, 130, 160, 190].map((y, i) => (
-        <g key={y} className="mix-hoja-nervio">
-          <path d={`M60 ${y + 10} Q${36 - i} ${y} ${22 + i * 2} ${y - 14}`} />
-          <path d={`M60 ${y + 10} Q${84 + i} ${y} ${98 - i * 2} ${y - 14}`} />
-        </g>
-      ))}
-    </svg>
-  );
-}
 
 export default function Mixologia() {
   const seccion = useRef<HTMLElement>(null);
@@ -71,15 +54,13 @@ export default function Mixologia() {
     return () => window.clearTimeout(t);
   }, [activo, tocado, enVista, reducido]);
 
-  // Mouse: la tarjeta del video se inclina hacia el puntero y las hojas se desplazan.
+  // Mouse: la tarjeta del video se inclina hacia el puntero.
   const px = useMotionValue(0); // -0.5 a 0.5
   const py = useMotionValue(0);
   const suaveX = useSpring(px, { stiffness: 90, damping: 16 });
   const suaveY = useSpring(py, { stiffness: 90, damping: 16 });
   const giroY = useTransform(suaveX, (v) => v * 10);
   const giroX = useTransform(suaveY, (v) => v * -8);
-  const hojasX = useTransform(suaveX, (v) => v * -26);
-  const hojasY = useTransform(suaveY, (v) => v * -18);
   const alMover = (e: PointerEvent<HTMLElement>) => {
     if (reducido || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -115,12 +96,6 @@ export default function Mixologia() {
       />
       <div className="mix-velo" aria-hidden="true" />
 
-      <motion.div className="mix-hojas" style={{ x: hojasX, y: hojasY }} aria-hidden="true">
-        <Hoja className="h1" />
-        <Hoja className="h2" />
-        <Hoja className="h3" />
-        <Hoja className="h4" />
-      </motion.div>
 
       <div className="wrap mix-escena">
         <div

@@ -11,7 +11,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 type Estado = "cerrado" | "abierto" | "entrando";
 
-const DURACION_ENTRADA = 2600; // ms: hojas (≈1.9 s) + acercamiento y velo (≈0.7 s). Debe coincidir con libro.css
+const DURACION_ENTRADA = 1700; // ms: tapa y hojas (≈1.25 s) + acercamiento y velo (≈0.45 s). Debe coincidir con libro.css
 
 const PARTES = [
   { id: "cocina", nombre: "Cocina", detalle: "Entradas · Platos fuertes · Postres" },

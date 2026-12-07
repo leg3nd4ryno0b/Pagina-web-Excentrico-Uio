@@ -40,6 +40,17 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-07 · Libro de la carta más ágil y Mixología minimalista (sin hojas dibujadas)
+- **Libro de la carta (`LibroCarta.tsx`, `libro.css`):**
+  - **Más rápido:** la entrada a la carta dura **1,7 s** (antes 2,6). Cada hoja pasa en 0,5 s (antes 0,8) y con menos espera entre ellas. `DURACION_ENTRADA` = 1700 y los tiempos de `libro.css` coinciden.
+  - **Arreglo:** con el teclado (al enfocar el libro se abre, y Enter entra casi a la vez), la primera hoja empezaba a pasar antes de que la tapa terminara de abrirse y se dibujaba **encima de la tapa** ("ELIGE UNA PARTE" sobre "LA CARTA"). Ahora, al entrar, la tapa termina de abrirse en 0,45 s y las hojas empiezan cuando ya se apartó (0,35 / 0,55 / 0,75 s).
+- **Mixología (`Mixologia.tsx`, `mixologia.css`):**
+  - **Sin las hojas amazónicas dibujadas** (SVG verdes con nervios dorados): se veían "dibujadas" y rompían la estética. Se quitaron el componente `Hoja`, su movimiento con el mouse y sus estilos.
+  - **Lista minimalista:** en vez de tarjetas con fondo verde, filas finas sin fondo, separadas por una línea. El cóctel elegido lleva una línea dorada a la izquierda y el nombre en dorado. Se quitó el relleno extra que añadía la regla general `html.encaje .drink-list li`, de cuando eran tarjetas.
+  - **Teléfono:** filas compactas, y solo el cóctel elegido muestra su descripción. Antes la sección no cabía en una pantalla (894 px en 390×844 y 735 en 375×667); ahora mide exactamente una.
+  - El video del cóctel, la foto de fondo y los turnos automáticos no cambiaron.
+- **Verificado:** con el teclado (enfocar el libro y Enter), las hojas pasan después de la tapa, sin superponerse, y se entra a `/carta`. Mixología mide una pantalla en 1440×900, 1280×720, 390×844 y 375×667, sin hojas.
+
 ### 2026-12-07 · Mixología: los cócteles ahora son videos renderizados en Unreal
 - **Qué cambió en la web:** en `src/components/secciones/Mixologia.tsx`, el vaso dibujado (`copa-liquida.tsx`) se reemplazó por una **tarjeta con el video del cóctel elegido**: bucles de 4 s a 24 fps renderizados en Unreal con Path Tracer (ver `docs/cocteles-unreal-v2.md`).
   - Se conservan la lista, los turnos automáticos (ahora cada 6 s), las hojas y el fondo.

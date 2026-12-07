@@ -1,9 +1,9 @@
 /* ======================================================================
    MIXOLOGÍA (Mixologia.tsx + components/ui/copa-liquida.tsx)
-   Foto de la barra de fondo, hojas amazónicas, vaso con líquido y lista de cócteles.
+   Foto de la barra de fondo, video del cóctel elegido y lista de cócteles (sin hojas dibujadas: diseño minimalista).
    ====================================================================== */
 
-/* overflow: clip (no hidden): las hojas sobresalen, y con hidden la sección se podía desplazar de lado al enfocar algo */
+/* overflow: clip (no hidden): con hidden la sección se podía desplazar de lado al enfocar algo */
 main > section.mix-wow { position: relative; overflow: clip; isolation: isolate; background: #0d0b0e; }
 
 /* Fondo: la barra real, con un velo oscuro más fuerte donde va el texto */
@@ -17,17 +17,6 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
     linear-gradient(180deg, #0d0b0e 0%, rgba(13, 11, 14, 0) 16%, rgba(13, 11, 14, 0) 84%, #0d0b0e 100%),
     linear-gradient(90deg, rgba(13, 11, 14, 0.35) 0%, rgba(13, 11, 14, 0.45) 34%, rgba(13, 11, 14, 0.9) 58%, #0d0b0e 100%);
 }
-
-/* Hojas amazónicas en los bordes: se mecen despacio y se desplazan con el mouse (Mixologia.tsx) */
-.mix-hojas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.mix-hoja { position: absolute; width: clamp(110px, 13vw, 210px); height: auto; overflow: visible; animation: mecer 7s ease-in-out infinite; }
-.mix-hoja-lamina { fill: #1d3a2d; stroke: rgba(212, 175, 55, 0.35); stroke-width: 1.2; }
-.mix-hoja-nervio, .mix-hoja-nervio path { fill: none; stroke: rgba(212, 175, 55, 0.45); stroke-width: 1.4; stroke-linecap: round; }
-.mix-hoja.h1 { left: -3%; top: 4%; transform-origin: 50% 100%; rotate: 128deg; animation-duration: 8s; }
-.mix-hoja.h2 { left: -7%; bottom: -16%; transform-origin: 50% 100%; rotate: 38deg; animation-duration: 6.5s; animation-delay: -2s; }
-.mix-hoja.h3 { right: -4%; top: -6%; transform-origin: 50% 100%; rotate: -150deg; width: clamp(90px, 10vw, 160px); animation-duration: 7.5s; animation-delay: -4s; opacity: 0.8; }
-.mix-hoja.h4 { right: -3%; bottom: -10%; transform-origin: 50% 100%; rotate: -30deg; animation-duration: 9s; animation-delay: -1s; }
-@keyframes mecer { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 
 /* Escena: el vaso sobre la barra (izquierda) y el texto con la lista (derecha) */
 .mix-escena { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
@@ -82,11 +71,23 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(4px) rotate(5deg); } }
 
 /* Las animaciones descansan cuando la sección no se ve (no gastan batería ni procesador) */
-.mix-wow:not(.en-vista) :is(.mix-hoja, .mix-halo, .ola-frente, .ola-atras, .burbuja, .hielo-1, .hielo-2) { animation-play-state: paused; }
+.mix-wow:not(.en-vista) :is(.mix-halo, .ola-frente, .ola-atras, .burbuja, .hielo-1, .hielo-2) { animation-play-state: paused; }
 
 /* Lista de cócteles: cada uno es un botón que lo sirve en el vaso */
 .mix-lista li { padding: 0; cursor: pointer; }
 .mix-lista li.activo { border-color: var(--gold); background: rgba(42, 77, 62, 0.6); transform: translateX(8px); }
+/* Lista minimalista: filas finas sin fondo ni tarjeta (antes, tarjetas verdes que se salían de la paleta).
+   El elegido lleva una línea dorada a la izquierda y el nombre en dorado. */
+.mix .mix-lista { gap: 0; border-top: 1px solid var(--line); }
+.mix .mix-lista li, .mix .mix-lista li:hover, .mix .mix-lista li.activo {
+  background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; transform: none;
+  box-shadow: inset 0 0 0 0 var(--gold); transition: box-shadow 0.4s var(--ease);
+}
+.mix .mix-lista li.activo { box-shadow: inset 2px 0 0 0 var(--gold); }
+/* La regla general del encaje (html.encaje .drink-list li, de cuando eran tarjetas) añadía relleno a cada fila */
+html.encaje .mix .mix-lista li { padding: 0; }
+.mix .mix-lista li.activo strong, .mix .mix-lista li.activo .mix-nombre { color: var(--gold); }
+.mix .mix-lista li:hover:not(.activo) { box-shadow: inset 1px 0 0 0 var(--gold-soft); }
 .mix-lista button {
   display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center;
   width: 100%; padding: 14px 18px; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer;
@@ -119,10 +120,6 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
   .mix-lista .mix-nombre strong { font-size: 17px; }
   .mix-nombre small { font-size: 10px; }
   .mix-desc { font-size: 13px !important; line-height: 1.35; }
-  .mix-hoja { width: 92px; opacity: 0.55; }
-  .mix-hoja.h1, .mix-hoja.h3 { display: none; }
-  .mix-hoja.h2 { left: -12%; bottom: 8%; }
-  .mix-hoja.h4 { right: -12%; bottom: 6%; }
 }
 
 /* Teléfonos bajos: vaso más pequeño y solo el cóctel elegido muestra su descripción */
@@ -141,4 +138,10 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 @keyframes salpicar {
   0% { transform: translate(0, 0); opacity: 0.9; }
   100% { transform: translate(calc(var(--lado) * 6px), -16px); opacity: 0; }
+}
+
+/* Teléfono: filas compactas y solo el cóctel elegido muestra su descripción, para que la sección quepa en una pantalla */
+@media (max-width: 860px) {
+  .mix .mix-lista button { padding: 9px 10px; }
+  .mix .mix-lista li:not(.activo) .mix-desc { display: none; }
 }
