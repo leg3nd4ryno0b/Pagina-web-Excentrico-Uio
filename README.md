@@ -40,6 +40,109 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-07 · Mixología: los cócteles ahora son videos renderizados en Unreal
+- **Qué cambió en la web:** en `src/components/secciones/Mixologia.tsx`, el vaso dibujado (`copa-liquida.tsx`) se reemplazó por una **tarjeta con el video del cóctel elegido**: bucles de 4 s a 24 fps renderizados en Unreal con Path Tracer (ver `docs/cocteles-unreal-v2.md`).
+  - Se conservan la lista, los turnos automáticos (ahora cada 6 s), las hojas y el fondo.
+  - La tarjeta se inclina un poco hacia el mouse.
+  - Solo se reproduce el video elegido, y solo mientras la sección está a la vista.
+  - Con "reducir movimiento" se ve la imagen fija, sin video.
+  - `copa-liquida.tsx` ya no se usa, pero se conserva.
+- **Archivos nuevos:** `public/video/cocteles/<coctel>.webm` (VP9), `<coctel>.mp4` (H.264, para Safari) y `<coctel>.jpg` (póster), para `bloody`, `raices` y `colmena`. Son de 864×1080 y pesan entre 200 y 520 KB cada video.
+- **CSS:** `src/styles/mixologia.css` tiene los estilos de `.mix-video`. La sección pasa de `overflow: hidden` a `overflow: clip`: las hojas sobresalen, y con `hidden` la sección se podía desplazar de lado en el teléfono.
+- **Colores** de la lista y del halo actualizados a los de los renders (Bloody Mary `#e8a23c`, Raíces `#f0a848`, Colmena `#c98a1e`).
+- **Cómo se renderizó**, para quien lo repita:
+  - Script: `C:\Users\julis\ExcentricoRender\v2\renderizar_secuencias_v2.py`, en la consola de Unreal con `py "ruta"`.
+  - Ajustes: un cóctel por ejecución, 64 spp con denoiser, `r.PathTracing.DispatchSize=128`. Con tamaños mayores, la GPU se colgaba (`DXGI_ERROR_DEVICE_HUNG`).
+  - Si el render se corta, se reanuda cambiando `INICIO`.
+  - Los cuadros se codifican con `C:\Users\julis\ExcentricoRender\v2\codificar_web.sh <coctel>`.
+- **Ojo:** no cierres la ventana "Movie Pipeline Render" mientras renderiza; cerrarla detiene el render.
+
+### 2026-12-07 · Cócteles en Unreal v2: las tres imágenes fijas de validación aprobadas
+Se armaron en Unreal las escenas v2 siguiendo `docs/cocteles-unreal-v2.md` y se validaron con imágenes fijas (Movie Render Queue + Path Tracer, 1080×1350, 256 muestras, 32 rebotes) hasta que pasaron la sección 6 del documento. **No se tocó `src/`.** Las secuencias animadas **todavía no se renderizaron**: falta que las revises.
+- **Imágenes aprobadas** (fuera del repo): `C:\Users\julis\ExcentricoRender\v2\fijas\aprobadas\`: `bloody_fija_ronda9.png`, `raices_fija_ronda5.png` y `colmena_fija_ronda10.png`. Las rondas anteriores quedaron en `fijas\ronda1` a `ronda10`.
+- **Qué hay en Unreal** (`Content/Cocteles/V2/`):
+  - **Niveles:** `L2_Bloody`, `L2_Raices` y `L2_Colmena` (`L2_ColmenaDiag` es solo una prueba de diagnóstico).
+  - **Secuencias:** `LS2_<cóctel>_Fija` (1 cuadro, con la cámara).
+  - **Escenario:** barra de mármol Marble016, arcos de neón en U finos y desenfocados al fondo (fondo mayormente negro), HDRI de bar como Sky Light, dos luces de contorno a los lados y cámara de 85 mm, f/2.0, sensor 4:5.
+  - **Materiales:** vidrio clásico (Substrate desactivado). El líquido toma el color del *Absorption Medium*, más una dispersión leve para que brille sobre fondo oscuro: Bloody 0,22; Raíces 0,5; Colmena 0,45.
+- **Cada cóctel:**
+  - **Bloody Mary** (según la foto de Forbes): highball, líquido ámbar anaranjado, 3 hielos y un palillo de bambú con nudo apoyado en el borde, que lleva jamón crujiente ondulado con vetas, una bolita blanca, un tomate cherry con cáliz y una hoja. Va sobre una alfombrilla de bronce en zigzag.
+  - **Raíces del Valle:** highball, líquido turbio ámbar con burbujas, sin guarnición.
+  - **Flor de la Colmena:** copa coupé con líquido dorado miel, una banda fina de espuma y un trozo de panal ámbar encima.
+- **Lo aprendido en las rondas** (para no repetirlo):
+  - **Absorption Medium:** el parámetro equivale a unos 10 cm de recorrido.
+  - **Materiales Subsurface:** en el Path Tracer de este proyecto salen casi blancos; se usó Default Lit.
+  - **Rect lights:** con `barnDoorAngle = 0`, la luz se vuelve un haz estrecho.
+  - **Luces de relleno:** una luz detrás del vaso se ve refractada dentro del líquido.
+  - **Mallas:** las piezas no pueden atravesar el vidrio. En las mallas hechas con cajas o láminas, la orientación correcta de las caras es la contraria a la de las mallas de revolución.
+  - **Colmena:** el líquido totalmente transparente se veía blanco por la espuma de encima; por eso lleva algo de turbidez.
+  - **Render:** `r.PathTracing.DispatchSize=256` evita que Unreal se cuelgue (TDR de la GPU). El script `C:\Users\julis\ExcentricoRender\v2\renderizar_fijas_v2.py` ya lo incluye.
+- **Elegido sin confirmar con el local:**
+  - qué son la bolita blanca y la hoja del Bloody [confirmar];
+  - el vaso, la ausencia de guarnición y la ausencia de hielo de Raíces [confirmar];
+  - el vaso de Colmena [confirmar].
+  - El dorado de Colmena queda algo más turbio que el "transparente" del documento.
+- **Animaciones de "reposo" (preparadas, sin renderizar):**
+  - **Secuencias:** `LS2_Bloody_Reposo`, `LS2_Raices_Reposo` y `LS2_Colmena_Reposo`. Cada una dura 4 s a 24 fps (96 cuadros) y el cuadro 96 es igual al 0, así que el bucle empalma sin salto.
+  - **Movimiento común:** acercamiento de cámara del 2,5 % de ida y vuelta, y un brillo que recorre el vidrio.
+  - **Por cóctel:** en el Bloody el hielo se mueve 1 a 2 mm; en Raíces las burbujas suben y se reinician dos veces por bucle; en Colmena la espuma "respira" un 0,4 %.
+  - **Script:** `C:\Users\julis\ExcentricoRender\v2\renderizar_secuencias_v2.py`. Path Tracer con denoiser, 64 muestras, 1080×1350. Con `PRUEBA = True` solo renderiza los cuadros 0, 48 y 95 de cada cóctel en `v2\frames_prueba\`; con `False`, los 96 cuadros en `v2\frames\<cóctel>\`. Son unas 5 h por cóctel en esta laptop.
+- **Falta:** renderizar las secuencias completas (después de revisar la prueba) y convertirlas a MP4/WebM para `public/video/cocteles/`.
+- **Archivos:** en el repositorio solo cambió este README. Fuera del repositorio: `C:\Users\julis\ExcentricoRender\v2\` (mallas `.obj` y su generador, script de render e imágenes).
+
+### 2026-12-07 · Cócteles en Unreal, versión 2: referencias reales y causa del vidrio gris
+- **Nueva especificación:** `docs/cocteles-unreal-v2.md`. Explica por qué falló la v1, qué tiene que verse en cada cóctel, cómo se construye y cómo se valida antes de renderizar. Reemplaza el plan visual de `docs/animacion-cocteles-unreal.md`.
+- **Causa del vidrio gris:** error conocido de **Unreal 5.8**, confirmado por Epic. El vidrio con *Substrate* sale negro u opaco en el Path Tracer. Se **desactivó Substrate** en el proyecto de Unreal (`r.Substrate=False` en `Config/DefaultEngine.ini`; respaldo en `C:\Users\julis\ExcentricoRender\DefaultEngine.ini.respaldo`) para usar el vidrio clásico.
+- **El Bloody Mary real es distinto a lo supuesto:** según la foto de Forbes, va en highball recto, con líquido **ámbar anaranjado**, hielo y un palillo de bambú con jamón crujiente, una bolita blanca, tomate cherry y una hoja. **No lleva tierra en el borde.** Raíces del Valle y Flor de la Colmena siguen sin foto [confirmar].
+- **Referencias reunidas** (fuera del repo) en `C:\Users\julis\ExcentricoRender\referencias\`:
+  - la foto real del Bloody Mary;
+  - la sesión de fotos de cócteles del Instagram del local (estilo: mármol negro con vetas y arcos de neón dorado desenfocados);
+  - fotos del sitio;
+  - texturas CC0: mármol negro Marble016 de ambientCG y HDRI `warm_bar` de Poly Haven.
+- **ffmpeg** quedó instalado con winget.
+
+### 2026-12-07 · Render de prueba de los cócteles: todavía no sirve para la web
+- Se instaló **ffmpeg** (`winget install Gyan.FFmpeg`) y se corrió el script `renderizar_cocteles_mrq.py` en modo prueba: **sí funciona** (Movie Render Queue + Path Tracer, 15 cuadros del Bloody Mary en `C:\Users\julis\ExcentricoRender\render\frames\bloody_servido\`).
+- **Resultado:** el vaso sale gris y opaco (como vidrio esmerilado), el borde con tierra de jamón sale como manchas negras pixeladas y el líquido apenas se ve. Está lejos de "hiperrealista" y se ve peor que la copa animada que ya tiene la web.
+- **Decisión:** **no se puso en la web** ni se lanzó el render completo (675 cuadros, horas de trabajo para un resultado que no sirve). La sección Mixología sigue igual.
+- **Para que valga la pena:** fotos reales de los cócteles del local, y modelos de vaso y líquido de calidad (Fab o modelados a mano) en lugar de las mallas generadas por script; revisar el material de vidrio (debe ser transparente con refracción, no translúcido gris) y la tierra de jamón (usar una textura en el borde, no partículas).
+
+### 2026-12-07 · Cócteles en Unreal: escenas y animaciones armadas (falta el render final)
+Claude armó en el proyecto de Unreal `ExcentricoCocteles` (Unreal 5.8.4, por el MCP) las escenas de los tres cócteles de Mixología, siguiendo `docs/animacion-cocteles-unreal.md`. **No se tocó el código del sitio (`src/`).**
+- **Qué quedó en Unreal** (todo en `Content/Cocteles/`):
+  - **Niveles**, uno por cóctel: `Niveles/L_Bloody`, `L_Raices`, `L_Colmena`. Fondo negro (sin cielo), barra de mármol negro que solo sale en los reflejos, luz dorada desde atrás y arriba, luz roja baja (como el LED de la barra), luz cálida de relleno, paneles de luz que solo se ven reflejados en el vidrio y una franja de brillo que recorre el vaso.
+  - **Cámara** `Camara_85mm` en cada nivel: lente de 85 mm, sensor 4:5 (para 1080×1350), f/2.8 (poca profundidad de campo), en 3/4 y un poco por debajo del borde.
+  - **Vasos y decoración** (mallas generadas por script, en `Mallas/`): highball para el Bloody Mary, vaso bajo para Raíces del Valle y copa coupé para Flor de la Colmena; líquido, chorro, tomate cherry, tierra de jamón en el borde, espuma de jengibre, trozo de panal y burbujas.
+  - **Materiales** (`Materiales/`): vidrio con IOR 1,5 y bordes más visibles; líquido con IOR ~1,34 y el color del documento (Bloody `#e2c26f`, Raíces `#e59a4c`, Colmena `#c7861c`); espuma, cera del panal y tomate con subsuperficie; mármol negro.
+  - **Secuencias** (`Secuencias/`), 30 fps: `LS_<cóctel>_Servido` (3,5 s: cae el chorro, se llena el vaso, se asienta; el tomate cae en el borde / la espuma sube y el panal se posa) y `LS_<cóctel>_Reposo` (4 s en bucle: la franja de brillo recorre el vidrio y el líquido se mueve apenas; en Raíces suben burbujas). El último cuadro del servido empalma con el primero del reposo, y el reposo empieza y termina igual.
+- **Elegido sin confirmar con el local** (no hay fotos de los cócteles): el tipo de vaso de cada uno, que ninguno lleva hielo, la tierra de jamón en medio borde del vaso, el tomate apoyado en el borde, el panal sobre la espuma. El ishpingo y el mushuango no se ven (solo aromatizan). [confirmar con fotos del local]
+- **No se pudo hacer desde Claude, y por qué:**
+  - **Configurar y lanzar Movie Render Queue:** las herramientas del MCP de Unreal no pueden crear los ajustes de un render ni lanzarlo. Para eso quedó un script: `C:\Users\julis\ExcentricoRender\renderizar_cocteles_mrq.py` (1080×1350, 30 fps, Path Tracer, PNG con alfa, salida en `C:\Users\julis\ExcentricoRender\render\frames`, fuera de OneDrive). En Unreal: **Tools → Execute Python Script** y elegir el archivo. Por defecto hace una prueba corta (Bloody Mary, 16 cuadros); para el render final, cambiar `PRUEBA = False` dentro del archivo. El script no se pudo probar.
+  - **Render de prueba:** por lo mismo, no hay render con Path Tracer. Solo hay capturas del visor (Lumen, sin refracción real) en `C:\Users\julis\ExcentricoRender\render\` (`bloody_*.png`, `raices_*.png`, `colmena_*.png`), que sirven para revisar la animación, no el aspecto final.
+  - **Videos WebM:** ffmpeg no está instalado. Cuando estén los cuadros: `winget install --id Gyan.FFmpeg` y luego `C:\Users\julis\ExcentricoRender\convertir_a_webm.ps1`, que deja los 6 videos y las imágenes fijas en `public/video/cocteles/`.
+  - **Niagara Fluids:** sí está activado, pero armar un fluido con el MCP no era viable; el chorro y el llenado son mallas animadas (escala). Para un chorro hiperrealista sigue valiendo lo del documento (simular en Houdini o Blender e importar como Alembic).
+- **Ojo:** el proyecto de Unreal quedó en `OneDrive\Documentos\Unreal Projects\ExcentricoCocteles`, aunque `docs/conectar-unreal-mcp.md` dice que no se guarde en OneDrive. Conviene moverlo (por ejemplo a `C:\UE\ExcentricoCocteles`) antes de renderizar.
+- **Archivos fuera del repositorio:** `C:\Users\julis\ExcentricoRender\` (mallas `.obj` y su generador `mallas\generar_mallas.js`, los dos scripts y las capturas). En el repositorio solo cambió este README.
+
+### 2026-12-07 · Guía de Unreal: también sirve la versión 5.8
+- `docs/conectar-unreal-mcp.md`, paso 4: en **Unreal 5.8** la opción **Model Context Protocol** está en **Editor Preferences → General**, no en "Agentic Workflows" (eso es en la 5.9). Se agregaron notas de la 5.8: la dirección termina en `/mcp`, no hace falta "MCP Client Toolset", y se puede probar abriendo `http://127.0.0.1:8000/mcp` (si responde 405, el servidor está encendido). También: si la página de preferencias sale vacía, usar la pestaña **All**; y en **Server Url Path** va solo `/mcp`, no la dirección completa.
+
+### 2026-12-06 · Conexión de Claude con Unreal Engine (para animar los cócteles)
+- **Guía:** `docs/conectar-unreal-mcp.md`. Explica cómo instalar Unreal Engine 5.9+, activar el **Unreal MCP** oficial de Epic (experimental) y conectar Claude Code, qué puede hacer Claude y qué no.
+- **`.mcp.json`** (nuevo, en la raíz): le dice a Claude Code que use el servidor `unreal-mcp` en `http://127.0.0.1:8000/mcp`. Solo funciona con Unreal abierto en la misma computadora; para quien no lo tenga, no hace nada. Claude pregunta antes de usarlo la primera vez.
+- **Archivos:** `.mcp.json`, `docs/conectar-unreal-mcp.md`.
+
+### 2026-12-06 · Mixología: foto nueva, colores reales y guía para animar los cócteles en Unreal Engine
+- **Foto de fondo nueva:** `public/img/barra-mixologia.webp` ahora es la foto de la barra sin personas, que se ve más nítida (1195×896; antes 1360×1020, más comprimida). Se actualizaron su tamaño y su texto alternativo en `Mixologia.tsx`.
+- **Investigación de los cócteles** (carta oficial en `carta.ts` + Forbes Ecuador, dic. 2025):
+  - El **Bloody Mary clásico** lleva **jugo de tomate clarificado**: es **dorado pálido, casi transparente, no rojo**.
+  - **Raíces del Valle:** pulpa de ovo (amarilla), kéfir, soda de toronja; ámbar-durazno con burbujas.
+  - **Flor de la Colmena:** hidromiel, azahar y jazmín, espuma de jengibre y un trozo de panal; dorado miel.
+  - Por eso se corrigieron los colores del vaso dibujado actual (Bloody `#e2c26f`, Raíces `#e59a4c`, Colmena `#c7861c`).
+- **Guía de animación:** `docs/animacion-cocteles-unreal.md`. Cubre qué tiene cada cóctel y cómo se ve (marcando lo que hay que confirmar con el local), el guion de cada animación ("servido" + "reposo" en bucle), cómo lograr el hiperrealismo en Unreal (simulación del líquido, materiales, Path Tracer, luz igual a la foto de la barra) y qué entregar para la web (videos WebM con transparencia + versión para Safari + imagen fija). El render de Unreal lo hace quien tenga Unreal Engine; la web se adapta cuando estén los videos.
+- **Pendiente:** pedir al local una foto de cada cóctel servido (vaso, hielo y decoración reales) antes de modelar.
+- **Archivos:** `public/img/barra-mixologia.webp`, `src/components/secciones/Mixologia.tsx`, `docs/animacion-cocteles-unreal.md`.
+
 ### 2026-12-06 · Mixología interactiva con vaso que se sirve, portada con "Edificio Presidente" y carta siempre bilingüe
 - **Portada:** bajo el arco ahora dice **"Edificio Presidente · Pisos 10 y 11"** (antes "La Pradera · Pisos 10 y 11"). `Portada.tsx`.
 - **Carta:** se quitó el botón "English". Las descripciones en inglés se ven **siempre**, en computadora y en el teléfono, y no se pueden ocultar. `Carta.tsx` (sin el estado `ingles`) y `carta.css` (sin `.menu-idioma` ni `.sin-ingles`).
