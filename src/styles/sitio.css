@@ -517,6 +517,19 @@ html.encaje main > section#visita.llegar {
 .chat-form input { flex: 1; min-height: 46px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 16px var(--sans); }
 .chat-form input:focus { outline: none; border-color: var(--gold); }
 .chat-form button { min-width: 46px; min-height: 46px; border-radius: 999px; border: 0; background: var(--red); color: var(--ink); font-weight: 700; cursor: pointer; }
+.chat-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chat-acciones a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--gold-soft); color: var(--gold); font: 600 14px var(--sans); text-decoration: none;
+}
+.chat-acciones a:hover { background: var(--gold); color: var(--bg); }
+.chat-escribiendo { display: flex; gap: 5px; padding: 14px 16px; }
+.chat-escribiendo span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: chat-punto 1.2s infinite ease-in-out; }
+.chat-escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+.chat-escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-punto { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.chat-form button:disabled { opacity: 0.5; cursor: wait; }
+.chat-aviso { margin: 0; padding: 0 12px 10px; text-align: center; font-size: 12px; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 860px) {
