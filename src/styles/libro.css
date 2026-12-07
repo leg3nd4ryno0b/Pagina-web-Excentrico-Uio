@@ -140,24 +140,26 @@
 .pagina-lema em { color: var(--vino); }
 
 /* Entrada: pasan las hojas una por una, luego el libro se acerca */
-/* Entrada ágil (4,3 s → 2,6 s → 1,7 s): quien toca la carta quiere verla. Duración total = DURACION_ENTRADA en LibroCarta.tsx.
-   La tapa termina de abrirse rápido (0,45 s) y las hojas empiezan cuando ya se apartó: si no, con el teclado
-   (al enfocar el libro se abre y Enter entra a la vez) la primera hoja se dibujaba encima de la tapa. */
-.estado-entrando .tapa { transition-duration: 0.45s; }
-.estado-entrando .hoja { transition-duration: 0.5s; }
-.estado-entrando .hoja-1 { transform: rotateY(-176deg) translateZ(3px); transition-delay: 0.35s; }
-.estado-entrando .hoja-2 { transform: rotateY(-177deg) translateZ(2px); transition-delay: 0.55s; }
-.estado-entrando .hoja-3 { transform: rotateY(-178deg) translateZ(1px); transition-delay: 0.75s; }
-.estado-entrando { animation: acercar 1.7s cubic-bezier(0.7, 0, 0.84, 0) forwards; transform-origin: 75% 50%; cursor: default; }
+/* Entrada pausada y suave (2,6 s). Duración total = DURACION_ENTRADA en LibroCarta.tsx.
+   La tapa termina de abrirse (0,6 s) y las hojas empiezan cuando ya se apartó: si no, con el teclado
+   (al enfocar el libro se abre y Enter entra a la vez) la primera hoja se dibujaba encima de la tapa.
+   Cada hoja pasa en 0,9 s con arranque y llegada suaves; el acercamiento y el fundido a negro se solapan
+   con la última hoja, para que no haya cortes. */
+.estado-entrando .tapa { transition-duration: 0.6s; }
+.estado-entrando .hoja { transition-duration: 0.9s; transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1); }
+.estado-entrando .hoja-1 { transform: rotateY(-176deg) translateZ(3px); transition-delay: 0.45s; }
+.estado-entrando .hoja-2 { transform: rotateY(-177deg) translateZ(2px); transition-delay: 0.8s; }
+.estado-entrando .hoja-3 { transform: rotateY(-178deg) translateZ(1px); transition-delay: 1.15s; }
+.estado-entrando { animation: acercar 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; transform-origin: 75% 50%; cursor: default; }
 @keyframes acercar {
-  0%, 74% { transform: none; }
-  100% { transform: translateX(calc(var(--pw) * -0.5)) scale(3.4); }
+  0%, 60% { transform: none; }
+  100% { transform: translateX(calc(var(--pw) * -0.5)) scale(2.6); }
 }
 .velo-entrada {
   position: fixed; inset: 0; z-index: 200; pointer-events: none; background: #0d0b0e;
-  animation: velo 1.7s ease-in forwards;
+  animation: velo 2.6s ease-in-out forwards;
 }
-@keyframes velo { 0%, 80% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes velo { 0%, 66% { opacity: 0; } 100% { opacity: 1; } }
 
 @media (max-width: 640px) {
   .libro-escena { --pw: min(43vw, 200px); }

@@ -40,6 +40,12 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-07 · Transición del libro más suave, carta arriba al instante y hojas de Mixología fotográficas
+- **Libro → carta (`libro.css`, `LibroCarta.tsx`, `carta.css`):** la versión de 1,7 s (entrada de abajo) se sentía rápida y tosca. Ahora dura **2,6 s**: la tapa termina de abrirse (0,6 s); cada hoja pasa en 0,9 s con arranque y llegada suaves (a los 0,45 / 0,8 / 1,15 s); el acercamiento (`ease-in-out`, hasta ×2,6 en vez de ×3,4) y el fundido a negro empiezan al 60 % y al 66 % y se solapan con la última hoja. La carta aparece con un fundido más suave (1,2 s, 14 px). Se mantiene el arreglo de que las hojas no pasen encima de la tapa.
+- **"Ver la carta" bajaba y luego subía (`Carta.tsx`):** la carta se mostraba con la posición que traía el inicio (muy abajo) y después volvía arriba con la animación de `html { scroll-behavior: smooth }`. Ahora la posición se pone en un `useLayoutEffect` (antes de pintarse) y con `behavior: "instant"`, también al llegar a `/carta#parte`. Verificado: desde "Ver la carta" del cierre (página en 7308 px), el primer cuadro de la carta ya está en 0.
+- **Hojas de Mixología (`Mixologia.tsx`, `mixologia.css`):** se habían quitado (entrada de abajo), pero se pidió **mejorarlas**, no quitarlas. Vuelven como **dos hojas reales en primer plano y fuera de foco**, como en una foto: solo la silueta, con un degradado verde oscuro, un pliegue de luz y sombra en el centro (en vez de nervios dibujados) y un reflejo dorado. Sin contornos. La de arriba a la derecha está casi nítida (`blur 1.5px`); la de abajo a la izquierda, más cerca, más desenfocada (`blur 5px`). Se balancean despacio y se desplazan un poco con el mouse. En el teléfono son más pequeñas y suaves. Giran sobre su centro (`transform-origin: 50% 50%`) para quedar en las esquinas.
+- **Verificado:** Mixología sigue midiendo una pantalla en 1280×720 y 390×844, sin desplazamiento horizontal; la transición del libro pasa por las hojas, la última página ("Sé audaz…") y la carta arriba.
+
 ### 2026-12-07 · Libro de la carta más ágil y Mixología minimalista (sin hojas dibujadas)
 - **Libro de la carta (`LibroCarta.tsx`, `libro.css`):**
   - **Más rápido:** la entrada a la carta dura **1,7 s** (antes 2,6). Cada hoja pasa en 0,5 s (antes 0,8) y con menos espera entre ellas. `DURACION_ENTRADA` = 1700 y los tiempos de `libro.css` coinciden.

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import Spotlight from "@/components/ui/spotlight";
 
 // Mixología con plantas amazónicas.
 // - Fondo: la barra real (public/img/barra-mixologia.webp), que se acerca despacio al desplazarse.
+// - Dos hojas amazónicas en primer plano, como en una foto: desenfocadas, casi negras y sin contornos dibujados.
 // - Al centro, el cóctel elegido en video: bucles de 4 s renderizados en Unreal Engine (Path Tracer) a partir de la
 //   foto real del Bloody Mary y del estilo de fotos del local (ver docs/cocteles-unreal-v2.md). La tarjeta se inclina
 //   un poco hacia el mouse. Al elegir otro cóctel, su video aparece encima con un fundido.
@@ -20,6 +21,39 @@ const COCTELES: Coctel[] = [
 ];
 
 const TURNO_MS = 6000;
+
+const HOJA = "M100 416 C97 346 22 306 16 206 C10 112 58 44 100 6 C146 46 192 116 184 210 C176 306 103 344 100 416 Z";
+
+// Hoja tropical en primer plano: solo la silueta, rellena con un degradado verde muy oscuro y un leve reflejo dorado.
+// Sin nervios ni contornos (se veían dibujos); el desenfoque de mixologia.css la hace parecer una hoja real fuera de foco.
+function Hoja({ className }: { className: string }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg className={"mix-hoja " + className} viewBox="0 0 200 420" aria-hidden="true">
+      <defs>
+        <linearGradient id={"hg" + id} x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stopColor="#3a6b48" />
+          <stop offset="0.5" stopColor="#1c3d29" />
+          <stop offset="1" stopColor="#0b1810" />
+        </linearGradient>
+        {/* Pliegue central: una mitad más iluminada y la otra en sombra, en vez de nervios dibujados */}
+        <linearGradient id={"hp" + id} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="rgba(255, 255, 255, 0.05)" />
+          <stop offset="0.49" stopColor="rgba(255, 255, 255, 0.1)" />
+          <stop offset="0.51" stopColor="rgba(0, 0, 0, 0.28)" />
+          <stop offset="1" stopColor="rgba(0, 0, 0, 0.42)" />
+        </linearGradient>
+        <radialGradient id={"hl" + id} cx="0.3" cy="0.3" r="0.6">
+          <stop offset="0" stopColor="rgba(232, 192, 90, 0.38)" />
+          <stop offset="1" stopColor="rgba(232, 192, 90, 0)" />
+        </radialGradient>
+      </defs>
+      <path d={HOJA} fill={`url(#hg${id})`} />
+      <path d={HOJA} fill={`url(#hp${id})`} />
+      <path d={HOJA} fill={`url(#hl${id})`} />
+    </svg>
+  );
+}
 
 export default function Mixologia() {
   const seccion = useRef<HTMLElement>(null);
@@ -54,13 +88,15 @@ export default function Mixologia() {
     return () => window.clearTimeout(t);
   }, [activo, tocado, enVista, reducido]);
 
-  // Mouse: la tarjeta del video se inclina hacia el puntero.
+  // Mouse: la tarjeta del video se inclina hacia el puntero y las hojas se desplazan un poco (profundidad).
   const px = useMotionValue(0); // -0.5 a 0.5
   const py = useMotionValue(0);
   const suaveX = useSpring(px, { stiffness: 90, damping: 16 });
   const suaveY = useSpring(py, { stiffness: 90, damping: 16 });
   const giroY = useTransform(suaveX, (v) => v * 10);
   const giroX = useTransform(suaveY, (v) => v * -8);
+  const hojasX = useTransform(suaveX, (v) => v * -22);
+  const hojasY = useTransform(suaveY, (v) => v * -14);
   const alMover = (e: PointerEvent<HTMLElement>) => {
     if (reducido || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -95,6 +131,11 @@ export default function Mixologia() {
         style={{ scale: zoomFondo }}
       />
       <div className="mix-velo" aria-hidden="true" />
+
+      <motion.div className="mix-hojas" style={{ x: hojasX, y: hojasY }} aria-hidden="true">
+        <Hoja className="h1" />
+        <Hoja className="h2" />
+      </motion.div>
 
 
       <div className="wrap mix-escena">

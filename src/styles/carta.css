@@ -68,8 +68,8 @@
 .menu-chips a[aria-current="true"] { background: var(--oro); border-color: var(--oro); color: #0d0b0e; }
 
 /* Entrada: la página aparece como si se abriera la hoja */
-.menu-entrada { animation: hoja-entra 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes hoja-entra { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
+.menu-entrada { animation: hoja-entra 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hoja-entra { from { opacity: 0; transform: translateY(14px) scale(0.99); } }
 
 /* Bienvenida */
 .menu-portada { max-width: 600px; margin: 0 auto; text-align: center; }

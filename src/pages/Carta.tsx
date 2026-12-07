@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { bienvenida, carta, formatoPrecio, notaPrecios, type Grupo, type Item, type Seccion } from "@/data/carta";
 import { pendiente } from "@/data/restaurante";
@@ -154,11 +154,13 @@ export default function Carta() {
     fila.scrollTo({ left: fila.scrollLeft + (b.left - f.left) - (f.width - b.width) / 2, behavior: "smooth" });
   }, [seccionActiva]);
 
-  useEffect(() => {
+  // Al llegar a la carta: posición inmediata (antes de pintarse) y sin la animación de html { scroll-behavior: smooth }.
+  // Antes se veía la carta abajo (con la posición que traía el inicio) y subía rápido hasta arriba.
+  useLayoutEffect(() => {
     document.title = "La carta · Excéntrico UIO, Quito";
     const destino = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (!destino) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return;
     }
     // Llegada a una parte (/carta#cocteles, desde el libro del inicio): el título queda justo bajo la barra.
@@ -166,7 +168,7 @@ export default function Carta() {
     const irAlDestino = () => {
       let arriba = 0;
       for (let n: HTMLElement | null = destino; n; n = n.offsetParent as HTMLElement | null) arriba += n.offsetTop;
-      window.scrollTo(0, arriba - (barra.current?.offsetHeight ?? 0) - 12);
+      window.scrollTo({ top: arriba - (barra.current?.offsetHeight ?? 0) - 12, left: 0, behavior: "instant" });
     };
     irAlDestino();
     requestAnimationFrame(irAlDestino);

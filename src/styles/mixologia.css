@@ -1,6 +1,6 @@
 /* ======================================================================
    MIXOLOGÍA (Mixologia.tsx + components/ui/copa-liquida.tsx)
-   Foto de la barra de fondo, video del cóctel elegido y lista de cócteles (sin hojas dibujadas: diseño minimalista).
+   Foto de la barra de fondo, dos hojas desenfocadas en primer plano, video del cóctel elegido y lista de cócteles.
    ====================================================================== */
 
 /* overflow: clip (no hidden): con hidden la sección se podía desplazar de lado al enfocar algo */
@@ -71,7 +71,7 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(4px) rotate(5deg); } }
 
 /* Las animaciones descansan cuando la sección no se ve (no gastan batería ni procesador) */
-.mix-wow:not(.en-vista) :is(.mix-halo, .ola-frente, .ola-atras, .burbuja, .hielo-1, .hielo-2) { animation-play-state: paused; }
+.mix-wow:not(.en-vista) :is(.mix-hoja, .mix-halo, .ola-frente, .ola-atras, .burbuja, .hielo-1, .hielo-2) { animation-play-state: paused; }
 
 /* Lista de cócteles: cada uno es un botón que lo sirve en el vaso */
 .mix-lista li { padding: 0; cursor: pointer; }
@@ -144,4 +144,17 @@ html.encaje .mix .mix-lista li { padding: 0; }
 @media (max-width: 860px) {
   .mix .mix-lista button { padding: 9px 10px; }
   .mix .mix-lista li:not(.activo) .mix-desc { display: none; }
+}
+
+/* Hojas amazónicas en primer plano, como en una foto: siluetas casi negras, desenfocadas y con un balanceo lento.
+   Solo dos, en esquinas opuestas (minimalista). La más cercana (abajo) va más desenfocada. */
+.mix-hojas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.mix-hoja { position: absolute; height: auto; overflow: visible; opacity: 0.95; animation: mecer 10s ease-in-out infinite; }
+@keyframes mecer { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+.mix-hoja.h1 { right: -2%; top: -28%; width: clamp(190px, 19vw, 320px); rotate: -146deg; transform-origin: 50% 50%; filter: blur(1.5px); animation-duration: 11s; }
+.mix-hoja.h2 { left: -6%; bottom: -34%; width: clamp(240px, 26vw, 440px); rotate: 32deg; transform-origin: 50% 50%; filter: blur(5px); animation-duration: 9s; animation-delay: -3s; }
+@media (max-width: 860px) {
+  .mix-hoja { opacity: 0.7; }
+  .mix-hoja.h1 { width: 140px; right: -14%; top: -10%; }
+  .mix-hoja.h2 { width: 180px; left: -16%; bottom: -16%; }
 }
