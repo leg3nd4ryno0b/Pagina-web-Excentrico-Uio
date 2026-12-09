@@ -43,6 +43,11 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-09 · Vuelve el encaje completo entre pantallas
+- **Qué:** en `src/styles/sitio.css` el encaje del inicio vuelve a `scroll-snap-type: y mandatory` y las secciones recuperan `scroll-snap-stop: always`, como antes de la segunda revisión Impeccable (`b1c483d`). Al soltar, la página siempre queda centrada en la sección siguiente y no se salta secciones.
+- **Por qué:** el paso a `proximity` en esa revisión fue sin querer (confirmado por Julian); con él la página podía quedar a mitad de camino entre dos secciones.
+- **Verificación:** en el navegador, al soltar a mitad de "Horarios" o "Mixología" la página encaja en el inicio de la sección (con `proximity` se quedaba donde se soltó).
+
 ### 2026-12-08 · Segunda revisión Impeccable: 4 arreglos prioritarios
 - **Qué:** segunda revisión (`/impeccable critique`, 27/36) y arreglo de los prioritarios, sin cambiar la estética.
 - **Reserva (Reserva.tsx):** al enviar, el formulario se cambia por un resumen (fecha, hora, personas, piso) con "Abrir WhatsApp", "Llamar" y "Cambiar datos" (el formulario conserva lo escrito). En computadora detecta si el navegador bloqueó la ventana de WhatsApp y lo dice (`window.open` sin `noopener` para poder saberlo; `opener` se corta a mano).

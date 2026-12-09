@@ -584,13 +584,13 @@ html.encaje main > section#visita.llegar {
    Cada sección mide una pantalla y, al desplazarse, la página se detiene en la siguiente.
    Se usa min-height (no height): si en una pantalla muy baja algo no cabe, la sección crece
    y se puede recorrer, en lugar de cortar el contenido. */
-/* "proximity": encaja cuando paras cerca de una pantalla, pero deja recorrer y saltar con libertad */
-html.encaje { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+/* "mandatory" + scroll-snap-stop: al soltar, la página siempre queda centrada en una pantalla y no se salta secciones */
+html.encaje { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 /* Mientras la portada baja sola a la bienvenida (scroll-expansion-hero.tsx), el encaje se pausa */
 html.encaje.bajando { scroll-snap-type: none; scroll-behavior: auto; }
 html.encaje main > section,
 html.encaje .portada-texto {
-  min-height: 100svh; scroll-snap-align: start;
+  min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
 }
 /* Portada: el punto de encaje va en su PRIMERA pantalla (la del arco), no en su contenedor, que mide
    2 pantallas (arco + texto de bienvenida). Un punto de encaje más alto que la pantalla deja que el
