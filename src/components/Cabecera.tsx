@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 const enlaces = [
+  // Mismo orden en que aparecen las secciones en la página
   { href: "#nosotros", texto: "Quiénes somos" },
-  { href: "/carta", texto: "La carta", ruta: true },
-  { href: "#horarios", texto: "Horarios" },
-  { href: "#shows", texto: "Eventos" },
   { href: "#visita", texto: "Cómo llegar" },
+  { href: "#horarios", texto: "Horarios" },
+  { href: "/carta", texto: "La carta", ruta: true },
+  { href: "#shows", texto: "Eventos" },
   { href: "#reservar", texto: "Reservar", boton: true },
 ];
 
