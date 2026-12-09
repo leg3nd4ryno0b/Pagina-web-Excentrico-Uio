@@ -5,14 +5,15 @@ import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 // "Cómo llegar" ocupa una pantalla y su animación se reproduce SOLA al llegar a ella (no depende del scroll):
 //   1. El edificio completo ocupa un lado a toda la altura (en el teléfono, todo el ancho) y al otro lado va la dirección.
-//   2. Acercamiento continuo hacia la entrada: la foto de la puerta está colocada DENTRO de la foto del edificio,
-//      en el lugar exacto de la entrada y a su misma escala, así que crecen juntas y la puerta va ganando nitidez.
+//   2. Acercamiento continuo hacia la entrada, con tres fotos encajadas una dentro de otra (edificio → planta baja de
+//      cerca → puerta), cada una en el lugar exacto de la anterior y a su misma escala: crecen juntas y la siguiente
+//      aparece desde la puerta hacia afuera, así no se nota el cambio de foto.
 //   3. Sin cambiar de forma (rectángulo, sin arco), la imagen se reduce a un rectángulo simétrico en la página
 //      mientras sigue acercándose a las puertas. Las letras de la derecha cambian durante el paso 2, a la vez que el edificio.
 // Se reproduce una vez por visita; si se vuelve a la sección, queda en el estado final.
 // Los botones (Google Maps y Llamar) están visibles desde el primer momento, y un toque en la imagen salta al final.
 // En teléfonos bajos el rectángulo final se achica lo necesario para que la información y los botones quepan enteros.
-// Imágenes provisionales: public/img/llegar-edificio.webp y llegar-entrada.webp (se cambiarán después).
+// Imágenes: public/img/llegar-edificio.webp, llegar-cerca.webp y llegar-entrada.webp.
 
 // Guion de la animación (en segundos) y en qué punto del avance (0 → 1) está cada parada.
 // avance 0 = edificio, 0.5 = puerta llenando el marco, 1 = final con la información.
@@ -23,12 +24,30 @@ const GUION = {
   alFinal: 1.1, // el rectángulo se reduce y se centra mientras se acerca a las puertas
 };
 
-// Foto del edificio (px) y rectángulo donde cae la foto de la entrada dentro de ella (px del edificio).
-// Se calcó superponiendo ambas fotos: coinciden el logo "S", los bordes de la entrada y el pie de las puertas.
-// SI CAMBIAS ALGUNA DE LAS DOS FOTOS, HAY QUE VOLVER A CALCAR ESTE RECTÁNGULO.
+// Las tres fotos (px) y dónde cae cada una dentro de la anterior (px de la anterior).
+// Las dos cercanas NO son fotos aparte: salen de la del edificio. Se recortó la planta baja (169, 368, 802 × 1002 px
+// del edificio), se amplió ×4 con IA sin recomponer (comprobado con OpenCV: desvío medio 0,24 px) y de esa ampliación
+// salen llegar-cerca.webp (reducida a ×2) y llegar-entrada.webp (recorte de la entrada a ×4). Por eso coinciden al
+// píxel y el paso de una a otra no se nota. SI CAMBIAS ALGUNA FOTO, HAY QUE REHACER LAS OTRAS Y ESTOS RECTÁNGULOS.
 const EDIFICIO = { ancho: 1122, alto: 1402 };
-const PUERTA_EN_EDIFICIO = { x: 488.8, y: 1016, ancho: 161, alto: 254 };
-const FOTO_ENTRADA = { ancho: 1024, alto: 1536 };
+const CERCA_EN_EDIFICIO = { x: 169, y: 368, ancho: 802, alto: 1002 }; // llegar-cerca.webp
+const FOTO_CERCA = { ancho: 1604, alto: 2004 };
+const PUERTA_EN_CERCA = { x: 524, y: 1110, ancho: 520, alto: 780 }; // llegar-entrada.webp, en px de la foto de cerca
+// Centro de la entrada dentro de la foto de cerca (%), desde donde aparece esa foto.
+const ENTRADA_EN_CERCA = {
+  x: ((PUERTA_EN_CERCA.x + PUERTA_EN_CERCA.ancho / 2) / FOTO_CERCA.ancho) * 100,
+  y: ((PUERTA_EN_CERCA.y + PUERTA_EN_CERCA.alto / 2) / FOTO_CERCA.alto) * 100,
+};
+// La puerta en px del edificio, encadenando los dos calces.
+const kCerca = CERCA_EN_EDIFICIO.ancho / FOTO_CERCA.ancho;
+const kCercaY = CERCA_EN_EDIFICIO.alto / FOTO_CERCA.alto;
+const PUERTA_EN_EDIFICIO = {
+  x: CERCA_EN_EDIFICIO.x + PUERTA_EN_CERCA.x * kCerca,
+  y: CERCA_EN_EDIFICIO.y + PUERTA_EN_CERCA.y * kCercaY,
+  ancho: PUERTA_EN_CERCA.ancho * kCerca,
+  alto: PUERTA_EN_CERCA.alto * kCercaY,
+};
+const FOTO_ENTRADA = { ancho: 1040, alto: 1560 };
 // Acercamiento extra hacia las puertas de vidrio en el paso 3, y hacia dónde (en % de la foto de la entrada).
 const ZOOM_EXTRA = 1.3;
 const PUERTAS_EN_ENTRADA = "50% 60%";
@@ -176,8 +195,20 @@ export default function Visita() {
   const fraccion = useTransform(zoom, (s) => (s - 1) / (zoomFinal - 1));
   const centrarX = useTransform(fraccion, (f) => f * (inicio.w / 2 - centroPuerta.x));
   const centrarY = useTransform(fraccion, (f) => f * (inicio.h / 2 - centroPuerta.y));
-  // La foto de la puerta aparece mientras uno se acerca, con bordes difuminados que se cierran al llegar.
-  const opacidadPuerta = useTransform(zoom, [1.6, Math.min(3.6, zoomFinal * 0.6)], [0, 1]);
+  // La foto de cerca (planta baja) aparece desde la entrada hacia afuera: un círculo difuminado que se agranda con el
+  // acercamiento, así lo que no coincide con el edificio (letreros vecinos, poste) ya salió de cuadro cuando se ve.
+  const cerca = {
+    x: ox + CERCA_EN_EDIFICIO.x * c,
+    y: oy + CERCA_EN_EDIFICIO.y * c,
+    w: CERCA_EN_EDIFICIO.ancho * c,
+    h: CERCA_EN_EDIFICIO.alto * c,
+  };
+  // Cada foto entra antes de que la anterior pierda nitidez (las de cerca tienen ×2 y ×4 de resolución).
+  const opacidadCerca = useTransform(zoom, [1.1, 1.45], [0, 1]);
+  const radioCerca = useTransform(zoom, [1.1, 2], [30, 170]);
+  const mascaraCerca = useMotionTemplate`radial-gradient(ellipse ${radioCerca}% ${radioCerca}% at ${ENTRADA_EN_CERCA.x}% ${ENTRADA_EN_CERCA.y}%, #000 45%, transparent 100%)`;
+  // La foto de la puerta aparece después, con bordes difuminados que se cierran al llegar.
+  const opacidadPuerta = useTransform(zoom, [Math.min(1.9, zoomFinal * 0.45), Math.min(2.4, zoomFinal * 0.56)], [0, 1]);
   const pluma = useTransform(zoom, [zoomFinal * 0.55, zoomFinal * 0.97], [14, 0]);
   const mascara = useMotionTemplate`linear-gradient(to right, transparent, #000 ${pluma}%, #000 calc(100% - ${pluma}%), transparent), linear-gradient(to bottom, transparent, #000 ${pluma}%, #000 calc(100% - ${pluma}%), transparent)`;
 
@@ -249,7 +280,7 @@ export default function Visita() {
       <section id="visita" className="llegar llegar-quieta">
         <div className="wrap visit-grid">
           {info}
-          <img className="llegar-foto-quieta" src="/img/llegar-entrada.webp" width={1024} height={1536}
+          <img className="llegar-foto-quieta" src="/img/llegar-entrada.webp" width={FOTO_ENTRADA.ancho} height={FOTO_ENTRADA.alto}
             alt="Entrada de Excéntrico Rooftop de noche: puertas de vidrio bajo el logo iluminado" />
         </div>
       </section>
@@ -274,6 +305,21 @@ export default function Visita() {
           >
             <img src="/img/llegar-edificio.webp" width={EDIFICIO.ancho} height={EDIFICIO.alto}
               alt="Edificio Presidente de noche, con el rooftop de Excéntrico iluminado en rojo en los últimos pisos" />
+            <motion.img
+              className="llegar-puerta"
+              src="/img/llegar-cerca.webp"
+              alt=""
+              aria-hidden="true"
+              style={{
+                left: cerca.x,
+                top: cerca.y,
+                width: cerca.w,
+                height: cerca.h,
+                opacity: opacidadCerca,
+                WebkitMaskImage: mascaraCerca,
+                maskImage: mascaraCerca,
+              }}
+            />
             <motion.img
               className="llegar-puerta"
               src="/img/llegar-entrada.webp"
