@@ -31,9 +31,10 @@ export default function Inicio() {
       <Cabecera />
       <main id="contenido">
         <Portada />
+        {/* Después del arco, primero la historia; luego cómo llegar y los horarios */}
+        <Nosotros />
         <Visita />
         <Horarios />
-        <Nosotros />
         <CartaAdelanto />
         <Mixologia />
         <Shows />

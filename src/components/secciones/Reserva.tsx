@@ -37,6 +37,7 @@ export default function Reserva() {
   const [errores, setErrores] = useState<Errores>({});
   const [fecha, setFecha] = useState("");
   const [enviado, setEnviado] = useState("");
+  const [personas, setPersonas] = useState(2);
   const minimo = hoyISO();
   // Si la fecha es hoy, solo las horas que aún no pasaron
   const horas = fecha === minimo ? HORAS.filter((h) => absoluto(aMinutos(h)) > ahoraMin()) : HORAS;
@@ -87,7 +88,6 @@ export default function Reserva() {
     <section id="reservar">
       <div className="wrap booking-grid">
         <div>
-          <p className="eyebrow">Reservas</p>
           <h2 className="section-title">Reserva tu mesa por WhatsApp</h2>
           <p className="lead" style={{ marginTop: 20 }}>
             Llena tus datos y se abrirá WhatsApp con el mensaje listo para enviar al {restaurante.contacto.telefono}.
@@ -101,8 +101,19 @@ export default function Reserva() {
             {error("nombre")}
           </div>
           <div className="field">
-            <label htmlFor="r-fecha">Fecha</label>
-            <input {...campo("fecha")} type="date" min={minimo} required onChange={(e) => setFecha(e.target.value)} />
+            <label htmlFor="r-fecha">Fecha <span className="field-ayuda">· martes a sábado</span></label>
+            <input
+              {...campo("fecha")}
+              type="date"
+              min={minimo}
+              required
+              onChange={(e) => {
+                const v = e.target.value;
+                setFecha(v);
+                // Avisar en el momento si el día está cerrado, sin esperar a enviar
+                setErrores((prev) => ({ ...prev, fecha: v && !diasAbiertos.has(diaDe(v)) ? "Ese día no abrimos: elige de martes a sábado." : undefined }));
+              }}
+            />
             {error("fecha")}
           </div>
           <div className="field">
@@ -117,8 +128,14 @@ export default function Reserva() {
           </div>
           <div className="field">
             <label htmlFor="r-personas">Personas</label>
-            <input {...campo("personas")} type="number" min={1} max={40} defaultValue={2} inputMode="numeric" required />
+            <input {...campo("personas")} type="number" min={1} max={40} defaultValue={2} inputMode="numeric" required onChange={(e) => setPersonas(Number(e.target.value))} />
             {error("personas")}
+            {personas > 12 && (
+              <p className="field-ayuda">
+                ¿Un grupo grande?{" "}
+                <a href={enlaceWhatsApp(`Hola, quiero cotizar un evento en Excéntrico para ${personas} personas.`)} target="_blank" rel="noopener">Cotiza un evento privado</a>.
+              </p>
+            )}
           </div>
           <div className="field">
             <label htmlFor="r-piso">Piso</label>

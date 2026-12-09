@@ -98,7 +98,7 @@ p { margin: 0; }
 .brand-logo { height: 34px; color: var(--gold); }
 .brand-texto { display: flex; flex-direction: column; align-items: center; }
 .brand-word { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; margin-right: -0.22em; }
-.brand-sub { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); margin-top: 5px; margin-right: -0.32em; }
+.brand-sub { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 5px; margin-right: -0.32em; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: 15px; color: var(--muted); }
 .nav-links a { transition: color 0.3s var(--ease); }
@@ -186,9 +186,11 @@ main > section > .wrap { width: 100%; }
 }
 
 /* Entrada única del hero al cargar */
-[data-enter] > * { opacity: 0; transform: translateY(18px); animation: enter 0.9s var(--ease) forwards; }
-[data-enter] > *:nth-child(2) { animation-delay: 0.15s; }
-@keyframes enter { to { opacity: 1; transform: none; } }
+/* Rápida y desde un estado ya legible: el nombre del local se lee desde el primer instante */
+[data-enter] > * { animation: enter 0.45s var(--ease) both; }
+@keyframes enter { from { opacity: 0.55; transform: translateY(10px); } }
+/* El título va sobre la ilustración: una sombra suave lo separa del dibujo */
+.portada h1 span { text-shadow: 0 2px 16px rgba(13, 11, 14, 0.9), 0 1px 3px rgba(13, 11, 14, 0.8); }
 
 /* Portada: lugar y botón de reserva visibles desde el primer segundo */
 .portada-acciones { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
@@ -266,7 +268,8 @@ html.encaje main > section#visita.llegar {
 .nosotros-equipo li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .nosotros-nombre { font-size: 18px; }
 .nosotros-rol { color: var(--muted); font-size: 15px; }
-.nosotros-lema { font-style: italic; color: var(--gold); font-size: 18px; margin-top: 22px; }
+.cierre-lema { font-size: clamp(18px, 2vw, 24px); margin-bottom: 10px; }
+.cierre-lema em { color: var(--gold); }
 .nosotros-foto { aspect-ratio: 4 / 5; max-height: 74svh; }
 
 /* ---------- Carta ---------- */
@@ -318,6 +321,8 @@ html.encaje main > section#visita.llegar {
 .check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; }
 .check input { width: 22px; height: 22px; accent-color: var(--red); }
 .field-error { color: #ff8a80; font-size: 14px; min-height: 0; }
+.field-ayuda { font-size: 13px; font-weight: 400; color: var(--muted); }
+.field-ayuda a { color: var(--gold); }
 .form-note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
 .form-enviado { grid-column: 1 / -1; padding: 14px 16px; border: 1px solid var(--gold-soft); border-radius: var(--radius); font-size: 15px; }
 .form-enviado a { color: var(--gold); }
@@ -364,7 +369,7 @@ html.encaje main > section#visita.llegar {
 .horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(15px, 1.4vw, 18px); }
 .horarios-dia small { font-size: 11px; letter-spacing: 0.2em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
 .horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
-.horarios-lista li.cerrado { color: #6f6760; }
+.horarios-lista li.cerrado { color: #9a9087; }
 .horarios-lista li.hoy .horarios-hora { color: var(--gold); }
 
 /* ---------- Pie ---------- */
@@ -400,9 +405,9 @@ html.encaje main > section#visita.llegar {
 
 /* ---------- Aparición al bajar (la clase la pone src/lib/movimiento.ts) ---------- */
 .revelar {
-  opacity: 0; transform: translateY(32px);
-  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  opacity: 0.2; transform: translateY(20px);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 50ms);
 }
 .revelar.visible { opacity: 1; transform: none; }
 .photo.revelar { transform: none; clip-path: inset(18% 0 0 0 round var(--radius)); transition: opacity 0.9s var(--ease), clip-path 1.3s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
@@ -472,7 +477,8 @@ html.encaje main > section#visita.llegar {
   }
   .action-bar a { display: flex; align-items: center; justify-content: center; min-height: 56px; text-decoration: none; font-weight: 600; font-size: 15px; }
   .action-bar a:first-child { background: #5a1520; }
-  .chat-launcher { bottom: 72px !important; }
+  /* En el teléfono el asistente queda solo como ícono, encima de la barra y sin tapar botones ni precios */
+  .chat-launcher { bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
 }
 
 /* ======================================================================
@@ -503,6 +509,11 @@ html.encaje main > section#visita.llegar {
 .chat-launcher-texto strong { font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
 .chat-launcher-texto small { margin-top: 3px; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 @media (max-width: 480px) { .chat-launcher-texto small { display: none; } }
+/* En el teléfono, solo la escultura (el texto queda para lectores de pantalla): no tapa botones ni precios */
+@media (max-width: 860px) {
+  .chat-launcher { right: 12px; min-height: 0; padding: 3px; gap: 0; }
+  .chat-launcher-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .chat-avatar { width: 44px; height: 44px; border-radius: 999px 999px 8px 8px; object-fit: cover; border: 1px solid var(--gold); }
 
 .chat-panel {
@@ -621,7 +632,6 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .nosotros-equipo li { padding: 8px 0; }
   html.encaje .nosotros-nombre { font-size: 16px; }
   html.encaje .nosotros-rol { font-size: 13px; }
-  html.encaje .nosotros-lema { font-size: 16px; margin-top: 14px; }
   html.encaje .drink-list { margin-top: 16px; gap: 8px; }
   html.encaje .drink-list li { padding: 10px 14px; }
   html.encaje .drink-list strong { font-size: 19px; }
@@ -699,7 +709,7 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 40px 16px 14px;
   background: linear-gradient(180deg, transparent, rgba(13, 11, 14, 0.85));
 }
-.galeria-etiqueta { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.galeria-etiqueta { font-size: 12px; letter-spacing: 0.14em; text-shadow: 0 1px 6px rgba(13, 11, 14, 0.9); text-transform: uppercase; color: var(--gold); }
 .galeria-pie strong { font-family: var(--serif); font-weight: 500; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.15; }
 .galeria-grande .galeria-pie strong { font-size: clamp(24px, 2.6vw, 38px); }
 .galeria-texto {
@@ -723,7 +733,7 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   .galeria-pie { padding: 28px 10px 8px; }
   .galeria-pie strong { font-size: 16px; }
   .galeria-grande .galeria-pie strong { font-size: 22px; }
-  .galeria-etiqueta { font-size: 10px; letter-spacing: 0.16em; }
+  .galeria-etiqueta { font-size: 11px; letter-spacing: 0.12em; }
   .galeria-acciones { justify-content: space-between; }
   .galeria-acciones .btn { white-space: nowrap; }
 }

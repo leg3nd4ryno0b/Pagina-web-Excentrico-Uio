@@ -47,7 +47,7 @@ export function useMovimientoPagina() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px 6% 0px", threshold: 0.01 },
     );
     elementos.forEach((el) => io.observe(el));
 

@@ -15,7 +15,6 @@ export default function Nosotros() {
     <section id="nosotros" style={pantalla}>
       <div className="wrap nosotros-grid">
         <div>
-          <p className="eyebrow">Quiénes somos</p>
           <h2 className="section-title">
             Arquitectura audaz, arte provocador y <em>gastronomía sin fronteras</em>
           </h2>
@@ -32,7 +31,6 @@ export default function Nosotros() {
               </li>
             ))}
           </ul>
-          <p className="nosotros-lema">Sé audaz. Sé diferente. Sé Excéntrico.</p>
         </div>
         <Foto
           arco

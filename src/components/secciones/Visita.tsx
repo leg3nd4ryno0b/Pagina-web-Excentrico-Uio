@@ -216,7 +216,6 @@ export default function Visita() {
 
   const info = (
     <div className="llegar-info-contenido" ref={refInfo}>
-      <p className="eyebrow">Tu visita</p>
       <h2 className="section-title">Cómo llegar a Excéntrico</h2>
       <ul className="visit-list">
         <li>

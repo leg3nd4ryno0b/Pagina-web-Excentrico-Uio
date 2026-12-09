@@ -169,7 +169,6 @@ export default function Mixologia() {
         </div>
 
         <div className="mix-texto">
-          <p className="eyebrow">Barra de Katherine Romero</p>
           <h2 className="section-title">Mixología con plantas amazónicas</h2>
           <p className="lead mix-lead">Ingredientes amazónicos y fermentados naturales, sin desperdicio.</p>
           <ul className="drink-list mix-lista" aria-label="Elige un cóctel para verlo">

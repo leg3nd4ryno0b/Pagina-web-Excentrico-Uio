@@ -12,7 +12,6 @@ export default function Shows() {
       <div className="wrap">
         <div className="galeria-cabeza">
           <div>
-            <p className="eyebrow">Eventos</p>
             <h2 className="section-title">Noches en vivo sobre Quito</h2>
           </div>
           <p className="galeria-lema">{lema.texto}</p>

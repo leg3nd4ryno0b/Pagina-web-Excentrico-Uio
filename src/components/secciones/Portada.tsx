@@ -24,7 +24,6 @@ export default function Portada() {
         }
       >
         <div className="wrap portada-texto">
-          <p className="eyebrow">Pisos 10 y 11 · Edificio Presidente</p>
           <p className="portada-frase">
             Rooftop, restaurante y piano bar sobre <em>La Pradera</em>
           </p>

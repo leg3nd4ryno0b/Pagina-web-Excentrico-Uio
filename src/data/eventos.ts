@@ -26,15 +26,16 @@ export const habituales = [
   },
 ];
 
+// La primera foto es la grande: la acrobacia aérea, lo que más distingue al local.
 /** Galería de Eventos (fotos del local, en public/img). El pie dice qué se vive ahí; la fuente es la del evento. */
 export const galeria: {
   src: string; ancho: number; alto: number; alt: string;
   etiqueta: string; titulo: string; texto: string; enlace?: "cotizar";
 }[] = [
   {
-    src: "/img/barra-banda.webp", ancho: 1360, alto: 1020,
-    alt: "Noche en vivo en Excéntrico: barra con botellas iluminadas en rojo y una banda tocando al fondo",
-    etiqueta: "Cada noche", titulo: "Música en vivo", texto: "Banda Excéntrico y tres elencos en rotación.",
+    src: "/img/barra-roja-acrobata.webp", ancho: 765, alto: 1020,
+    alt: "Acróbata suspendida en un aro sobre la barra iluminada en rojo",
+    etiqueta: "Show", titulo: "Acrobacia aérea", texto: "Sobre la barra del piso 10.",
   },
   {
     src: "/img/salon-rojo-piano.webp", ancho: 765, alto: 1020,
@@ -42,9 +43,9 @@ export const galeria: {
     etiqueta: "Piano bar", titulo: "Piano & voz", texto: "Y los miércoles, Open Mic: sube a cantar.",
   },
   {
-    src: "/img/barra-roja-acrobata.webp", ancho: 765, alto: 1020,
-    alt: "Acróbata suspendida en un aro sobre la barra iluminada en rojo",
-    etiqueta: "Show", titulo: "Acrobacia aérea", texto: "Sobre la barra del piso 10.",
+    src: "/img/barra-banda.webp", ancho: 1360, alto: 1020,
+    alt: "Noche en vivo en Excéntrico: barra con botellas iluminadas en rojo y una banda tocando al fondo",
+    etiqueta: "Cada noche", titulo: "Música en vivo", texto: "Banda Excéntrico y tres elencos en rotación.",
   },
   {
     src: "/img/cortina-dorada-ciudad.webp", ancho: 765, alto: 1020,

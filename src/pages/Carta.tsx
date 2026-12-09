@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { bienvenida, carta, formatoPrecio, notaPrecios, type Grupo, type Item, type Seccion } from "@/data/carta";
-import { pendiente } from "@/data/restaurante";
+import { pendiente, restaurante } from "@/data/restaurante";
 
 // Moneda e impuestos, una sola línea. Mientras falte confirmar los impuestos (pendiente en carta.ts),
 // no se muestra nada sobre ellos: el público no debe ver textos internos [completar].
@@ -258,6 +258,13 @@ export default function Carta() {
       >
         ↑
       </button>
+      {/* La misma barra del inicio en el teléfono: quien ya eligió puede reservar o llamar sin volver */}
+      <nav className="action-bar" aria-label="Acciones rápidas">
+        <Link to="/#reservar">Reservar</Link>
+        <Link to="/">Inicio</Link>
+        <Link to="/#visita">Llegar</Link>
+        <a href={restaurante.contacto.telefono_enlace}>Llamar</a>
+      </nav>
     </div>
   );
 }

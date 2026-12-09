@@ -68,8 +68,8 @@
 .menu-chips a[aria-current="true"] { background: var(--oro); border-color: var(--oro); color: #0d0b0e; }
 
 /* Entrada: la página aparece como si se abriera la hoja */
-.menu-entrada { animation: hoja-entra 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes hoja-entra { from { opacity: 0; transform: translateY(14px) scale(0.99); } }
+.menu-entrada { animation: hoja-entra 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hoja-entra { from { opacity: 0.55; transform: translateY(8px); } }
 
 /* Bienvenida */
 .menu-portada { max-width: 600px; margin: 0 auto; text-align: center; }
@@ -97,6 +97,8 @@
   writing-mode: vertical-rl; font-size: 15px; letter-spacing: 0.55em; text-transform: uppercase; color: var(--oro);
 }
 
+.menu-grupo#licores .menu-franja span { color: #ecd27a; }
+
 /* Secciones: aparecen al llegar y su título dibuja dos líneas doradas */
 /* Al saltar, el título queda 12 px bajo la barra. El espacio de la barra lo pone html (scroll-padding-top,
    que Carta.tsx iguala a --alto-barra). En una parte se descuenta el padding de arriba de la hoja (56 px). */
@@ -104,7 +106,7 @@
 .menu-grupo { scroll-margin-top: -44px; }
 /* El desplazamiento va en el contenido, no en la sección: si la sección se movía, el salto se calculaba
    18 px más abajo y el título quedaba tapado por la barra. */
-.menu-seccion { opacity: 0; transition: opacity 0.8s ease; }
+.menu-seccion { opacity: 0.25; transition: opacity 0.5s ease; }
 .menu-seccion > * { transform: translateY(18px); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .menu-seccion.visible { opacity: 1; }
 .menu-seccion.visible > * { transform: none; }
@@ -153,12 +155,7 @@
   position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline;
   padding: 12px 12px 12px 16px; margin: 0 -12px 0 -16px; border-radius: 4px; transition: background-color 0.3s;
 }
-.menu-bebida::before {
-  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; background: var(--oro);
-  transform: scaleY(0); transition: transform 0.3s;
-}
 .menu-bebida:hover { background: rgba(212, 175, 55, 0.05); }
-.menu-bebida:hover::before { transform: scaleY(1); }
 .menu-bebida:hover h3 { color: var(--oro); }
 .menu-bebida.doble { grid-template-columns: 1fr 86px 86px; column-gap: 0; }
 .menu-bebida.doble .menu-precio { text-align: right; }
@@ -181,6 +178,11 @@
 }
 .menu-arriba.visible { opacity: 1; transform: none; pointer-events: auto; }
 .menu-arriba:hover { background: var(--oro); color: var(--fondo); }
+@media (max-width: 860px) {
+  /* Con la barra de acciones abajo: "arriba" a la izquierda y el asistente a la derecha, ambos sobre la barra */
+  .menu-arriba { right: auto; left: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .menu-papel main { padding-bottom: 72px; }
+}
 
 /* Teléfono */
 @media (max-width: 640px) {
@@ -199,7 +201,7 @@
   .menu-barra .brand { gap: 9px; }
   .menu-barra .brand-logo { height: 26px; }
   .menu-barra .brand-word { font-size: 17px; }
-  .menu-barra .brand-sub { font-size: 8px; margin-top: 4px; }
+  .menu-barra .brand-sub { font-size: 10px; margin-top: 4px; }
   .menu-mesa { font-size: 12px; padding: 4px 12px; }
   .menu-chips { padding-top: 4px; padding-bottom: 8px; }
   .menu-chips a { min-height: 32px; padding: 0 12px; font-size: 13px; }
@@ -211,7 +213,7 @@
   .menu-columnas span { width: 72px; }
   .menu-columnas span:first-child { width: 62px; }
   .menu-precio { letter-spacing: 0.1em; font-size: 14px; }
-  .menu-seccion h2 { letter-spacing: 0.24em; font-size: 13px; white-space: normal; }
+  .menu-seccion h2 { letter-spacing: 0.2em; font-size: 18px; white-space: normal; }
   .menu-bebida h3 { letter-spacing: 0.05em; }
 
   /* Bienvenida compacta: que se vea un plato con precio sin desplazarse */

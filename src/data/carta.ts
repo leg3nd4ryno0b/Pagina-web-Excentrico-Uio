@@ -76,6 +76,7 @@ export const carta: Grupo[] = [
           {
             nombre: "Camarón picante",
             descripcion: "Papa chaucha frita, huevo pochado, cebollas encurtidas, alioli ahumado, chulpi y hojas de mastuerzo.",
+            // [confirmar] El inglés del menú impreso dice "green beans" y no menciona el camarón; el español dice papa chaucha. Revisar con el local.
             descripcionEn: "Fried green beans, poached egg, pickled onions, smoked aioli, chulpi and nasturtium leaves.",
             precio: 16,
           },

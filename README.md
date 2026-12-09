@@ -43,6 +43,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-08 · Arreglos de la revisión Impeccable (13 hallazgos)
+- **Qué:** revisión con Impeccable (`/impeccable critique`, 25/32) y arreglo de lo encontrado. Sin tocar la animación del arco, el libro de la carta ni el estilo dorado con Bodoni.
+- **Legibilidad:** el título de la portada y la carta entran en 0,45 s desde un estado ya legible (antes 0,9 s y 1,2 s desde invisible), y el título lleva una sombra suave sobre la ilustración. Las apariciones al bajar empiezan antes (`movimiento.ts`) y nunca desde opacidad 0. Las secciones de la carta parten de 0,25. Días cerrados en Horarios: `#9a9087` (antes `#6f6760`, 3,4:1). El nombre de la franja de Licores, en dorado claro (antes 3,9:1).
+- **Etiquetas y letra:** se quitaron las etiquetas pequeñas sobre los títulos (Quiénes somos, Barra de Katherine Romero, Eventos, Reservas, Tu visita) y la línea de pisos repetida de la portada. "Rooftop · Est. 2025" pasa a 11 px (10 px en la carta). Las etiquetas de la galería pasan a 12 px con sombra. Los títulos de sección de la carta en el teléfono pasan a 18 px (antes 13 px, más chicos que el texto). Se quitó la franja lateral de las bebidas.
+- **Teléfono:** el botón "¿Te ayudo?" queda solo como ícono, encima de la barra. La carta tiene la misma barra (Reservar, Inicio, Llegar, Llamar). El botón "subir" pasa a la izquierda.
+- **Textos:** el lema "Sé audaz…" sale de Quiénes somos y queda en el cierre (y en la carta). En la reserva, la fecha dice "martes a sábado" y avisa al momento si el día está cerrado. Con más de 12 personas sugiere cotizar un evento.
+- **Orden:** Quiénes somos va justo después de la portada, antes de Cómo llegar. En la galería de eventos, la acrobacia aérea pasa a ser la foto grande.
+- **[confirmar]:** el inglés del Camarón picante ("Fried green beans") no coincide con el español (papa chaucha). Hay una nota en `src/data/carta.ts`; no se cambió el texto.
+- **Detector:** de 36 a 26 avisos en el inicio (teléfono) y de 110 a 24 en la carta. Lo que queda es el brillo dorado y el espaciado de las letras del estilo aprobado.
+
 ### 2026-12-08 · Botón del chat rediseñado
 - **Qué:** el botón "¿Te ayudo?" ahora lleva la escultura en círculo con aro dorado y un punto verde de "en línea", y una línea pequeña debajo: "Carta · reservas · horarios" (se oculta en pantallas de menos de 480 px). Sombra y borde dorado suave; el brillo dorado aparece al pasar el mouse y hay contorno dorado al navegar con teclado.
 - **Por qué:** en el botón anterior la foto en arco cortaba la cabeza y el texto no decía en qué ayuda el chat.
