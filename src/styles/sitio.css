@@ -98,7 +98,7 @@ p { margin: 0; }
 .brand-logo { height: 34px; color: var(--gold); }
 .brand-texto { display: flex; flex-direction: column; align-items: center; }
 .brand-word { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; margin-right: -0.22em; }
-.brand-sub { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 5px; margin-right: -0.32em; }
+.brand-sub { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 5px; margin-right: -0.14em; }
 .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: 15px; color: var(--muted); }
 .nav-links a { transition: color 0.3s var(--ease); }
@@ -191,6 +191,14 @@ main > section > .wrap { width: 100%; }
 @keyframes enter { from { opacity: 0.55; transform: translateY(10px); } }
 /* El título va sobre la ilustración: una sombra suave lo separa del dibujo */
 .portada h1 span { text-shadow: 0 2px 16px rgba(13, 11, 14, 0.9), 0 1px 3px rgba(13, 11, 14, 0.8); }
+/* En el teléfono el título cae sobre las caras de la ilustración: un velo oscuro suave detrás lo aísla */
+@media (max-width: 860px) {
+  .portada h1 { position: relative; isolation: isolate; }
+  .portada h1::before {
+    content: ""; position: absolute; inset: -28px -8px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(13, 11, 14, 0.72), rgba(13, 11, 14, 0) 100%);
+  }
+}
 
 /* Portada: lugar y botón de reserva visibles desde el primer segundo */
 .portada-acciones { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
@@ -202,7 +210,7 @@ main > section > .wrap { width: 100%; }
 }
 .portada-pie-nombre { font-size: clamp(18px, 2.2vw, 28px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
 .portada-pie-nombre em { text-transform: none; letter-spacing: 0; color: var(--gold); }
-.portada-pie-pista { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.portada-pie-pista { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Visita ---------- */
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -324,8 +332,19 @@ html.encaje main > section#visita.llegar {
 .field-ayuda { font-size: 13px; font-weight: 400; color: var(--muted); }
 .field-ayuda a { color: var(--gold); }
 .form-note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
-.form-enviado { grid-column: 1 / -1; padding: 14px 16px; border: 1px solid var(--gold-soft); border-radius: var(--radius); font-size: 15px; }
-.form-enviado a { color: var(--gold); }
+.booking-form[hidden] { display: none; }
+/* Después de enviar: resumen sobrio con lo pedido y los dos caminos (WhatsApp o llamar) */
+.reserva-resumen {
+  display: grid; gap: 16px; align-content: start; background: var(--surface); padding: clamp(22px, 3vw, 36px);
+  border-radius: var(--radius); border: 1px solid var(--gold-soft);
+}
+.reserva-resumen:focus { outline: none; }
+.reserva-resumen-titulo { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
+.reserva-resumen dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.reserva-resumen dt { font-size: 13px; color: var(--muted); }
+.reserva-resumen dd { margin: 0; font-size: 18px; font-variant-numeric: lining-nums; }
+.reserva-resumen-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.reserva-cambiar { background: none; border: 0; padding: 0; color: var(--gold); font: inherit; font-size: 15px; cursor: pointer; }
 .booking-form .btn { grid-column: 1 / -1; }
 
 /* ---------- Cierre ---------- */
@@ -367,7 +386,7 @@ html.encaje main > section#visita.llegar {
 }
 .horarios-lista li:hover::after, .horarios-lista li.hoy::after { width: 100%; }
 .horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(15px, 1.4vw, 18px); }
-.horarios-dia small { font-size: 11px; letter-spacing: 0.2em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
+.horarios-dia small { font-size: 13px; letter-spacing: 0.14em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
 .horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
 .horarios-lista li.cerrado { color: #9a9087; }
 .horarios-lista li.hoy .horarios-hora { color: var(--gold); }
@@ -477,8 +496,6 @@ html.encaje main > section#visita.llegar {
   }
   .action-bar a { display: flex; align-items: center; justify-content: center; min-height: 56px; text-decoration: none; font-weight: 600; font-size: 15px; }
   .action-bar a:first-child { background: #5a1520; }
-  /* En el teléfono el asistente queda solo como ícono, encima de la barra y sin tapar botones ni precios */
-  .chat-launcher { bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
 }
 
 /* ======================================================================
@@ -507,11 +524,11 @@ html.encaje main > section#visita.llegar {
 }
 .chat-launcher-texto { display: flex; flex-direction: column; line-height: 1.15; }
 .chat-launcher-texto strong { font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
-.chat-launcher-texto small { margin-top: 3px; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.chat-launcher-texto small { margin-top: 3px; font-size: 13px; color: var(--muted); }
 @media (max-width: 480px) { .chat-launcher-texto small { display: none; } }
-/* En el teléfono, solo la escultura (el texto queda para lectores de pantalla): no tapa botones ni precios */
+/* En el teléfono, solo la escultura (el texto queda para lectores de pantalla), encima de la barra */
 @media (max-width: 860px) {
-  .chat-launcher { right: 12px; min-height: 0; padding: 3px; gap: 0; }
+  .chat-launcher { right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); min-height: 0; padding: 3px; gap: 0; }
   .chat-launcher-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .chat-avatar { width: 44px; height: 44px; border-radius: 999px 999px 8px 8px; object-fit: cover; border: 1px solid var(--gold); }
@@ -556,7 +573,7 @@ html.encaje main > section#visita.llegar {
 .chat-escribiendo span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes chat-punto { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 .chat-form button:disabled { opacity: 0.5; cursor: wait; }
-.chat-aviso { margin: 0; padding: 0 12px 10px; text-align: center; font-size: 12px; color: var(--muted); }
+.chat-aviso { margin: 0; padding: 0 12px 10px; text-align: center; font-size: 13px; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 860px) {
@@ -567,12 +584,13 @@ html.encaje main > section#visita.llegar {
    Cada sección mide una pantalla y, al desplazarse, la página se detiene en la siguiente.
    Se usa min-height (no height): si en una pantalla muy baja algo no cabe, la sección crece
    y se puede recorrer, en lugar de cortar el contenido. */
-html.encaje { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+/* "proximity": encaja cuando paras cerca de una pantalla, pero deja recorrer y saltar con libertad */
+html.encaje { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 /* Mientras la portada baja sola a la bienvenida (scroll-expansion-hero.tsx), el encaje se pausa */
 html.encaje.bajando { scroll-snap-type: none; scroll-behavior: auto; }
 html.encaje main > section,
 html.encaje .portada-texto {
-  min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+  min-height: 100svh; scroll-snap-align: start;
 }
 /* Portada: el punto de encaje va en su PRIMERA pantalla (la del arco), no en su contenedor, que mide
    2 pantallas (arco + texto de bienvenida). Un punto de encaje más alto que la pantalla deja que el
@@ -615,13 +633,13 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
 
 @media (max-width: 860px) {
   html.encaje .section-title { font-size: clamp(28px, 8vw, 38px); }
-  html.encaje .eyebrow { font-size: 12px; }
+  html.encaje .eyebrow { font-size: 13px; }
   html.encaje .lead { font-size: 15px; line-height: 1.5; }
   /* Fotos que no caben junto al texto en el teléfono */
   html.encaje .visit-photo, html.encaje .nosotros-foto, html.encaje .mix .photo { display: none; }
   html.encaje .visit-list { margin-top: 16px; }
   html.encaje .visit-list li { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; }
-  html.encaje .visit-label { font-size: 11px; }
+  html.encaje .visit-label { font-size: 13px; }
   html.encaje .visit-value { font-size: 15px; }
   html.encaje .visit-actions { margin-top: 18px; gap: 10px; }
   html.encaje .visit-actions .btn { flex: 1 1 0; padding: 0 10px; min-height: 46px; font-size: 14px; }
@@ -709,7 +727,7 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 40px 16px 14px;
   background: linear-gradient(180deg, transparent, rgba(13, 11, 14, 0.85));
 }
-.galeria-etiqueta { font-size: 12px; letter-spacing: 0.14em; text-shadow: 0 1px 6px rgba(13, 11, 14, 0.9); text-transform: uppercase; color: var(--gold); }
+.galeria-etiqueta { font-size: 13px; letter-spacing: 0.12em; text-shadow: 0 1px 6px rgba(13, 11, 14, 0.9); text-transform: uppercase; color: var(--gold); }
 .galeria-pie strong { font-family: var(--serif); font-weight: 500; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.15; }
 .galeria-grande .galeria-pie strong { font-size: clamp(24px, 2.6vw, 38px); }
 .galeria-texto {
@@ -733,7 +751,7 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   .galeria-pie { padding: 28px 10px 8px; }
   .galeria-pie strong { font-size: 16px; }
   .galeria-grande .galeria-pie strong { font-size: 22px; }
-  .galeria-etiqueta { font-size: 11px; letter-spacing: 0.12em; }
+  .galeria-etiqueta { font-size: 13px; letter-spacing: 0.08em; }
   .galeria-acciones { justify-content: space-between; }
   .galeria-acciones .btn { white-space: nowrap; }
 }

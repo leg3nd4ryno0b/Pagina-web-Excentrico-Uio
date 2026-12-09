@@ -18,10 +18,11 @@ import BotonMagnetico from "@/components/ui/boton-magnetico";
 // Guion de la animación (en segundos) y en qué punto del avance (0 → 1) está cada parada.
 // avance 0 = edificio, 0.5 = puerta llenando el marco, 1 = final con la información.
 const GUION = {
-  verEdificio: 0.8, // el edificio quieto antes de acercarse
-  acercarse: 2.6, // del edificio a la puerta
-  verPuerta: 0.15, // un respiro frente a la puerta
-  alFinal: 1.1, // el rectángulo se reduce y se centra mientras se acerca a las puertas
+  // Total 2,5 s (antes 4,65 s): se ve completo sin hacer esperar
+  verEdificio: 0.4, // el edificio quieto antes de acercarse
+  acercarse: 1.4, // del edificio a la puerta
+  verPuerta: 0.1, // un respiro frente a la puerta
+  alFinal: 0.6, // el rectángulo se reduce y se centra mientras se acerca a las puertas
 };
 
 // Las tres fotos (px) y dónde cae cada una dentro de la anterior (px de la anterior).

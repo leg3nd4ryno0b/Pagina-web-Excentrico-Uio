@@ -175,7 +175,7 @@
 .estado-abierto .indice li:hover { background: rgba(90, 21, 32, 0.08); }
 /* Atajos bajo el libro: una línea pequeña de título y tres botones separados, del estilo de los botones de la carta */
 .libro-atajos { display: grid; justify-items: center; gap: 12px; margin-top: 18px; }
-.libro-atajos-titulo { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+.libro-atajos-titulo { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .libro-atajos-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
 .libro-atajos-lista a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 112px; padding: 0 22px;

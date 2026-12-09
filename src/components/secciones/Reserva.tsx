@@ -36,7 +36,8 @@ export default function Reserva() {
   const form = useRef<HTMLFormElement>(null);
   const [errores, setErrores] = useState<Errores>({});
   const [fecha, setFecha] = useState("");
-  const [enviado, setEnviado] = useState("");
+  const [enviado, setEnviado] = useState<null | { enlace: string; filas: [string, string][]; bloqueado: boolean }>(null);
+  const resumen = useRef<HTMLDivElement>(null);
   const [personas, setPersonas] = useState(2);
   const minimo = hoyISO();
   // Si la fecha es hoy, solo las horas que aún no pasaron
@@ -70,10 +71,24 @@ export default function Reserva() {
     if (d.celebracion) lineas.push("Celebro un cumpleaños o aniversario.");
     if (d.nota?.trim()) lineas.push("Nota: " + d.nota.trim());
     const enlace = enlaceWhatsApp(lineas.join("\n"));
-    setEnviado(enlace);
+    const filas: [string, string][] = [
+      ["Fecha", `${dd}/${m}/${y}`],
+      ["Hora", d.hora],
+      ["Personas", String(n)],
+      ["Piso", d.piso],
+    ];
     // En el teléfono se abre la app en la misma pestaña; en la computadora, en una nueva.
+    // Si el navegador bloquea la ventana nueva, el resumen lo dice y deja el botón a mano.
+    // (Sin "noopener" en window.open para poder saber si se abrió; se corta opener a mano.)
+    let bloqueado = false;
     if (window.matchMedia("(pointer: coarse)").matches) window.location.href = enlace;
-    else window.open(enlace, "_blank", "noopener");
+    else {
+      const ventana = window.open(enlace, "_blank");
+      if (ventana) ventana.opener = null;
+      else bloqueado = true;
+    }
+    setEnviado({ enlace, filas, bloqueado });
+    requestAnimationFrame(() => resumen.current?.focus());
   }
 
   const campo = (id: Campo) => ({
@@ -94,7 +109,25 @@ export default function Reserva() {
             ¿Celebras algo? Márcalo y el equipo lo tendrá en cuenta.
           </p>
         </div>
-        <form className="booking-form" ref={form} noValidate onSubmit={enviar}>
+        {enviado && (
+          <div className="reserva-resumen" ref={resumen} tabIndex={-1} role="status">
+            <p className="reserva-resumen-titulo">
+              {enviado.bloqueado ? "Tu navegador no abrió WhatsApp" : "Tu mensaje está listo en WhatsApp"}
+            </p>
+            <dl>
+              {enviado.filas.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
+            <p className="form-note">Envíalo y la reserva queda confirmada cuando el equipo te responda.</p>
+            <div className="reserva-resumen-acciones">
+              <a className="btn btn-primary" href={enviado.enlace} target="_blank" rel="noopener">Abrir WhatsApp</a>
+              <a className="btn btn-ghost" href={restaurante.contacto.telefono_enlace}>Llamar</a>
+              <button type="button" className="link-draw reserva-cambiar" onClick={() => setEnviado(null)}>Cambiar datos</button>
+            </div>
+          </div>
+        )}
+        <form className="booking-form" ref={form} noValidate onSubmit={enviar} hidden={Boolean(enviado)}>
           <div className="field full">
             <label htmlFor="r-nombre">Tu nombre</label>
             <input {...campo("nombre")} autoComplete="name" required />
@@ -156,11 +189,6 @@ export default function Reserva() {
             <textarea id="r-nota" name="nota" placeholder="Algo más que debamos saber" />
           </details>
           <button className="btn btn-primary" type="submit">Reservar por WhatsApp</button>
-          {enviado && (
-            <p className="form-enviado" role="status">
-              Te abrimos WhatsApp con tu mensaje. ¿No se abrió? <a href={enviado} target="_blank" rel="noopener">Toca aquí</a>
-            </p>
-          )}
           <p className="form-note">La reserva queda confirmada cuando el equipo te responde por WhatsApp.</p>
         </form>
       </div>
