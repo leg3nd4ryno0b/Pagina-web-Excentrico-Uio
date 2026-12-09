@@ -4,7 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
 import Inicio from "@/pages/Inicio";
 import Carta from "@/pages/Carta";
-import Asistente from "@/components/Asistente";
+// El chat con IA (src/components/Asistente.tsx) está quitado de la página; el código se conserva.
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,7 +15,6 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/carta" element={<Carta />} />
         <Route path="*" element={<Inicio />} />
       </Routes>
-      <Asistente />
     </BrowserRouter>
   </StrictMode>,
 );
