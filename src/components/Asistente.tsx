@@ -115,8 +115,14 @@ export default function Asistente() {
     <>
       {!abierto && (
         <button ref={lanzador} className="chat-launcher" type="button" aria-haspopup="dialog" onClick={() => setAbierto(true)}>
-          <img src="/img/cabeza-escultura.png" alt="" />
-          <span>¿Te ayudo?</span>
+          <span className="chat-launcher-avatar">
+            <img src="/img/cabeza-escultura.png" alt="" />
+            <i className="chat-launcher-dot" aria-hidden="true" />
+          </span>
+          <span className="chat-launcher-texto">
+            <strong>¿Te ayudo?</strong>
+            <small>Carta · reservas · horarios</small>
+          </span>
         </button>
       )}
       {abierto && (

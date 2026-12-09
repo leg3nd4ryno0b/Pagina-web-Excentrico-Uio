@@ -43,6 +43,12 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-08 · Botón del chat rediseñado
+- **Qué:** el botón "¿Te ayudo?" ahora lleva la escultura en círculo con aro dorado y un punto verde de "en línea", y una línea pequeña debajo: "Carta · reservas · horarios" (se oculta en pantallas de menos de 480 px). Sombra y borde dorado suave; el brillo dorado aparece al pasar el mouse y hay contorno dorado al navegar con teclado.
+- **Por qué:** en el botón anterior la foto en arco cortaba la cabeza y el texto no decía en qué ayuda el chat.
+- **Archivos:** `src/components/Asistente.tsx` (estructura del botón) y `src/styles/sitio.css` (clases `.chat-launcher-*`; `.chat-avatar` del panel sin cambios).
+- **Verificación:** `tsc --noEmit` sin errores; revisado en el navegador en `localhost:5173`.
+
 ### 2026-12-07 · Chatbot con IA (n8n + Claude Haiku 5.5)
 - **Qué:** chat nuevo en todas las páginas (`src/components/Asistente.tsx`, montado en `main.tsx`; estilos `.chat-acciones`, `.chat-escribiendo` y `.chat-aviso` en `sitio.css`). Responde con el workflow **"Chatbot Excéntrico (web)"** de n8n (instancia `nextlink-restaurant-web`), que usa **Claude Haiku 5.5** (`claude-haiku-5-5`). Devuelve texto corto y botones (Ver la carta, WhatsApp, Cómo llegar, Instagram). Para reservar arma un enlace de WhatsApp con personas, fecha, hora, ocasión y nombre ya escritos, **sin confirmar la reserva**.
 - **Por qué Haiku 5.5:** son preguntas frecuentes con los datos en el prompt; cuesta $0,10 / $0,50 por millón de tokens (entrada / salida), 40 veces menos que Opus 5.5 ($4 / $20) y 20 menos que Sonnet 5.5 ($2 / $10). Pasó las 8 pruebas de abajo con esfuerzo bajo. Cada respuesta tarda unos 3 a 5 s.
