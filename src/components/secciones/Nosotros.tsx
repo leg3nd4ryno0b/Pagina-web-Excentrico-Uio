@@ -35,10 +35,10 @@ export default function Nosotros() {
         <Foto
           arco
           className="nosotros-foto"
-          src="/img/salon-mesa-redonda.webp"
+          src="/img/salon-sofa-rojo.webp"
           ancho={1020}
           alto={1020}
-          alt="Mesa redonda servida junto a la barra iluminada, con el mural de flores y la ciudad de noche al fondo"
+          alt="Sofá de terciopelo rojo alrededor de una mesa redonda servida, con la barra de botellas, la lámpara de flecos y la ciudad de noche al fondo"
         />
       </div>
     </section>
