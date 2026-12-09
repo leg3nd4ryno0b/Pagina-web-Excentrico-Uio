@@ -43,6 +43,14 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-08 · Segunda revisión Impeccable: 4 arreglos prioritarios
+- **Qué:** segunda revisión (`/impeccable critique`, 27/36) y arreglo de los prioritarios, sin cambiar la estética.
+- **Reserva (Reserva.tsx):** al enviar, el formulario se cambia por un resumen (fecha, hora, personas, piso) con "Abrir WhatsApp", "Llamar" y "Cambiar datos" (el formulario conserva lo escrito). En computadora detecta si el navegador bloqueó la ventana de WhatsApp y lo dice (`window.open` sin `noopener` para poder saberlo; `opener` se corta a mano).
+- **Desplazamiento:** el encaje del inicio pasa de `mandatory` a `proximity` y sin `scroll-snap-stop`, así se puede recorrer con libertad. La animación de Cómo llegar baja de 4,65 s a 2,5 s. La bajada automática de la portada a la bienvenida ocurre una vez por visita y se cancela si el usuario sube. El arco no cambió.
+- **Etiquetas:** todas las mayúsculas espaciadas pasan a mínimo 13 px, con menos espaciado, en la misma Bodoni. Única excepción: "Rooftop · Est. 2025" de la barra de la carta en el teléfono, a 12 px por espacio.
+- **Portada en el teléfono:** un velo oscuro suave detrás del título lo separa de las caras de la ilustración.
+- **Chat:** no se tocó, porque el commit "quitar el botón del chat de la página" ya lo sacó. Se ajustó su CSS del teléfono por si vuelve.
+
 ### 2026-12-08 · Arreglos de la revisión Impeccable (13 hallazgos)
 - **Qué:** revisión con Impeccable (`/impeccable critique`, 25/32) y arreglo de lo encontrado. Sin tocar la animación del arco, el libro de la carta ni el estilo dorado con Bodoni.
 - **Legibilidad:** el título de la portada y la carta entran en 0,45 s desde un estado ya legible (antes 0,9 s y 1,2 s desde invisible), y el título lleva una sombra suave sobre la ilustración. Las apariciones al bajar empiezan antes (`movimiento.ts`) y nunca desde opacidad 0. Las secciones de la carta parten de 0,25. Días cerrados en Horarios: `#9a9087` (antes `#6f6760`, 3,4:1). El nombre de la franja de Licores, en dorado claro (antes 3,9:1).

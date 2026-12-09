@@ -82,13 +82,21 @@ export default function ScrollExpandMedia({
     let bajarAlAbrir = false;
     let bajarAlSoltar = false;
     let bajando = false;
+    let yaBajo = false; // la bajada automática ocurre una sola vez por visita
     let cuadroBajada = 0;
+    // Si el usuario sube durante la bajada, se cancela y manda él
+    const cancelarBajada = () => {
+      cancelAnimationFrame(cuadroBajada);
+      bajando = false;
+      document.documentElement.classList.remove("bajando");
+    };
     // Bajada propia de 0,8 s con arranque y llegada suaves. Mientras dura, el encaje del navegador se pausa
     // (clase "bajando" en <html>) para que no recoloque la página a mitad de camino, y se ignora la rueda.
     const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const bajar = () => {
       const el = contenido.current;
-      if (!el || bajando) return;
+      if (!el || bajando || yaBajo) return;
+      yaBajo = true;
       const inicio = window.scrollY;
       const destino = el.getBoundingClientRect().top + window.scrollY;
       const t0 = performance.now();
@@ -151,7 +159,8 @@ export default function ScrollExpandMedia({
 
     const onWheel = (e: WheelEvent) => {
       if (bajando) {
-        e.preventDefault();
+        if (e.deltaY < 0) cancelarBajada();
+        else e.preventDefault();
         return;
       }
       if (expandido.current && e.deltaY < 0 && window.scrollY <= 5) {
@@ -170,7 +179,8 @@ export default function ScrollExpandMedia({
     };
     const onTouchMove = (e: TouchEvent) => {
       if (bajando) {
-        e.preventDefault();
+        if (toqueY.current && e.touches[0].clientY - toqueY.current > 10) cancelarBajada();
+        else e.preventDefault();
         return;
       }
       if (!toqueY.current) return;

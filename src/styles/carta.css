@@ -74,7 +74,7 @@
 /* Bienvenida */
 .menu-portada { max-width: 600px; margin: 0 auto; text-align: center; }
 .menu-portada-nombre { font-size: clamp(36px, 7vw, 60px); letter-spacing: 0.22em; text-transform: uppercase; margin-right: -0.22em; line-height: 1; }
-.menu-portada-sub { font-size: 12px; letter-spacing: 0.5em; text-transform: uppercase; margin: 12px -0.5em 36px 0; color: var(--oro); }
+.menu-portada-sub { font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; margin: 12px -0.5em 36px 0; color: var(--oro); }
 .menu-portada h1 { font-size: 20px; font-style: italic; font-weight: 400; color: var(--oro); margin-bottom: 16px; }
 .menu-portada-texto { font-size: 17px; line-height: 1.65; color: var(--tinta-suave); margin-bottom: 12px; }
 .menu-portada-lema { font-size: 19px; margin-top: 18px; letter-spacing: 0.04em; }
@@ -129,8 +129,8 @@
 .menu-seccion.visible h2::after, .menu-seccion.visible h2::before { transform: scaleX(1); }
 
 .menu-columnas { display: flex; }
-.menu-columnas span { width: 86px; text-align: right; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-tenue); }
-.menu-subtitulo { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--tinta-tenue); margin: 20px 0 6px; }
+.menu-columnas span { width: 86px; text-align: right; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-tenue); }
+.menu-subtitulo { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta-tenue); margin: 20px 0 6px; }
 .menu-bloque ul { list-style: none; margin: 0; padding: 0; }
 .menu-extra { margin-top: 14px; font-size: 13px; font-style: italic; color: var(--oro); }
 
@@ -179,8 +179,8 @@
 .menu-arriba.visible { opacity: 1; transform: none; pointer-events: auto; }
 .menu-arriba:hover { background: var(--oro); color: var(--fondo); }
 @media (max-width: 860px) {
-  /* Con la barra de acciones abajo: "arriba" a la izquierda y el asistente a la derecha, ambos sobre la barra */
-  .menu-arriba { right: auto; left: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  /* Con la barra de acciones abajo: "arriba" queda encima de la barra */
+  .menu-arriba { bottom: calc(68px + env(safe-area-inset-bottom)); }
   .menu-papel main { padding-bottom: 72px; }
 }
 
@@ -188,9 +188,9 @@
 @media (max-width: 640px) {
   .menu-grupo { grid-template-columns: 1fr 34px; margin-bottom: 20px; border-radius: 4px; }
   .menu-hoja { padding: 40px 16px 36px; }
-  .menu-franja span { font-size: 12px; letter-spacing: 0.45em; }
+  .menu-franja span { font-size: 13px; letter-spacing: 0.4em; }
   .menu-indice { gap: 0; justify-content: space-between; }
-  .menu-indice a { padding: 0 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; min-height: 36px; color: var(--tinta-tenue); }
+  .menu-indice a { padding: 0 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; min-height: 36px; color: var(--tinta-tenue); }
   .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-width: 2px; }
   /* Marca y mesa arriba; las partes bajan a su propia fila a todo el ancho */
   .menu-barra-fila { height: auto; flex-wrap: wrap; gap: 0; }
@@ -201,8 +201,8 @@
   .menu-barra .brand { gap: 9px; }
   .menu-barra .brand-logo { height: 26px; }
   .menu-barra .brand-word { font-size: 17px; }
-  .menu-barra .brand-sub { font-size: 10px; margin-top: 4px; }
-  .menu-mesa { font-size: 12px; padding: 4px 12px; }
+  .menu-barra .brand-sub { font-size: 12px; letter-spacing: 0.14em; margin-top: 4px; }
+  .menu-mesa { font-size: 13px; padding: 4px 12px; }
   .menu-chips { padding-top: 4px; padding-bottom: 8px; }
   .menu-chips a { min-height: 32px; padding: 0 12px; font-size: 13px; }
   .menu-plato { padding: 24px 6px 26px; }

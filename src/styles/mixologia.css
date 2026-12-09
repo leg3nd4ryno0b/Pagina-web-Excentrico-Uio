@@ -100,7 +100,7 @@ html.encaje .mix .mix-lista li { padding: 0; }
 .mix-lista li.activo .mix-gota { transform: scale(1.35); }
 .mix-nombre { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .mix-lista .mix-nombre strong { font-size: 22px; }
-.mix-nombre small { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.mix-nombre small { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .mix-desc { grid-column: 2; }
 
 /* Teléfono y tablet: una columna. Título, el vaso al centro y la lista a todo el ancho */
@@ -118,7 +118,7 @@ html.encaje .mix .mix-lista li { padding: 0; }
   .mix-lista li.activo { transform: none; }
   .mix-lista button { padding: 9px 12px; column-gap: 10px; }
   .mix-lista .mix-nombre strong { font-size: 17px; }
-  .mix-nombre small { font-size: 10px; }
+  .mix-nombre small { font-size: 13px; }
   .mix-desc { font-size: 13px !important; line-height: 1.35; }
 }
 
