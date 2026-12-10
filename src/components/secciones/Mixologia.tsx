@@ -1,195 +1,282 @@
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import Spotlight from "@/components/ui/spotlight";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 
-// Mixología con plantas amazónicas.
-// - Fondo: la barra real (public/img/barra-mixologia.webp), que se acerca despacio al desplazarse.
-// - Dos hojas amazónicas en primer plano, como en una foto: desenfocadas, casi negras y sin contornos dibujados.
-// - Al centro, el cóctel elegido en video: bucles de 4 s renderizados en Unreal Engine (Path Tracer) a partir de la
-//   foto real del Bloody Mary y del estilo de fotos del local (ver docs/cocteles-unreal-v2.md). La tarjeta se inclina
-//   un poco hacia el mouse. Al elegir otro cóctel, su video aparece encima con un fundido.
-// - Si nadie toca nada, los cócteles se turnan solos cada 6 s (se detiene al primer toque o al pasar el mouse).
-// Con "reducir movimiento": sin turnos automáticos ni video; se muestra la imagen fija de cada cóctel.
+// Mixología: cada cóctel se prepara en video (vaso vacío → se sirve → hielo y decoración).
+// - Videos del cliente a su velocidad original (24 frames/s), en public/video/cocteles/servir-<id>.mp4.
+//   Codificados con fotogramas clave cada 4 frames para poder retroceder sin saltos.
+// - Control con el desplazamiento, con la sección encajada en pantalla:
+//   abajo → el cóctel se prepara solo (video hacia adelante); arriba → retrocede solo hasta el vaso vacío.
+//   Con el vaso servido, abajo sigue a la siguiente sección; con el vaso vacío, arriba vuelve a la anterior.
+// - Al volver a aparecer en pantalla, empieza otra vez desde el vaso vacío.
+// - Menú: lista (escritorio) o nombre y puntos (teléfono), flechas, teclas ← → y deslizar a los lados.
+//   Elegir otro cóctel lo prepara solo.
+// - Fondo: el mismo video ampliado y desenfocado llena la sección.
+// Con "reducir movimiento": sin reproducción; se ve el cóctel servido.
 
-type Coctel = { id: string; nombre: string; tipo: string; descripcion: string; color: string };
+type Coctel = { id: string; nombre: string; tipo: string; descripcion: string };
 
-// Colores tomados de los renders aprobados (el halo detrás del video y la gota de la lista).
 const COCTELES: Coctel[] = [
-  { id: "bloody", nombre: "Bloody Mary", tipo: "Cóctel", descripcion: "Con ishpingo, jamón serrano y tomate cherry.", color: "#e8a23c" },
-  { id: "raices", nombre: "Raíces del Valle", tipo: "Mocktail", descripcion: "Pulpa de ovo, agua de kéfir y soda de toronja.", color: "#f0a848" },
-  { id: "colmena", nombre: "Flor de Colmena", tipo: "Mocktail", descripcion: "Decorado con panal real.", color: "#c98a1e" },
+  { id: "bloody", nombre: "Bloody Mary", tipo: "Cóctel", descripcion: "Con ishpingo, jamón serrano y tomate cherry." },
+  { id: "colmena", nombre: "Flor de Colmena", tipo: "Mocktail", descripcion: "Decorado con panal real." },
+  { id: "raices", nombre: "Raíces del Valle", tipo: "Mocktail", descripcion: "Pulpa de ovo, agua de kéfir y soda de toronja." },
 ];
 
-const TURNO_MS = 6000;
-
-const HOJA = "M100 416 C97 346 22 306 16 206 C10 112 58 44 100 6 C146 46 192 116 184 210 C176 306 103 344 100 416 Z";
-
-// Hoja tropical en primer plano: solo la silueta, casi negra (paleta noche) con un reflejo dorado.
-// Sin nervios ni contornos (se veían dibujos); el desenfoque de mixologia.css la hace parecer una hoja real fuera de foco.
-function Hoja({ className }: { className: string }) {
-  const id = useId().replace(/:/g, "");
-  return (
-    <svg className={"mix-hoja " + className} viewBox="0 0 200 420" aria-hidden="true">
-      <defs>
-        <linearGradient id={"hg" + id} x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stopColor="#2e2a22" />
-          <stop offset="0.5" stopColor="#16140f" />
-          <stop offset="1" stopColor="#070605" />
-        </linearGradient>
-        {/* Pliegue central: una mitad más iluminada y la otra en sombra, en vez de nervios dibujados */}
-        <linearGradient id={"hp" + id} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="rgba(255, 255, 255, 0.05)" />
-          <stop offset="0.49" stopColor="rgba(255, 255, 255, 0.1)" />
-          <stop offset="0.51" stopColor="rgba(0, 0, 0, 0.28)" />
-          <stop offset="1" stopColor="rgba(0, 0, 0, 0.42)" />
-        </linearGradient>
-        <radialGradient id={"hl" + id} cx="0.3" cy="0.3" r="0.6">
-          <stop offset="0" stopColor="rgba(232, 192, 90, 0.38)" />
-          <stop offset="1" stopColor="rgba(232, 192, 90, 0)" />
-        </radialGradient>
-      </defs>
-      <path d={HOJA} fill={`url(#hg${id})`} />
-      <path d={HOJA} fill={`url(#hp${id})`} />
-      <path d={HOJA} fill={`url(#hl${id})`} />
-    </svg>
-  );
-}
+const src = (id: string, ext: string) => `/video/cocteles/servir-${id}.${ext}`;
 
 export default function Mixologia() {
-  const seccion = useRef<HTMLElement>(null);
   const reducido = useReducedMotion();
-  const enVista = useInView(seccion, { amount: 0.4 });
+  const seccion = useRef<HTMLElement>(null);
+  const enVista = useInView(seccion, { amount: 0.3 });
+  const video = useRef<HTMLVideoElement>(null);
+  const fondo = useRef<HTMLVideoElement>(null);
+  const linea = useRef<HTMLSpanElement>(null);
   const [activo, setActivo] = useState(0);
-  const [tocado, setTocado] = useState(false);
-  const coctel = COCTELES[activo];
+  const [estado, setEstado] = useState<"vacio" | "moviendo" | "servido">("vacio");
+  const sentido = useRef<0 | 1 | -1>(0);
+  const raf = useRef(0);
+  const c = COCTELES[activo];
 
-  // Solo se reproduce el video del cóctel elegido, y solo mientras la sección se ve.
-  const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  useEffect(() => {
-    videos.current.forEach((v, i) => {
-      if (!v) return;
-      if (i === activo && enVista && !reducido) {
-        v.play().catch(() => {});
-      } else {
-        v.pause();
+  const fin = (v: HTMLVideoElement) => v.duration - 0.05;
+
+  // Adelante: reproducción nativa (la más fluida).
+  const adelante = useCallback(() => {
+    const v = video.current;
+    if (!v || reducido) return;
+    cancelAnimationFrame(raf.current);
+    sentido.current = 1;
+    setEstado("moviendo");
+    v.playbackRate = 1;
+    v.play().catch(() => {});
+    const f = fondo.current;
+    if (f) {
+      f.currentTime = v.currentTime;
+      f.play().catch(() => {});
+    }
+  }, [reducido]);
+
+  // Atrás: el video no se reproduce al revés; se retrocede cuadro a cuadro con el reloj de la pantalla.
+  const atras = useCallback(() => {
+    const v = video.current;
+    if (!v || reducido) return;
+    v.pause();
+    fondo.current?.pause();
+    sentido.current = -1;
+    setEstado("moviendo");
+    cancelAnimationFrame(raf.current);
+    let antes = performance.now();
+    let t = v.currentTime; // objetivo: baja en tiempo real aunque el navegador tarde en buscar algún cuadro
+    const paso = (ahora: number) => {
+      t = Math.max(0, t - (ahora - antes) / 1000);
+      antes = ahora;
+      if (!v.seeking) {
+        v.currentTime = t;
+        if (fondo.current) fondo.current.currentTime = t;
       }
-    });
-  }, [activo, enVista, reducido]);
+      if (t <= 0) {
+        sentido.current = 0;
+        setEstado("vacio");
+        return;
+      }
+      raf.current = requestAnimationFrame(paso);
+    };
+    raf.current = requestAnimationFrame(paso);
+  }, [reducido]);
 
-  const elegir = (i: number, porUsuario: boolean) => {
-    if (porUsuario) setTocado(true);
-    setActivo(i);
-  };
+  const vaciar = useCallback(() => {
+    cancelAnimationFrame(raf.current);
+    sentido.current = 0;
+    const v = video.current;
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
+    }
+    if (fondo.current) {
+      fondo.current.pause();
+      fondo.current.currentTime = 0;
+    }
+    setEstado("vacio");
+  }, []);
 
-  // Turnos automáticos mientras nadie interactúa y la sección está a la vista.
+  // Fin del video: queda servido.
   useEffect(() => {
-    if (reducido || tocado || !enVista) return;
-    const t = window.setTimeout(() => setActivo((a) => (a + 1) % COCTELES.length), TURNO_MS);
-    return () => window.clearTimeout(t);
-  }, [activo, tocado, enVista, reducido]);
+    const v = video.current;
+    if (!v) return;
+    const alTerminar = () => {
+      sentido.current = 0;
+      setEstado("servido");
+      fondo.current?.pause();
+    };
+    v.addEventListener("ended", alTerminar);
+    if (reducido) {
+      const servido = () => (v.currentTime = fin(v));
+      if (v.readyState >= 1) servido();
+      else v.addEventListener("loadedmetadata", servido, { once: true });
+    }
+    return () => v.removeEventListener("ended", alTerminar);
+  }, [activo, reducido]);
 
-  // Mouse: la tarjeta del video se inclina hacia el puntero y las hojas se desplazan un poco (profundidad).
-  const px = useMotionValue(0); // -0.5 a 0.5
-  const py = useMotionValue(0);
-  const suaveX = useSpring(px, { stiffness: 90, damping: 16 });
-  const suaveY = useSpring(py, { stiffness: 90, damping: 16 });
-  const giroY = useTransform(suaveX, (v) => v * 10);
-  const giroX = useTransform(suaveY, (v) => v * -8);
-  const hojasX = useTransform(suaveX, (v) => v * -22);
-  const hojasY = useTransform(suaveY, (v) => v * -14);
-  const alMover = (e: PointerEvent<HTMLElement>) => {
-    if (reducido || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const soltar = () => {
-    px.set(0);
-    py.set(0);
-  };
+  // Al salir de pantalla vuelve al vaso vacío.
+  useEffect(() => {
+    if (!enVista && !reducido) vaciar();
+  }, [enVista, reducido, vaciar]);
 
-  // Fondo: la foto se acerca un poco mientras la sección cruza la pantalla.
-  const { scrollYProgress } = useScroll({ target: seccion, offset: ["start end", "end start"] });
-  const zoomFondo = useTransform(scrollYProgress, [0, 1], reducido ? [1.05, 1.05] : [1.16, 1.02]);
+  // Línea de avance (sin re-renderizar).
+  useEffect(() => {
+    let id = 0;
+    const tic = () => {
+      const v = video.current;
+      if (v?.duration && linea.current) linea.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+      id = requestAnimationFrame(tic);
+    };
+    id = requestAnimationFrame(tic);
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  // Cambiar de cóctel: el nuevo se prepara solo.
+  const prepararAlCargar = useRef(false);
+  const elegir = (i: number) => {
+    prepararAlCargar.current = true;
+    setActivo((i + COCTELES.length) % COCTELES.length);
+    setEstado("vacio");
+  };
+  useEffect(() => {
+    if (!prepararAlCargar.current) return;
+    prepararAlCargar.current = false;
+    adelante();
+  }, [activo, adelante]);
+
+  // Desplazamiento con la sección encajada: abajo prepara, arriba deshace.
+  useEffect(() => {
+    if (reducido) return;
+    const encajada = () => {
+      const r = seccion.current?.getBoundingClientRect();
+      return !!r && Math.abs(r.top) < 4;
+    };
+    // Solo un gesto se usa para iniciar (o invertir) la animación; el siguiente ya mueve la página,
+    // aunque el video siga solo. Se ignoran los eventos del mismo gesto durante GESTO_MS.
+    let hasta = 0;
+    const GESTO_MS = 650;
+    const usar = (dir: 1 | -1) => {
+      const v = video.current;
+      if (performance.now() < hasta) return true;
+      if (!v || !encajada() || !v.duration) return false;
+      if (sentido.current === dir) return false;
+      if (dir === 1 && v.currentTime < fin(v)) {
+        adelante();
+        hasta = performance.now() + GESTO_MS;
+        return true;
+      }
+      if (dir === -1 && v.currentTime > 0.05) {
+        atras();
+        hasta = performance.now() + GESTO_MS;
+        return true;
+      }
+      return false;
+    };
+    const rueda = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (usar(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+    };
+    let y0 = 0;
+    const inicio = (e: globalThis.TouchEvent) => (y0 = e.touches[0].clientY);
+    const mover = (e: globalThis.TouchEvent) => {
+      const dy = y0 - e.touches[0].clientY;
+      if (Math.abs(dy) < 12) return;
+      if (usar(dy > 0 ? 1 : -1)) e.preventDefault();
+    };
+    const tecla = (e: KeyboardEvent) => {
+      if (!encajada() || (e.target as HTMLElement)?.closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") return elegirRef.current(1);
+      if (e.key === "ArrowLeft") return elegirRef.current(-1);
+      const abajo = ["ArrowDown", "PageDown", " "].includes(e.key);
+      const arriba = ["ArrowUp", "PageUp"].includes(e.key);
+      if ((abajo || arriba) && usar(abajo ? 1 : -1)) e.preventDefault();
+    };
+    window.addEventListener("wheel", rueda, { passive: false });
+    window.addEventListener("touchstart", inicio, { passive: true });
+    window.addEventListener("touchmove", mover, { passive: false });
+    window.addEventListener("keydown", tecla);
+    return () => {
+      window.removeEventListener("wheel", rueda);
+      window.removeEventListener("touchstart", inicio);
+      window.removeEventListener("touchmove", mover);
+      window.removeEventListener("keydown", tecla);
+      cancelAnimationFrame(raf.current);
+    };
+  }, [reducido, adelante, atras]);
+
+  const elegirRef = useRef<(d: number) => void>(() => {});
+  elegirRef.current = (d: number) => elegir(activo + d);
+
+  // Deslizar el dedo a los lados cambia de cóctel.
+  const p0 = useRef<{ x: number; y: number } | null>(null);
+  const tocar = (e: TouchEvent) => (p0.current = { x: e.touches[0].clientX, y: e.touches[0].clientY });
+  const soltar = (e: TouchEvent) => {
+    const p = p0.current;
+    p0.current = null;
+    if (!p) return;
+    const dx = e.changedTouches[0].clientX - p.x;
+    const dy = e.changedTouches[0].clientY - p.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) elegir(activo + (dx < 0 ? 1 : -1));
+  };
 
   return (
-    <section
-      className={"mix mix-wow" + (enVista ? " en-vista" : "")}
-      id="mixologia"
-      ref={seccion}
-      onPointerMove={alMover}
-      onPointerLeave={soltar}
-      style={{ ["--color-coctel" as string]: coctel.color }}
-    >
-      <motion.img
-        className="mix-fondo"
-        src="/img/barra-mixologia.webp"
-        width={1195}
-        height={896}
-        loading="lazy"
-        alt="La barra de Excéntrico: estanterías doradas iluminadas llenas de botellas, barra de mármol negro con luz roja, taburetes de terciopelo vino, una escultura blanca y paredes de madera"
-        style={{ scale: zoomFondo }}
-      />
-      <div className="mix-velo" aria-hidden="true" />
+    <section className="mix-cine" id="mixologia" ref={seccion} aria-labelledby="mix-titulo" onTouchStart={tocar} onTouchEnd={soltar}>
+      <video ref={fondo} key={"f" + c.id} className="mix-cine-fondo" muted playsInline preload="auto" poster={src(c.id, "jpg")} aria-hidden="true">
+        <source src={src(c.id, "mp4")} type="video/mp4" />
+      </video>
+      <div className="mix-cine-velo" aria-hidden="true" />
 
-      <motion.div className="mix-hojas" style={{ x: hojasX, y: hojasY }} aria-hidden="true">
-        <Hoja className="h1" />
-        <Hoja className="h2" />
-      </motion.div>
-
-
-      <div className="wrap mix-escena">
-        <div
-          className="mix-vaso"
-          onClick={() => elegir((activo + 1) % COCTELES.length, true)}
-          title="Toca para ver otro cóctel"
+      <div className="mix-cine-escena">
+        <video
+          ref={video}
+          key={c.id}
+          className="mix-cine-vaso"
+          muted
+          playsInline
+          preload="auto"
+          poster={reducido ? src(c.id, "jpg") : undefined}
+          aria-label={`${c.nombre} ${estado === "servido" ? "servido" : "preparándose"} sobre la barra`}
         >
-          <div className="mix-halo" aria-hidden="true" />
-          <motion.div className="mix-video" style={{ rotateX: giroX, rotateY: giroY }}>
-            {COCTELES.map((c, i) => (
-              <video
-                key={c.id}
-                ref={(el) => {
-                  videos.current[i] = el;
-                }}
-                className={i === activo ? "visible" : ""}
-                poster={`/video/cocteles/${c.id}.jpg`}
-                muted
-                loop
-                playsInline
-                preload={i === activo ? "auto" : "metadata"}
-                aria-hidden={i !== activo}
-                aria-label={i === activo ? `${c.nombre} servido sobre la barra de mármol negro` : undefined}
-              >
-                <source src={`/video/cocteles/${c.id}.webm`} type="video/webm" />
-                <source src={`/video/cocteles/${c.id}.mp4`} type="video/mp4" />
-              </video>
-            ))}
-          </motion.div>
-        </div>
+          <source src={src(c.id, "mp4")} type="video/mp4" />
+        </video>
+        <p className={"mix-cine-pista" + (estado === "vacio" && !reducido ? "" : " oculta")}>Desliza para servir</p>
+      </div>
 
-        <div className="mix-texto">
-          <h2 className="section-title">Mixología con plantas amazónicas</h2>
-          <p className="lead mix-lead">Ingredientes amazónicos y fermentados naturales, sin desperdicio.</p>
-          <ul className="drink-list mix-lista" aria-label="Elige un cóctel para verlo">
-            {COCTELES.map((c, i) => (
-              <Spotlight como="li" tamano={220} key={c.id} className={i === activo ? "activo" : ""}>
-                <button
-                  type="button"
-                  aria-pressed={i === activo}
-                  onClick={() => elegir(i, true)}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && elegir(i, true)}
-                >
-                  <span className="mix-gota" style={{ background: c.color, color: c.color }} aria-hidden="true" />
-                  <span className="mix-nombre">
-                    <strong>{c.nombre}</strong>
-                    <small>{c.tipo}</small>
-                  </span>
-                  <span className="mix-desc">{c.descripcion}</span>
-                </button>
-              </Spotlight>
+      <div className="mix-cine-texto">
+        <h2 id="mix-titulo">Mixología con plantas amazónicas</h2>
+        <p className="mix-cine-lead">Ingredientes amazónicos y fermentados naturales, sin desperdicio.</p>
+        <ul className="mix-cine-menu" aria-label="Elige un cóctel">
+          {COCTELES.map((x, i) => (
+            <li key={x.id} className={i === activo ? "activo" : ""}>
+              <button type="button" aria-pressed={i === activo} onClick={() => elegir(i)}>
+                <span className="mix-cine-nombre">
+                  {x.nombre} <em>{x.tipo}</em>
+                </span>
+                <span className="mix-cine-desc">{x.descripcion}</span>
+                <span className="mix-cine-linea" aria-hidden="true">
+                  {i === activo && <span ref={linea} />}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {/* Teléfono: solo el nombre del cóctel y puntos */}
+        <p className="mix-cine-movil" aria-hidden="true" key={"m" + c.id}>
+          {c.nombre} <em>{c.tipo}</em>
+        </p>
+        <div className="mix-cine-flechas">
+          <button type="button" aria-label="Cóctel anterior" onClick={() => elegir(activo - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <span className="mix-cine-puntos" aria-hidden="true">
+            {COCTELES.map((x, i) => (
+              <span key={x.id} className={i === activo ? "activo" : ""} />
             ))}
-          </ul>
+          </span>
+          <button type="button" aria-label="Cóctel siguiente" onClick={() => elegir(activo + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
       </div>
     </section>

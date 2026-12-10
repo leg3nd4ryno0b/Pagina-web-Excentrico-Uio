@@ -43,6 +43,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-09 · Mixología: video controlado con el desplazamiento y menú interactivo
+- **Qué:** la sección Mixología (`src/components/secciones/Mixologia.tsx`, `src/styles/mixologia.css`) muestra cada cóctel preparándose (vaso vacío → se sirve → hielo y decoración) en video, a la velocidad original de los videos de Julian (24 frames/s). Antes se probó con frames sueltos en un `<canvas>` y se veía entrecortado; se descartó.
+- **Control con el desplazamiento:** con la sección encajada, el desplazamiento hacia abajo prepara el cóctel (el video avanza solo, con reproducción nativa) y hacia arriba lo deshace (retrocede solo, en tiempo real). **Sin quedar atrapado:** solo el primer gesto inicia (o invierte) la animación y no mueve la página; el siguiente ya baja (o sube) a la otra sección aunque el video no haya terminado, que sigue solo. Los eventos del mismo gesto se ignoran durante 650 ms. Funciona con rueda, dedo y teclado. Letrero "Desliza para servir" mientras el vaso está vacío. Al salir de pantalla vuelve al vaso vacío.
+- **Menú (computadora):** título, una línea y la lista Bloody Mary, Flor de Colmena, Raíces del Valle; el activo muestra su descripción y una línea dorada que avanza con el video. Flechas, teclas ← → y deslizar a los lados cambian de cóctel; el nuevo se prepara solo.
+- **Teléfono, minimalista:** el video llena la pantalla; abajo solo el nombre del cóctel, dos flechas y tres puntos. El título, la línea y la lista quedan solo para lectores de pantalla.
+- **Fondo lleno:** el mismo video, ampliado y desenfocado, cubre la sección en computadora.
+- **Videos:** `gemini_generated_video_8b7a8b27` = Bloody Mary, `35474d4d` = Flor de Colmena, `c8d49d10` = Raíces del Valle, en `public/video/cocteles/servir-<id>.mp4` (H.264, misma resolución 720×1280, sin audio, con un fotograma clave cada 4 cuadros para que el retroceso sea suave; unos 12 MB en total) y su último cuadro en `.jpg`. Los videos anteriores (`bloody`, `colmena`, `raices`) quedan sin usar.
+- **Reducir movimiento:** sin reproducción; se ve el cóctel servido.
+- **Verificado:** en 1024×768, con la sección encajada, abajo no mueve la página y el video avanza; arriba retrocede; en 375×812 el video ocupa la pantalla y el nombre, las flechas y los puntos quedan abajo sin superponerse; `tsc` sin errores.
+
 ### 2026-12-09 · Vuelve el encaje completo entre pantallas
 - **Qué:** en `src/styles/sitio.css` el encaje del inicio vuelve a `scroll-snap-type: y mandatory` y las secciones recuperan `scroll-snap-stop: always`, como antes de la segunda revisión Impeccable (`b1c483d`). Al soltar, la página siempre queda centrada en la sección siguiente y no se salta secciones.
 - **Por qué:** el paso a `proximity` en esa revisión fue sin querer (confirmado por Julian); con él la página podía quedar a mitad de camino entre dos secciones.

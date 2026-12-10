@@ -158,3 +158,109 @@ html.encaje .mix .mix-lista li { padding: 0; }
   .mix-hoja.h1 { width: 140px; right: -14%; top: -10%; }
   .mix-hoja.h2 { width: 180px; left: -16%; bottom: -16%; }
 }
+
+/* ---------- Mixología en video (Mixologia.tsx, 2026-12-09) ----------
+   Una pantalla. Fondo: el mismo video ampliado y desenfocado. Vaso al centro-derecha; menú a la izquierda. */
+.mix-cine {
+  position: relative; display: grid; height: 100svh; min-height: 560px; overflow: hidden;
+  background: var(--bg); padding: 0; isolation: isolate; touch-action: pan-y;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+html.encaje main > section.mix-cine { display: grid; }
+.mix-cine-fondo {
+  position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; z-index: -2;
+  filter: blur(42px) brightness(0.55) saturate(1.15);
+}
+.mix-cine-velo {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(13, 11, 14, 0.92) 0%, rgba(13, 11, 14, 0.55) 42%, rgba(13, 11, 14, 0.1) 70%, rgba(13, 11, 14, 0.5) 100%),
+    linear-gradient(to top, rgba(13, 11, 14, 0.8), transparent 30%);
+}
+.mix-cine-escena { grid-column: 2; grid-row: 1; display: grid; place-items: center; min-height: 0; }
+.mix-cine-vaso {
+  height: 100svh; width: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block;
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, #000 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, #000 60%, transparent 100%);
+}
+.mix-cine-texto {
+  grid-column: 1; grid-row: 1; align-self: center; justify-self: end;
+  width: min(440px, 100%); padding: var(--header-h) var(--gutter) 0;
+}
+.mix-cine-texto h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; color: var(--ink); max-width: 12ch; }
+.mix-cine-lead { margin: 16px 0 28px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 34ch; }
+.mix-cine-menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mix-cine-menu li { border-bottom: 1px solid var(--line); }
+.mix-cine-menu button {
+  width: 100%; text-align: left; background: none; border: 0; color: inherit; cursor: pointer;
+  padding: 14px 0 12px; display: grid; gap: 4px; position: relative;
+}
+.mix-cine-nombre { font-size: 21px; color: var(--muted); transition: color 0.4s; }
+.mix-cine-nombre em { font-size: 14px; color: var(--gold); opacity: 0.75; margin-left: 6px; }
+.mix-cine-desc {
+  font-size: 14px; color: var(--muted); line-height: 1.5; max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height 0.5s var(--ease), opacity 0.4s;
+}
+.mix-cine-menu li.activo .mix-cine-nombre, .mix-cine-menu button:hover .mix-cine-nombre { color: var(--ink); }
+.mix-cine-menu li.activo .mix-cine-desc { max-height: 3em; opacity: 1; }
+.mix-cine-linea { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; overflow: hidden; }
+.mix-cine-linea span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+.mix-cine-menu button:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.mix-cine-flechas { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.mix-cine-flechas button {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--gold-soft); background: rgba(13, 11, 14, 0.4); color: var(--gold);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
+}
+.mix-cine-flechas svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.mix-cine-flechas button:hover { background: rgba(212, 175, 55, 0.12); border-color: var(--gold); }
+.mix-cine-flechas button:active { transform: scale(0.94); }
+.mix-cine-flechas .mix-cine-otra {
+  width: auto; height: auto; border: 0; background: none; border-radius: 0; padding: 8px 4px; margin-left: 8px;
+  font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px;
+}
+.mix-cine-flechas .mix-cine-otra:hover { color: var(--gold); background: none; }
+.mix-cine-flechas button:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+.mix-cine-escena { position: relative; }
+.mix-cine-pista {
+  position: absolute; left: 0; right: 0; bottom: 9%; margin: 0; text-align: center;
+  font-size: 14px; color: var(--gold); letter-spacing: 0.04em; transition: opacity 0.5s;
+  animation: mix-pista 2.4s var(--ease) infinite;
+}
+.mix-cine-pista.oculta { opacity: 0; animation: none; }
+@keyframes mix-pista { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.mix-cine-movil, .mix-cine-puntos { display: none; }
+.mix-cine-puntos { gap: 8px; align-items: center; }
+.mix-cine-puntos span { width: 6px; height: 6px; border-radius: 50%; background: rgba(245, 239, 230, 0.3); transition: background 0.3s, transform 0.3s; }
+.mix-cine-puntos span.activo { background: var(--gold); transform: scale(1.3); }
+
+/* Teléfono, minimalista: el video llena la pantalla; abajo solo el nombre, flechas y puntos */
+@media (max-width: 860px) {
+  .mix-cine { display: block; }
+  html.encaje main > section.mix-cine { display: block; }
+  .mix-cine-escena { position: absolute; inset: 0; display: grid; place-items: center; }
+  .mix-cine-vaso { height: 100%; width: 100%; object-fit: cover; object-position: 50% 60%; }
+  .mix-cine-velo { background: linear-gradient(to top, rgba(13, 11, 14, 0.92) 0%, rgba(13, 11, 14, 0) 28%); }
+  .mix-cine-pista { bottom: calc(190px + env(safe-area-inset-bottom)); }
+  .mix-cine-texto {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 2;
+    padding: 0 var(--gutter) calc(84px + env(safe-area-inset-bottom)); text-align: center;
+  }
+  .mix-cine-texto h2, .mix-cine-lead, .mix-cine-menu {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .mix-cine-movil { display: block; margin: 0; font-size: 20px; color: var(--ink); animation: mix-aparece 0.5s var(--ease); }
+  .mix-cine-movil em { font-size: 13px; color: var(--gold); margin-left: 6px; }
+  .mix-cine-flechas { justify-content: center; gap: 18px; margin-top: 12px; }
+  .mix-cine-flechas button { width: 40px; height: 40px; }
+  .mix-cine-puntos { display: flex; }
+}
+@keyframes mix-aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .mix-cine-escena { overflow: hidden; }
+  .mix-cine-vaso {
+    position: static; transform: none; max-width: 100%; aspect-ratio: auto;
+    -webkit-mask-image: none; mask-image: none;
+  }
+}
