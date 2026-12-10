@@ -759,3 +759,98 @@ html.encaje .horarios-estado { margin-bottom: clamp(6px, 1.6svh, 18px); }
   .galeria { height: 48svh; }
   .galeria-acciones { margin-top: 10px; }
 }
+
+/* ---------- "Cómo llegar" en video (Visita.tsx, 2026-12-10) ----------
+   Computadora: video a la izquierda, información a la derecha; el mismo video desenfocado llena el fondo.
+   Teléfono: video arriba y, abajo, título, dirección y botones. */
+main > section#visita.llegar-cine,
+html.encaje main > section#visita.llegar-cine {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  height: 100svh; min-height: 560px; padding: 0; overflow: hidden; isolation: isolate; background: var(--bg);
+}
+.llegar-cine-fondo {
+  position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; z-index: -2;
+  filter: blur(42px) brightness(0.5) saturate(1.1);
+}
+.llegar-cine-velo {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(13, 11, 14, 0.5) 0%, rgba(13, 11, 14, 0.15) 30%, rgba(13, 11, 14, 0.75) 55%, rgba(13, 11, 14, 0.92) 100%);
+}
+.llegar-cine-escena { position: relative; display: grid; place-items: center; min-height: 0; cursor: pointer; }
+.llegar-cine-video {
+  height: 100svh; width: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block;
+  -webkit-mask-image: radial-gradient(ellipse 60% 56% at 50% 50%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 60% 56% at 50% 50%, #000 62%, transparent 100%);
+}
+.llegar-cine-pista {
+  position: absolute; left: 0; right: 0; bottom: 8%; margin: 0; text-align: center;
+  font-size: 14px; color: var(--gold); letter-spacing: 0.04em; transition: opacity 0.5s;
+  animation: llegar-pista 2.4s var(--ease) infinite;
+}
+.llegar-cine-pista.oculta { opacity: 0; animation: none; }
+@keyframes llegar-pista { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.llegar-cine-texto {
+  align-self: center; justify-self: start; width: min(520px, 100%);
+  padding: var(--header-h) var(--gutter) 0;
+}
+.llegar-cine-texto h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; max-width: 12ch; }
+.llegar-cine-calle { margin: 14px 0 0; font-size: 19px; color: var(--muted); font-style: italic; }
+.llegar-cine-lista { margin-top: 24px; }
+.llegar-cine-texto .visit-actions { margin-top: 26px; }
+
+@media (max-width: 860px) {
+  main > section#visita.llegar-cine,
+  html.encaje main > section#visita.llegar-cine { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .llegar-cine-velo { background: rgba(13, 11, 14, 0.35); }
+  .llegar-cine-escena { margin-top: var(--header-h); overflow: hidden; }
+  .llegar-cine-video {
+    height: 100%; width: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 60%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+            mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+  .llegar-cine-pista { bottom: 14px; }
+  .llegar-cine-texto { justify-self: stretch; width: 100%; padding: 8px var(--gutter) calc(76px + env(safe-area-inset-bottom)); }
+  .llegar-cine-texto h2 { font-size: 26px; max-width: none; }
+  .llegar-cine-calle { font-size: 16px; margin-top: 6px; }
+  .llegar-cine-lista { display: none; }
+  .llegar-cine-texto .visit-actions { margin-top: 14px; gap: 10px; }
+  .llegar-cine-texto .visit-actions .btn { flex: 1; justify-content: center; }
+}
+@media (max-width: 860px) {
+  .llegar-cine-escena { display: block; grid-row: 1; align-self: stretch; justify-self: stretch; }
+  .llegar-cine-video { position: absolute; inset: 0; }
+}
+/* "Cómo llegar" — versión final: el video dentro de un arco (la forma de los arcos de Excéntrico), nítido,
+   con un filo dorado separado del borde y fondo liso de la página. Sin desenfoques ni bordes difuminados. */
+main > section#visita.llegar-cine,
+html.encaje main > section#visita.llegar-cine {
+  background: radial-gradient(ellipse 60% 70% at 28% 55%, rgba(212, 175, 55, 0.07), transparent 70%), var(--bg);
+}
+.llegar-cine-escena { padding-top: var(--header-h); }
+.llegar-cine-arco {
+  position: relative; height: min(76svh, 760px); aspect-ratio: 9 / 15; border-radius: var(--arch);
+  overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+/* Filo dorado: una línea fina que sigue el arco a 10 px del video */
+.llegar-cine-escena { position: relative; }
+.llegar-cine-arco::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55), inset 0 0 0 10px rgba(13, 11, 14, 0.0);
+}
+.llegar-cine-arco .llegar-cine-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 55%;
+  -webkit-mask-image: none; mask-image: none;
+}
+.llegar-cine-escena::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: calc(min(76svh, 760px) * 0.6 + 24px); height: calc(min(76svh, 760px) + 24px);
+  left: 50%; top: calc(50% + var(--header-h) / 2); transform: translate(-50%, -50%);
+  border: 1px solid var(--gold-soft); border-radius: var(--arch);
+}
+.llegar-cine-pista { bottom: 3%; }
+@media (max-width: 860px) {
+  .llegar-cine-escena { display: grid; place-items: center; padding: 12px 0 0; margin-top: var(--header-h); }
+  .llegar-cine-arco { height: 100%; max-height: 100%; width: auto; max-width: 78vw; }
+  .llegar-cine-escena::before { display: none; }
+  .llegar-cine-pista { bottom: -2px; }
+}

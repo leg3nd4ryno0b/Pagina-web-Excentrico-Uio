@@ -43,6 +43,16 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-10 · "Cómo llegar" con el video del acercamiento al edificio
+- **Qué:** "Cómo llegar" (`src/components/secciones/Visita.tsx`) cambia la animación de tres fotos encajadas (se veía mal) por el video que hizo Julian con Gemini: de la calle, de noche, hasta la puerta de Excéntrico Rooftop. Va un 40 % más rápido que el original (`velocidad: 1.4` en el hook; el retroceso también).
+- **Cómo se reproduce:** igual que Mixología, sin atrapar: con la sección encajada, un gesto hacia abajo lo inicia (la página no se mueve en ese gesto) y el video sigue solo; el siguiente gesto ya baja a la otra sección. Hacia arriba retrocede. Un toque en el video también lo inicia. Al salir de pantalla vuelve al inicio. La lógica quedó en `src/lib/useVideoDesplazamiento.ts`.
+- **Marco en arco:** el video va dentro de un arco como los del local (`--arch`), nítido, con un filo dorado fino y una segunda línea dorada a 12 px alrededor; fondo liso con un brillo dorado muy suave. Se quitaron el fondo desenfocado y los bordes difuminados (no gustaron).
+- **Computadora:** arco a la izquierda e información a la derecha: título, dirección, dónde subir, horario, reservas y los botones Google Maps y Llamar. Letrero "Desliza para llegar" mientras no ha empezado.
+- **Teléfono:** arco centrado arriba; abajo, solo título, dirección y los dos botones, sin superponerse.
+- **Archivos:** `public/video/llegar.mp4` (de `gemini_generated_video_133a9a29.mp4`: H.264 720×1280, sin audio, fotograma clave cada 4 cuadros para retroceder sin saltos, 5,4 MB), `llegar-inicio.jpg` y `llegar-fin.jpg` (primer y último cuadro). CSS nuevo al final de `src/styles/sitio.css` (`.llegar-cine*`). Las fotos `llegar-edificio/cerca/entrada.webp` y el CSS viejo `.llegar-*` quedan sin usar.
+- **Reducir movimiento:** se ve el último cuadro (la puerta) con la información.
+- **Verificado:** en 1024×768 el primer gesto inicia el video sin mover la página y se ve la información a la derecha; en 375×812 video (62–605 px) y texto (605–812 px) no se superponen; `tsc` sin errores.
+
 ### 2026-12-09 · Mixología: video controlado con el desplazamiento y menú interactivo
 - **Qué:** la sección Mixología (`src/components/secciones/Mixologia.tsx`, `src/styles/mixologia.css`) muestra cada cóctel preparándose (vaso vacío → se sirve → hielo y decoración) en video, a la velocidad original de los videos de Julian (24 frames/s). Antes se probó con frames sueltos en un `<canvas>` y se veía entrecortado; se descartó.
 - **Control con el desplazamiento:** con la sección encajada, el desplazamiento hacia abajo prepara el cóctel (el video avanza solo, con reproducción nativa) y hacia arriba lo deshace (retrocede solo, en tiempo real). **Sin quedar atrapado:** solo el primer gesto inicia (o invierte) la animación y no mueve la página; el siguiente ya baja (o sube) a la otra sección aunque el video no haya terminado, que sigue solo. Los eventos del mismo gesto se ignoran durante 650 ms. Funciona con rueda, dedo y teclado. Letrero "Desliza para servir" mientras el vaso está vacío. Al salir de pantalla vuelve al vaso vacío.
