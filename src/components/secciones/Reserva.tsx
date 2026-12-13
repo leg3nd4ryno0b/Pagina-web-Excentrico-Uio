@@ -1,3 +1,4 @@
+import Foto from "@/components/Foto";
 import { useRef, useState, type FormEvent } from "react";
 import { restaurante, enlaceWhatsApp } from "@/data/restaurante";
 
@@ -102,12 +103,22 @@ export default function Reserva() {
   return (
     <section id="reservar">
       <div className="wrap booking-grid">
-        <div>
+        <div className="reserva-cabeza">
           <h2 className="section-title">Reserva tu mesa por WhatsApp</h2>
-          <p className="lead" style={{ marginTop: 20 }}>
+          <p className="lead reserva-lead">
             Llena tus datos y se abrirá WhatsApp con el mensaje listo para enviar al {restaurante.contacto.telefono}.
             ¿Celebras algo? Márcalo y el equipo lo tendrá en cuenta.
           </p>
+          {/* La puerta del local: la foto de la fachada, de frente, junto al formulario */}
+          <Foto
+            arco
+            className="reserva-foto"
+            src="/img/fachada.webp"
+            ancho={574}
+            alto={1020}
+            sizes="(max-width: 860px) 30vw, 22vw"
+            alt="Entrada de Excéntrico Rooftop de noche: puertas de vidrio con franjas de luz bajo el logo iluminado"
+          />
         </div>
         {enviado && (
           <div className="reserva-resumen" ref={resumen} tabIndex={-1} role="status">

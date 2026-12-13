@@ -325,6 +325,15 @@ html.encaje main > section#visita.llegar {
 
 /* ---------- Reserva ---------- */
 .booking-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.reserva-cabeza { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.reserva-foto { width: min(62%, 260px); aspect-ratio: 3 / 4; border: 1px solid var(--gold-soft); }
+/* Teléfono: la foto pequeña en arco al lado del título, para que el formulario siga en la misma pantalla */
+@media (max-width: 860px) {
+  .reserva-cabeza { grid-template-columns: 1fr 84px; gap: 10px 16px; align-items: start; }
+  .reserva-cabeza .section-title { grid-column: 1; }
+  .reserva-foto, html.encaje .reserva-foto { grid-column: 2; grid-row: 1; width: 84px; max-height: none; }
+  .reserva-lead { grid-column: 1 / -1; }
+}
 .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; background: var(--surface); padding: clamp(22px, 3vw, 36px); border-radius: var(--radius); border: 1px solid var(--line); }
 .field { display: grid; gap: 8px; }
 .field.full { grid-column: 1 / -1; }
@@ -675,7 +684,7 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .booking-grid { gap: 14px; }
   html.encaje #reservar .lead { display: none; }
   html.encaje .booking-form { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 16px; }
-  html.encaje .booking-form .field label { font-size: 13px; }
+  html.encaje .booking-form .field label { font-size: 14px; }
   html.encaje .booking-form .check { min-height: 36px; font-size: 14px; }
   html.encaje .booking-form .form-note { display: none; }
 }
