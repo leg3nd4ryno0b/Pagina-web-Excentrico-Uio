@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import BotonMagnetico from "@/components/ui/boton-magnetico";
+import { enlaceWhatsApp } from "@/data/restaurante";
 
 // Portada aprobada: "Scroll Media Expansion Hero" de 21st.
 // La ilustración del brindis dentro del arco crece al bajar hasta llenar la pantalla; después aparece el texto.
@@ -14,26 +15,33 @@ export default function Portada() {
         bgImageSrc="/img/salon-rojo-piano.webp"
         titulo={["Excéntrico", "sobre La Pradera"]}
         tituloCompleto="Excéntrico: rooftop, restaurante y piano bar sobre La Pradera, Quito"
-        arriba="Rooftop · Restaurante · Piano bar"
+        arriba="Rooftop, restaurante y piano bar"
         pista="Desliza para entrar"
         acciones={
           <>
-            <p className="portada-lugar">Edificio Presidente · Pisos 10 y 11</p>
-            <BotonMagnetico className="btn btn-primary btn-sm portada-reservar" href="#reservar">Reservar mesa</BotonMagnetico>
+            <p className="portada-lugar">Pisos 10 y 11 del Edificio Presidente</p>
+            <div className="portada-botones">
+              <Link className="btn btn-ghost btn-sm" to="/carta">Ver la carta</Link>
+              <a className="btn btn-primary btn-sm" href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
+                Escribir por WhatsApp
+              </a>
+            </div>
           </>
         }
       >
         <div className="wrap portada-texto">
           <p className="portada-frase">
-            Rooftop, restaurante y piano bar sobre <em>La Pradera</em>
+            Rooftop, restaurante y piano bar sobre La Pradera
           </p>
           <p className="hero-fact">
             Cocina de fusión con productos 100&nbsp;% ecuatorianos, mixología amazónica y shows en vivo, en la Av.
             República y Martín Carrión, Quito.
           </p>
           <div className="hero-actions">
-            <BotonMagnetico className="btn btn-primary" href="#reservar">Reservar mesa</BotonMagnetico>
             <Link className="btn btn-ghost" to="/carta">Ver la carta</Link>
+            <BotonMagnetico className="btn btn-primary" href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </BotonMagnetico>
           </div>
         </div>
       </ScrollExpandMedia>

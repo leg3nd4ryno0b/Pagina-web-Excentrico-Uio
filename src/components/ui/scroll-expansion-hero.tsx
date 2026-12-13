@@ -5,6 +5,7 @@
 //   los enlaces del menú (#reservar...), el teclado y la preferencia de movimiento reducido.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { srcSetDe } from "@/components/Foto";
 
 type Props = {
   mediaSrc: string;
@@ -285,7 +286,7 @@ export default function ScrollExpandMedia({
             animate={{ opacity: 1 - progreso }}
             transition={{ duration: 0.1 }}
           >
-            <img src={bgImageSrc} alt="" width={tamano[0]} height={tamano[1]} className="h-screen w-screen object-cover" />
+            <img src={bgImageSrc} srcSet={srcSetDe(bgImageSrc, 765)} sizes="100vw" alt="" width={765} height={1020} className="h-screen w-screen object-cover" />
             <div className="absolute inset-0 bg-obsidiana/70" />
           </motion.div>
 
@@ -305,7 +306,7 @@ export default function ScrollExpandMedia({
                   outlineOffset: "6px",
                 }}
               >
-                <img src={mediaSrc} alt={mediaAlt} width={tamano[0]} height={tamano[1]} fetchPriority="high" className="h-full w-full object-cover" />
+                <img src={mediaSrc} srcSet={srcSetDe(mediaSrc, tamano[0])} sizes="95vw" alt={mediaAlt} width={tamano[0]} height={tamano[1]} fetchPriority="high" className="h-full w-full object-cover" />
                 <motion.div
                   className="absolute inset-0 bg-obsidiana"
                   initial={{ opacity: 0.6 }}
@@ -319,7 +320,7 @@ export default function ScrollExpandMedia({
                   style={{ opacity: Math.min(1, Math.max(0, (progreso - 0.9) * 10)) }}
                 >
                   <span className="portada-pie-nombre">{titulo[0]} <em>{titulo[1]}</em></span>
-                  {pista && <span className="portada-pie-pista">Desliza para ver más ↓</span>}
+                  {pista && <span className="portada-pie-pista">Desliza para ver más</span>}
                 </div>
               </div>
 
@@ -332,7 +333,7 @@ export default function ScrollExpandMedia({
                   <p className="eyebrow" style={{ transform: `translateX(-${desplazamientoTexto}vw)` }}>{arriba}</p>
                 )}
                 {pista && (
-                  <p className="text-[13px] tracking-[0.2em] text-gris-calido uppercase" style={{ transform: `translateX(${desplazamientoTexto}vw)` }}>
+                  <p className="portada-pista" style={{ transform: `translateX(${desplazamientoTexto}vw)` }}>
                     {pista}
                   </p>
                 )}
