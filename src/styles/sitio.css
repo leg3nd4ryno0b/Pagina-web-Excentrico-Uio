@@ -404,7 +404,7 @@ html.encaje main > section#visita.llegar {
   transition: width 0.6s var(--ease);
 }
 .horarios-lista li:hover::after, .horarios-lista li.hoy::after { width: 100%; }
-.horarios-dia { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: clamp(18px, 1.6vw, 22px); }
+.horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: capitalize; font-family: var(--serif); font-size: clamp(18px, 1.6vw, 22px); }
 .horarios-dia small { font-size: 13px; letter-spacing: 0.14em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
 .horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
 .horarios-lista li.cerrado { color: var(--c-dia-cerrado); }
