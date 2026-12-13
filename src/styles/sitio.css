@@ -273,16 +273,21 @@ html.encaje main > section#visita.llegar {
 .pending { color: var(--c-pendiente); font-style: normal; }
 
 /* ---------- Quiénes somos ---------- */
-.nosotros-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-.nosotros-grid h2 em { font-style: italic; color: var(--gold); }
+.nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.nosotros-grid h2 em { font-style: italic; }
 .nosotros-texto { margin-top: 22px; }
 .nosotros-equipo { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .nosotros-equipo li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-.nosotros-nombre { font-size: 18px; }
-.nosotros-rol { color: var(--muted); font-size: 15px; }
+.nosotros-nombre { font-family: var(--serif); font-size: 20px; }
+.nosotros-rol { color: var(--muted); font-size: 16px; }
+/* Muro del lugar: el salón en arco y, al lado, cuatro rincones en cuadrícula */
+.nosotros-muro { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+.nosotros-rincones { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+.nosotros-rincon { min-height: 0; }
+.nosotros-rincon img { height: 100%; }
 .cierre-lema { font-size: clamp(18px, 2vw, 24px); margin-bottom: 10px; }
 .cierre-lema em { color: var(--gold); }
-.nosotros-foto { aspect-ratio: 4 / 5; max-height: 74svh; }
+.nosotros-foto { aspect-ratio: 3 / 5; max-height: 74svh; border: 1px solid var(--gold-soft); }
 
 /* ---------- Carta ---------- */
 .menu-teaser-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -481,6 +486,10 @@ html.encaje main > section#visita.llegar {
   .hero { min-height: 100svh !important; }
   .hero-grid, .visit-grid, .menu-teaser-grid, .mix-grid, .booking-grid, .nosotros-grid { grid-template-columns: 1fr; }
   .nosotros-equipo li { grid-template-columns: 1fr; gap: 2px; }
+  .nosotros-muro { grid-template-columns: 1fr; }
+  .nosotros-foto, html.encaje .nosotros-foto { aspect-ratio: 4 / 3; max-height: none; border-radius: 160px 160px 4px 4px; }
+  .nosotros-rincones, html.encaje .nosotros-rincones { max-height: none; }
+  .nosotros-rincon { aspect-ratio: 1; }
   .hero-visual { justify-self: center; width: min(100%, 340px); margin-top: 12px; }
   .hero-actions .btn, .visit-actions .btn { flex: 1 1 100%; }
   .visit-list li { grid-template-columns: 1fr; gap: 4px; }
@@ -622,7 +631,8 @@ html.encaje .section-title { font-size: clamp(32px, min(5vw, 7svh), 64px); }
 /* Que cada sección quepa en una pantalla */
 html.encaje .photo { max-height: 66svh; }
 html.encaje .visit-photo { max-height: 70svh; }
-html.encaje .nosotros-foto { max-height: 72svh; }
+html.encaje .nosotros-foto { max-height: 64svh; }
+html.encaje .nosotros-rincones { max-height: 64svh; }
 html.encaje .nosotros-equipo li { padding: 10px 0; }
 html.encaje .nosotros-texto { margin-top: 14px; }
 html.encaje .shows .photo { aspect-ratio: auto; height: clamp(150px, 30svh, 360px); margin-top: clamp(14px, 3svh, 32px); }
@@ -639,7 +649,7 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .eyebrow { font-size: 13px; }
   html.encaje .lead { font-size: 15px; line-height: 1.5; }
   /* Fotos que no caben junto al texto en el teléfono */
-  html.encaje .visit-photo, html.encaje .nosotros-foto, html.encaje .mix .photo { display: none; }
+  html.encaje .visit-photo, html.encaje .mix .photo { display: none; }
   html.encaje .visit-list { margin-top: 16px; }
   html.encaje .visit-list li { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; }
   html.encaje .visit-label { font-size: 13px; }
@@ -648,11 +658,11 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .visit-actions .btn { flex: 1 1 0; padding: 0 10px; min-height: 46px; font-size: 14px; }
   html.encaje .visit-actions .btn:first-child { flex-grow: 1.5; gap: 6px; letter-spacing: 0.02em; } /* "Abrir en Google Maps" en una sola línea */
   html.encaje .visit-actions .btn { padding: 0 8px; }
-  html.encaje .nosotros-texto { font-size: 14px; }
+  html.encaje .nosotros-texto { font-size: 16px; }
   html.encaje .nosotros-equipo { margin-top: 16px; }
   html.encaje .nosotros-equipo li { padding: 8px 0; }
-  html.encaje .nosotros-nombre { font-size: 16px; }
-  html.encaje .nosotros-rol { font-size: 13px; }
+  html.encaje .nosotros-nombre { font-size: 18px; }
+  html.encaje .nosotros-rol { font-size: 15px; }
   html.encaje .drink-list { margin-top: 16px; gap: 8px; }
   html.encaje .drink-list li { padding: 10px 14px; }
   html.encaje .drink-list strong { font-size: 19px; }
