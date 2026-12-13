@@ -32,12 +32,12 @@ export default function Inicio() {
       <main id="contenido">
         <Portada />
         {/* Después del arco, primero la historia; luego cómo llegar y los horarios */}
-        <Nosotros />
-        <Visita />
-        <Horarios />
         <CartaAdelanto />
         <Mixologia />
         <Shows />
+        <Nosotros />
+        <Visita />
+        <Horarios />
         <Reserva />
         <Cierre />
       </main>

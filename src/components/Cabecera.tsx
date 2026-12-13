@@ -4,11 +4,11 @@ import BotonMagnetico from "@/components/ui/boton-magnetico";
 
 const enlaces = [
   // Mismo orden en que aparecen las secciones en la página
+  { href: "/carta", texto: "La carta", ruta: true },
+  { href: "#shows", texto: "Eventos" },
   { href: "#nosotros", texto: "Quiénes somos" },
   { href: "#visita", texto: "Cómo llegar" },
   { href: "#horarios", texto: "Horarios" },
-  { href: "/carta", texto: "La carta", ruta: true },
-  { href: "#shows", texto: "Eventos" },
   { href: "#reservar", texto: "Reservar", boton: true },
 ];
 

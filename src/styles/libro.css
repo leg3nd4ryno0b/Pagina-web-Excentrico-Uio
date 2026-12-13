@@ -169,19 +169,19 @@
   .libro-escena { --pw: min(43vw, 200px); }
 }
 
-.libro-pista { color: var(--muted); font-size: 14px; letter-spacing: 0.08em; min-height: 1.4em; text-align: center; }
+.libro-pista { color: var(--muted); font-size: 15px; min-height: 1.4em; text-align: center; }
 /* Las partes del índice se pueden tocar: se iluminan al pasar */
 .estado-abierto .indice li { cursor: pointer; border-radius: 4px; transition: background-color 0.25s; }
 .estado-abierto .indice li:hover { background: color-mix(in srgb, var(--c-vino) 8%, transparent); }
 /* Atajos bajo el libro: una línea pequeña de título y tres botones separados, del estilo de los botones de la carta */
 .libro-atajos { display: grid; justify-items: center; gap: 12px; margin-top: 18px; }
-.libro-atajos-titulo { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.libro-atajos-titulo { font-size: 15px; color: var(--muted); }
 .libro-atajos-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
 .libro-atajos-lista a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 112px; padding: 0 22px;
   border: 1px solid color-mix(in srgb, var(--c-oro) 45%, transparent); border-radius: 999px; color: var(--ink); font-size: 15px; font-style: italic;
   letter-spacing: 0.04em; text-decoration: none; background: color-mix(in srgb, var(--c-obsidiana) 35%, transparent);
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 .libro-atajos-lista a:hover { background: color-mix(in srgb, var(--c-oro) 14%, transparent); border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 .libro-atajos-lista a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
