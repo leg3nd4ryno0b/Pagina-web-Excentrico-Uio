@@ -220,7 +220,7 @@ main > section > .wrap { width: 100%; }
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .visit-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .visit-list li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.visit-list dt, .visit-label { color: var(--gold); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; padding-top: 3px; }
+.visit-list dt, .visit-label { color: var(--gold); font-size: 15px; font-weight: 600; padding-top: 2px; }
 .visit-value { font-size: 17px; }
 .visit-list li > * { transition: transform 0.4s var(--ease); }
 .visit-list li:hover .visit-label { transform: translateX(6px); }
@@ -286,7 +286,8 @@ html.encaje main > section#visita.llegar {
 .nosotros-rincon { min-height: 0; }
 .nosotros-rincon img { height: 100%; }
 .cierre-lema { font-size: clamp(18px, 2vw, 24px); margin-bottom: 10px; }
-.cierre-lema em { color: var(--gold); }
+.cierre-lema em { color: var(--ink); }
+.cierre-direccion { color: var(--ink); }
 .nosotros-foto { aspect-ratio: 3 / 5; max-height: 74svh; border: 1px solid var(--gold-soft); }
 
 /* ---------- Carta ---------- */
@@ -369,7 +370,7 @@ html.encaje main > section#visita.llegar {
 .closing { text-align: center; background: radial-gradient(ellipse at 50% 60%, var(--c-vino-hondo) 0%, var(--bg) 65%); }
 .closing-word {
   font-family: var(--serif); font-size: clamp(40px, 10vw, 160px); line-height: 0.9; letter-spacing: 0.16em; text-transform: uppercase; margin-right: -0.16em;
-  color: transparent; -webkit-text-stroke: 1.5px var(--gold);
+  color: var(--gold);
   text-shadow: 0 0 40px color-mix(in srgb, var(--c-oro) 25%, transparent);
 }
 .closing p:not(.closing-word) { font-size: clamp(18px, 2vw, 24px); color: var(--muted); margin-top: 28px; }
@@ -403,7 +404,7 @@ html.encaje main > section#visita.llegar {
   transition: width 0.6s var(--ease);
 }
 .horarios-lista li:hover::after, .horarios-lista li.hoy::after { width: 100%; }
-.horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(15px, 1.4vw, 18px); }
+.horarios-dia { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: clamp(18px, 1.6vw, 22px); }
 .horarios-dia small { font-size: 13px; letter-spacing: 0.14em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
 .horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
 .horarios-lista li.cerrado { color: var(--c-dia-cerrado); }
@@ -661,7 +662,7 @@ html.encaje .lead { font-size: clamp(16px, min(1.4vw, 2.2svh), 19px); }
   html.encaje .visit-photo, html.encaje .mix .photo { display: none; }
   html.encaje .visit-list { margin-top: 16px; }
   html.encaje .visit-list li { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; }
-  html.encaje .visit-label { font-size: 13px; }
+  html.encaje .visit-label { font-size: 14px; }
   html.encaje .visit-value { font-size: 15px; }
   html.encaje .visit-actions { margin-top: 18px; gap: 10px; }
   html.encaje .visit-actions .btn { flex: 1 1 0; padding: 0 10px; min-height: 46px; font-size: 14px; }
