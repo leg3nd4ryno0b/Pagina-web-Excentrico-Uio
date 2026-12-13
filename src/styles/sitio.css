@@ -32,7 +32,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); color-scheme: dark; }
+/* Sin la espera del doble toque para hacer zoom en enlaces y botones */
+a, button, .btn, summary, label { touch-action: manipulation; }
 /* Nada puede hacer que la página se desplace a lo ancho (barra horizontal abajo). "clip" no crea otro contenedor de
    desplazamiento, así que el encaje por pantallas y los enlaces internos siguen funcionando igual. */
 html { overflow-x: clip; }
@@ -50,7 +52,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font-family: inherit; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0; }
 
 .skip-link {
@@ -407,7 +409,7 @@ html.encaje main > section#visita.llegar {
 .horarios-lista li:hover::after, .horarios-lista li.hoy::after { width: 100%; }
 .horarios-dia { display: inline-flex; align-items: center; gap: 12px; text-transform: capitalize; font-family: var(--serif); font-size: clamp(18px, 1.6vw, 22px); }
 .horarios-dia small { font-size: 13px; letter-spacing: 0.14em; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
-.horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums; }
+.horarios-hora { font-size: clamp(17px, 1.6vw, 21px); font-variant-numeric: lining-nums tabular-nums; }
 .horarios-lista li.cerrado { color: var(--c-dia-cerrado); }
 .horarios-lista li.hoy .horarios-hora { color: var(--gold); }
 
