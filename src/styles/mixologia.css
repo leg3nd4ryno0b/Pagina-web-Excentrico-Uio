@@ -226,7 +226,7 @@ html.encaje main > section.mix-cine { display: grid; }
 .mix-cine-pista {
   position: absolute; left: 0; right: 0; bottom: 9%; margin: 0; text-align: center;
   font-size: 14px; color: var(--gold); letter-spacing: 0.04em; transition: opacity 0.5s;
-  animation: mix-pista 2.4s var(--ease) infinite;
+  animation: mix-pista 1.8s var(--ease) infinite;
 }
 .mix-cine-pista.oculta { opacity: 0; animation: none; }
 @keyframes mix-pista { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
