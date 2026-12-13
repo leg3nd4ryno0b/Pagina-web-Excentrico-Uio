@@ -6,3 +6,9 @@ dist
 .env.*
 !.env.example
 .DS_Store
+
+# Herramientas de verificación del rediseño (capturas y sesiones de Playwright)
+.playwright-cli/
+docs/redesign/antes/
+docs/redesign/despues/
+.taste-skill/
