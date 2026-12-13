@@ -29,7 +29,9 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - `src/components/ui/`: componentes de 21st adaptados (la portada que se expande al bajar).
 - `src/components/LibroCarta.tsx`: el libro de la carta en 3D y la entrada animada a la carta.
 - `src/pages/Carta.tsx` y `src/data/carta.ts`: la carta del QR con los platos y precios reales.
-- `src/styles/`: estilos del sitio (paleta, tipografía Bodoni Moda).
+- `src/styles/tokens.css`: **todos los colores y las dos tipografías** (Bodoni Moda para títulos y logo, Nunito Sans para el texto). El resto de `src/styles/` solo usa estos tokens: no agregues colores sueltos.
+- `design-inventory.md` y `docs/redesign/`: inventario de colores, imágenes y animaciones, plan y resultado del rediseño visual.
+- `public/img/opt/`: copias WebP de 480 y 960 px de las fotos (los originales de `public/img/` no se tocan).
 - `src/components/Asistente.tsx`: el chat del sitio. Pregunta al workflow de n8n (ver "Chatbot" más abajo); si no responde, contesta sin IA con `restaurante.json`.
 - `scripts/prompt-chatbot.mts` → `docs/chatbot-prompt.md`: el prompt del chatbot, generado desde la carta, el horario y los eventos.
 - `docs/chatbot-investigacion.md`: lo que dicen las reseñas y redes del local (y lo que falta confirmar).
@@ -42,6 +44,18 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 3. **Trabaja siempre en la misma carpeta del proyecto** y haz `git pull` antes de empezar. Si tienes dos copias, una se queda vieja y verás una versión antigua de la página.
 
 ## Registro de cambios
+
+### 2026-12-13 · Rediseño visual (rama `redesign/visual`)
+- **Qué:** rediseño visual y de UX sin cambiar lógica, rutas ni datos, con las skills design-taste-frontend, frontend-design, las de Emil Kowalski, playwright-cli y web-design-guidelines. Detalle en `design-inventory.md`, `docs/redesign/plan.md` y `docs/redesign/resultado.md`.
+- **Colores:** todos centralizados en `src/styles/tokens.css`; ningún color nuevo (las transparencias son `color-mix()` sobre los tokens).
+- **Tipografía:** Bodoni Moda sigue en el logo, los títulos y los nombres de platos; el texto corrido, las listas, los botones y los campos pasan a **Nunito Sans** (Google Fonts), porque a 13–15 px Bodoni se leía mal en el celular. Etiquetas en tipo oración en lugar de mayúsculas espaciadas; texto mínimo de 16 px y botones táctiles de 44 px.
+- **Orden del inicio:** Portada → La carta → Mixología → Noches en vivo → Quiénes somos → Cómo llegar → Horarios → Reserva → Cierre. La carta sube al segundo lugar porque el objetivo es ver el menú y escribir por WhatsApp (cambia el orden anterior de Julian).
+- **Acciones:** "Ver la carta" y "Escribir por WhatsApp" en la portada (también en el celular, donde antes no había botón), en la bienvenida y en el cierre.
+- **Imágenes:** las 7 fotos reales sin uso vuelven: los platos en La carta; salón, arcos y barra en Quiénes somos; la fachada junto al formulario. En el celular ya no se oculta ninguna foto. En Eventos los textos van debajo de las fotos. Copias WebP en `public/img/opt/`; originales intactos.
+- **Animaciones:** se conservan todas; tiempos y curvas afinados (UI en menos de 300 ms con `ease-out`) y presión de botones nueva.
+- **Accesibilidad:** `color-scheme: dark`, títulos balanceados, horas en cifras tabulares, `touch-action: manipulation`, sin `transition: all`. Aviso de contraste: `--c-oro-tinta` sobre el papel del libro da 3,43:1 (no se cambió; propuesta en `docs/redesign/resultado.md`).
+- **Pendiente:** correr `/review-animations` (solo la puede lanzar el usuario); confirmar el nuevo orden con Julian.
+- **Verificación:** `tsc` sin errores; Playwright en 375, 768 y 1440 px sin imágenes rotas, sin 404 y sin imágenes estiradas.
 
 ### 2026-12-10 · "Cómo llegar" con el video del acercamiento al edificio
 - **Qué:** "Cómo llegar" (`src/components/secciones/Visita.tsx`) cambia la animación de tres fotos encajadas (se veía mal) por el video que hizo Julian con Gemini: de la calle, de noche, hasta la puerta de Excéntrico Rooftop. Va un 40 % más rápido que el original (`velocidad: 1.4` en el hook; el retroceso también).

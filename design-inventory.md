@@ -95,7 +95,7 @@ Tipografía (no es color, pero se mantiene): **Bodoni Moda** en todo el sitio (`
 | `/video/llegar.mp4` | 5,1 MB | Cómo llegar (`Visita.tsx`): video del acercamiento al edificio | `aria-label`: "Acercamiento de noche desde la calle al Edificio Presidente, hasta la puerta de Excéntrico Rooftop" |
 | `/video/llegar-inicio.jpg` | 104 KB | Cómo llegar: `poster` del video | — (es el póster del video) |
 | `/video/llegar-fin.jpg` | 76 KB | Cómo llegar: último cuadro, en lugar del video con "reducir movimiento" | "Entrada de Excéntrico Rooftop de noche: puertas de vidrio bajo el logo iluminado" |
-| `/video/cocteles/servir-bloody.mp4` + `.jpg` | 4,7 MB + 64 KB | Mixología (`Mixologia.tsx`, ruta armada con `servir-${id}`): video principal y fondo desenfocado; el `.jpg` es póster/fondo | Fondo con `aria-hidden`; el principal no tiene alt/aria propio ⚠️ |
+| `/video/cocteles/servir-bloody.mp4` + `.jpg` | 4,7 MB + 64 KB | Mixología (`Mixologia.tsx`, ruta armada con `servir-${id}`): video principal y fondo desenfocado; el `.jpg` es póster/fondo | Fondo con `aria-hidden`; el principal tiene `aria-label` ("Bloody Mary preparándose sobre la barra"…) — corregido el 2026-12-13: el primer inventario decía que faltaba |
 | `/video/cocteles/servir-colmena.mp4` + `.jpg` | 3,3 MB + 40 KB | Mixología (Flor de Colmena) | igual |
 | `/video/cocteles/servir-raices.mp4` + `.jpg` | 3,5 MB + 40 KB | Mixología (Raíces del Valle) | igual |
 
