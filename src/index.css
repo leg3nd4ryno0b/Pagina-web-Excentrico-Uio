@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
 /* Estilos propios del sitio en la capa "components": así las clases de Tailwind
    que traen los componentes de 21st pueden ajustarlos sin pelear con ellos. */
@@ -9,7 +10,7 @@
 @import "./styles/mixologia.css" layer(components);
 
 /* Portada (scroll expansion hero) */
-.portada { background: radial-gradient(ellipse at 50% 40%, #1b2340 0%, #0d0b0e 65%); }
+.portada { background: radial-gradient(ellipse at 50% 40%, var(--c-azul-noche) 0%, var(--c-obsidiana) 65%); }
 .portada-texto { padding-top: 72px; padding-bottom: 96px; text-align: center; display: grid; justify-items: center; }
 .portada-frase {
   font-family: var(--serif);
@@ -25,15 +26,15 @@
 /* Paleta y tipografía de Excéntrico disponibles también como clases de Tailwind
    (bg-obsidiana, text-oro, bg-vino, font-serif...). */
 @theme {
-  --font-serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
-  --font-sans: "Bodoni Moda", "Didot", "Times New Roman", serif;
-  --color-obsidiana: #0d0b0e;
-  --color-carbon: #1a171c;
-  --color-marfil: #f5efe6;
-  --color-gris-calido: #b9b0a6;
-  --color-vino: #5a1520;
-  --color-vino-claro: #661925;
-  --color-oro: #d4af37;
-  --color-azul-noche: #1b2340;
-  --color-verde-selva: #2a4d3e;
+  --font-serif: var(--f-display);
+  --font-sans: var(--f-texto);
+  --color-obsidiana: var(--c-obsidiana);
+  --color-carbon: var(--c-carbon);
+  --color-marfil: var(--c-marfil);
+  --color-gris-calido: var(--c-gris-calido);
+  --color-vino: var(--c-vino);
+  --color-vino-claro: var(--c-vino-claro);
+  --color-oro: var(--c-oro);
+  --color-azul-noche: var(--c-azul-noche);
+  --color-verde-selva: var(--c-verde-selva);
 }

@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ElementType, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
 
-const MASCARA_BORDE = "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)";
+const MASCARA_BORDE = "linear-gradient(var(--c-negro) 0 0) content-box, linear-gradient(var(--c-negro) 0 0)";
 
 type Props = HTMLAttributes<HTMLElement> & {
   /** Etiqueta del contenedor: div, ul, li... */
@@ -25,7 +25,7 @@ type Props = HTMLAttributes<HTMLElement> & {
 export default function Spotlight({
   como: Etiqueta = "div",
   tamano = 320,
-  color = "#d4af37",
+  color = "var(--c-oro)",
   borde = true,
   className,
   children,

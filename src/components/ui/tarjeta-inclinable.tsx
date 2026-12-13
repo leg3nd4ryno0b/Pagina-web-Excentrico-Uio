@@ -21,7 +21,7 @@ export default function TarjetaInclinable({ maximo = 8, className, children, ...
   const brilloX = useSpring(50, RESORTE);
   const brilloY = useSpring(50, RESORTE);
   const brilloOpacidad = useSpring(0, RESORTE);
-  const brillo = useMotionTemplate`radial-gradient(260px circle at ${brilloX}% ${brilloY}%, rgba(245, 239, 230, 0.14), transparent 65%)`;
+  const brillo = useMotionTemplate`radial-gradient(260px circle at ${brilloX}% ${brilloY}%, color-mix(in srgb, var(--c-marfil) 14%, transparent), transparent 65%)`;
 
   const alMover = (e: PointerEvent<HTMLDivElement>) => {
     if (reducido || e.pointerType !== "mouse") return;

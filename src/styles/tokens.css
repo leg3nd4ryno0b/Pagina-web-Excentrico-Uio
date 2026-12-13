@@ -1,0 +1,70 @@
+/* Excéntrico UIO · tokens de color y tipografía (fuente única).
+   Todos los colores del sitio salen de aquí (inventario: design-inventory.md, sección 1).
+   Las transparencias se escriben con color-mix() sobre estos mismos tokens: no hay colores nuevos.
+   sitio.css, carta.css, libro.css y el @theme de Tailwind (index.css) solo ponen alias a estos nombres. */
+
+:root {
+  /* --- Paleta base -------------------------------------------------------------------------- */
+  --c-obsidiana: #0d0b0e;      /* fondo principal */
+  --c-carbon: #1a171c;         /* superficies */
+  --c-azul-hondo: #14182b;     /* superficie alternativa azulada */
+  --c-hoja: #151217;           /* hojas de la carta */
+  --c-tapa: #151215;           /* tapa del libro */
+  --c-marfil: #f5efe6;         /* texto principal */
+  --c-papel: #f3ece0;          /* papel del libro */
+  --c-tinta-libro: #1a1418;    /* texto sobre el papel */
+  --c-gris-calido: #b9b0a6;    /* texto secundario */
+  --c-tinta-suave: #cfc6ba;    /* texto secundario de la carta */
+  --c-tinta-tenue: #968d84;    /* texto terciario de la carta */
+  --c-oro: #d4af37;            /* acento principal */
+  --c-oro-tinta: #9c7a22;      /* dorado oscuro (tinta del índice) */
+  --c-oro-mate: #b4975a;       /* dorado mate estampado */
+  --c-vino: #5a1520;
+  --c-vino-claro: #661925;
+  --c-rojo: #b81d24;           /* botón principal */
+  --c-rojo-vivo: #d0262e;      /* botón principal al pasar el mouse */
+  --c-azul-noche: #1b2340;
+  --c-verde-selva: #2a4d3e;
+  --c-negro: #000;
+  --c-blanco: #fff;
+
+  /* --- Tonos derivados de la paleta (antes sueltos en el CSS) -------------------------------- */
+  --c-negro-hondo: #050405;          /* marco del video de cócteles */
+  --c-carbon-hondo: #120f13;         /* avatar del chat */
+  --c-carbon-claro: #221d22;         /* botón del chat */
+  --c-ciruela: #3a3238;              /* avatar del chat */
+  --c-verde-hondo: #10201a;          /* degradado de .mix */
+  --c-vino-hondo: #2a0d10;           /* degradado del cierre */
+  --c-violeta-hondo: #1b1420;        /* degradado de Horarios */
+  --c-vino-franja: #6a1a26;          /* franja Cocina (carta) */
+  --c-vino-franja-oscuro: #4a111b;
+  --c-azul-franja: #24305a;          /* franja Cócteles (carta) */
+  --c-azul-franja-oscuro: #151c38;
+  --c-verde-franja: #2f5646;         /* franja Licores (carta) */
+  --c-verde-franja-oscuro: #1d3a2e;
+  --c-oro-claro: #ecd27a;            /* nombre de la franja Licores */
+  --c-canto-hoja: #e6ddcd;           /* cantos de las hojas del libro */
+  --c-canto-hoja-2: #d9cfbd;
+  --c-tinta-indice: #5b4f49;         /* texto pequeño del índice del libro */
+  --c-palillo: #e9dcc0;              /* palillo de la copa ilustrada */
+  --c-sombra-calida: rgb(60 40 20);  /* sombra de las páginas */
+  --c-verde-reflejo: rgb(120 180 150);
+
+  /* --- Colores de estado (funcionales, fuera de la marca) ------------------------------------- */
+  --c-abierto: #5fd38d;        /* punto "Abierto ahora" */
+  --c-en-linea: #3fbf6f;       /* punto "en línea" del chat */
+  --c-cerrado: #8a7f76;        /* punto "Cerrado" */
+  --c-dia-cerrado: #9a9087;    /* días cerrados en Horarios */
+  --c-pendiente: #e8b04a;      /* datos por confirmar */
+  --c-error: #ff8a80;          /* error de un campo */
+
+  /* --- Tipografía ------------------------------------------------------------------------------ */
+  /* Bodoni Moda: logo, títulos y números grandes. Nunito Sans: texto corrido, listas, botones y campos
+     (aprobada para el rediseño: a 13–15 px Bodoni se leía mal en el celular). */
+  --f-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --f-texto: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Movimiento (Emil Kowalski: ease-out fuerte para la UI, ease-in-out para lo que cruza la pantalla) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}

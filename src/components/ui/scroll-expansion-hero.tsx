@@ -300,8 +300,8 @@ export default function ScrollExpandMedia({
                   maxWidth: "95vw",
                   maxHeight: "85vh",
                   borderRadius: radio,
-                  boxShadow: `0 0 ${Math.round(40 * (1 - progreso))}px rgba(212, 175, 55, ${0.45 * (1 - progreso)})`,
-                  outline: `2px solid rgba(212, 175, 55, ${0.8 * (1 - progreso)})`,
+                  boxShadow: `0 0 ${Math.round(40 * (1 - progreso))}px color-mix(in srgb, var(--c-oro) ${45 * (1 - progreso)}%, transparent)`,
+                  outline: `2px solid color-mix(in srgb, var(--c-oro) ${80 * (1 - progreso)}%, transparent)`,
                   outlineOffset: "6px",
                 }}
               >

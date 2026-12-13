@@ -4,7 +4,7 @@
    ====================================================================== */
 
 /* overflow: clip (no hidden): con hidden la sección se podía desplazar de lado al enfocar algo */
-main > section.mix-wow { position: relative; overflow: clip; isolation: isolate; background: #0d0b0e; }
+main > section.mix-wow { position: relative; overflow: clip; isolation: isolate; background: var(--c-obsidiana); }
 
 /* Fondo: la barra real, con un velo oscuro más fuerte donde va el texto */
 .mix-fondo {
@@ -14,8 +14,8 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 .mix-velo {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
-    linear-gradient(180deg, #0d0b0e 0%, rgba(13, 11, 14, 0) 16%, rgba(13, 11, 14, 0) 84%, #0d0b0e 100%),
-    linear-gradient(90deg, rgba(13, 11, 14, 0.35) 0%, rgba(13, 11, 14, 0.45) 34%, rgba(13, 11, 14, 0.9) 58%, #0d0b0e 100%);
+    linear-gradient(180deg, var(--c-obsidiana) 0%, color-mix(in srgb, var(--c-obsidiana) 0%, transparent) 16%, color-mix(in srgb, var(--c-obsidiana) 0%, transparent) 84%, var(--c-obsidiana) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-obsidiana) 35%, transparent) 0%, color-mix(in srgb, var(--c-obsidiana) 45%, transparent) 34%, color-mix(in srgb, var(--c-obsidiana) 90%, transparent) 58%, var(--c-obsidiana) 100%);
 }
 
 /* Escena: el vaso sobre la barra (izquierda) y el texto con la lista (derecha) */
@@ -35,9 +35,9 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 .mix-vaso { perspective: 900px; }
 .mix-video {
   position: relative; height: clamp(300px, 62svh, 560px); aspect-ratio: 4 / 5;
-  border-radius: 18px; overflow: hidden; background: #050405;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  border-radius: 18px; overflow: hidden; background: var(--c-negro-hondo);
+  border: 1px solid color-mix(in srgb, var(--c-oro) 35%, transparent);
+  box-shadow: 0 30px 70px -20px color-mix(in srgb, var(--c-negro) 85%, transparent), 0 0 0 1px color-mix(in srgb, var(--c-negro) 60%, transparent);
   transform-style: preserve-3d; will-change: transform;
 }
 .mix-video video {
@@ -48,12 +48,12 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 
 /* El vaso anterior (copa-liquida.tsx); ya no se usa en la sección, se conserva por si se vuelve a él */
 .copa { width: auto; height: clamp(260px, 54svh, 480px); overflow: visible; display: block; }
-.copa-sombra { fill: rgba(0, 0, 0, 0.55); }
-.copa-vidrio { fill: rgba(245, 239, 230, 0.05); }
-.copa-contorno { fill: none; stroke: rgba(245, 239, 230, 0.6); stroke-width: 2.4; stroke-linejoin: round; }
-.copa-brillo { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 5; stroke-linecap: round; }
-.copa-brillo-fino { stroke-width: 2.5; stroke: rgba(255, 255, 255, 0.22); }
-.palillo { stroke: #e9dcc0; stroke-width: 2.6; stroke-linecap: round; }
+.copa-sombra { fill: color-mix(in srgb, var(--c-negro) 55%, transparent); }
+.copa-vidrio { fill: color-mix(in srgb, var(--c-marfil) 5%, transparent); }
+.copa-contorno { fill: none; stroke: color-mix(in srgb, var(--c-marfil) 60%, transparent); stroke-width: 2.4; stroke-linejoin: round; }
+.copa-brillo { fill: none; stroke: color-mix(in srgb, var(--c-blanco) 32%, transparent); stroke-width: 5; stroke-linecap: round; }
+.copa-brillo-fino { stroke-width: 2.5; stroke: color-mix(in srgb, var(--c-blanco) 22%, transparent); }
+.palillo { stroke: var(--c-palillo); stroke-width: 2.6; stroke-linecap: round; }
 .ola-frente { animation: ola 3.2s linear infinite; }
 .ola-atras { animation: ola-atras 4.8s linear infinite; }
 @keyframes ola { from { transform: translateX(0); } to { transform: translateX(-200px); } }
@@ -65,7 +65,7 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
   90% { opacity: 0.6; }
   100% { transform: translateY(var(--recorrido, -150px)); opacity: 0; }
 }
-.hielo { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
+.hielo { fill: color-mix(in srgb, var(--c-blanco) 16%, transparent); stroke: color-mix(in srgb, var(--c-blanco) 50%, transparent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
 .hielo-1 { animation: flotar 3.6s ease-in-out infinite; }
 .hielo-2 { animation: flotar 4.2s ease-in-out infinite reverse; }
 @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(4px) rotate(5deg); } }
@@ -75,7 +75,7 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 
 /* Lista de cócteles: cada uno es un botón que lo sirve en el vaso */
 .mix-lista li { padding: 0; cursor: pointer; }
-.mix-lista li.activo { border-color: var(--gold); background: rgba(42, 77, 62, 0.6); transform: translateX(8px); }
+.mix-lista li.activo { border-color: var(--gold); background: color-mix(in srgb, var(--c-verde-selva) 60%, transparent); transform: translateX(8px); }
 /* Lista minimalista: filas finas sin fondo ni tarjeta (antes, tarjetas verdes que se salían de la paleta).
    El elegido lleva una línea dorada a la izquierda y el nombre en dorado. */
 .mix .mix-lista { gap: 0; border-top: 1px solid var(--line); }
@@ -105,7 +105,7 @@ html.encaje .mix .mix-lista li { padding: 0; }
 
 /* Teléfono y tablet: una columna. Título, el vaso al centro y la lista a todo el ancho */
 @media (max-width: 860px) {
-  .mix-velo { background: linear-gradient(180deg, #0d0b0e 0%, rgba(13, 11, 14, 0.6) 20%, rgba(13, 11, 14, 0.78) 62%, #0d0b0e 100%); }
+  .mix-velo { background: linear-gradient(180deg, var(--c-obsidiana) 0%, color-mix(in srgb, var(--c-obsidiana) 60%, transparent) 20%, color-mix(in srgb, var(--c-obsidiana) 78%, transparent) 62%, var(--c-obsidiana) 100%); }
   .mix-escena { grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
   .mix-texto { display: contents; }
   .mix-texto .eyebrow { grid-row: 1; margin: 0; }
@@ -131,7 +131,7 @@ html.encaje .mix .mix-lista li { padding: 0; }
 }
 
 /* Chorro al servir y salpicadura */
-.chorro-brillo { fill: rgba(255, 255, 255, 0.35); }
+.chorro-brillo { fill: color-mix(in srgb, var(--c-blanco) 35%, transparent); }
 .gotita { opacity: 0; animation: salpicar 0.6s ease-out infinite; transform-box: fill-box; }
 .gotita:nth-child(odd) { --lado: -1; }
 .gotita:nth-child(even) { --lado: 1; }
@@ -174,14 +174,14 @@ html.encaje main > section.mix-cine { display: grid; }
 .mix-cine-velo {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(13, 11, 14, 0.92) 0%, rgba(13, 11, 14, 0.55) 42%, rgba(13, 11, 14, 0.1) 70%, rgba(13, 11, 14, 0.5) 100%),
-    linear-gradient(to top, rgba(13, 11, 14, 0.8), transparent 30%);
+    linear-gradient(90deg, color-mix(in srgb, var(--c-obsidiana) 92%, transparent) 0%, color-mix(in srgb, var(--c-obsidiana) 55%, transparent) 42%, color-mix(in srgb, var(--c-obsidiana) 10%, transparent) 70%, color-mix(in srgb, var(--c-obsidiana) 50%, transparent) 100%),
+    linear-gradient(to top, color-mix(in srgb, var(--c-obsidiana) 80%, transparent), transparent 30%);
 }
 .mix-cine-escena { grid-column: 2; grid-row: 1; display: grid; place-items: center; min-height: 0; }
 .mix-cine-vaso {
   height: 100svh; width: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block;
-  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, #000 60%, transparent 100%);
-          mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, var(--c-negro) 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 54% at 50% 54%, var(--c-negro) 60%, transparent 100%);
 }
 .mix-cine-texto {
   grid-column: 1; grid-row: 1; align-self: center; justify-self: end;
@@ -209,11 +209,11 @@ html.encaje main > section.mix-cine { display: grid; }
 .mix-cine-flechas { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
 .mix-cine-flechas button {
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--gold-soft); background: rgba(13, 11, 14, 0.4); color: var(--gold);
+  border: 1px solid var(--gold-soft); background: color-mix(in srgb, var(--c-obsidiana) 40%, transparent); color: var(--gold);
   transition: background 0.3s, border-color 0.3s, transform 0.2s;
 }
 .mix-cine-flechas svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.mix-cine-flechas button:hover { background: rgba(212, 175, 55, 0.12); border-color: var(--gold); }
+.mix-cine-flechas button:hover { background: color-mix(in srgb, var(--c-oro) 12%, transparent); border-color: var(--gold); }
 .mix-cine-flechas button:active { transform: scale(0.94); }
 .mix-cine-flechas .mix-cine-otra {
   width: auto; height: auto; border: 0; background: none; border-radius: 0; padding: 8px 4px; margin-left: 8px;
@@ -232,7 +232,7 @@ html.encaje main > section.mix-cine { display: grid; }
 @keyframes mix-pista { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .mix-cine-movil, .mix-cine-puntos { display: none; }
 .mix-cine-puntos { gap: 8px; align-items: center; }
-.mix-cine-puntos span { width: 6px; height: 6px; border-radius: 50%; background: rgba(245, 239, 230, 0.3); transition: background 0.3s, transform 0.3s; }
+.mix-cine-puntos span { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--c-marfil) 30%, transparent); transition: background 0.3s, transform 0.3s; }
 .mix-cine-puntos span.activo { background: var(--gold); transform: scale(1.3); }
 
 /* Teléfono, minimalista: el video llena la pantalla; abajo solo el nombre, flechas y puntos */
@@ -241,7 +241,7 @@ html.encaje main > section.mix-cine { display: grid; }
   html.encaje main > section.mix-cine { display: block; }
   .mix-cine-escena { position: absolute; inset: 0; display: grid; place-items: center; }
   .mix-cine-vaso { height: 100%; width: 100%; object-fit: cover; object-position: 50% 60%; }
-  .mix-cine-velo { background: linear-gradient(to top, rgba(13, 11, 14, 0.92) 0%, rgba(13, 11, 14, 0) 28%); }
+  .mix-cine-velo { background: linear-gradient(to top, color-mix(in srgb, var(--c-obsidiana) 92%, transparent) 0%, color-mix(in srgb, var(--c-obsidiana) 0%, transparent) 28%); }
   .mix-cine-pista { bottom: calc(190px + env(safe-area-inset-bottom)); }
   .mix-cine-texto {
     position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 2;
