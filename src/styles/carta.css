@@ -14,8 +14,10 @@
     radial-gradient(ellipse 70% 40% at 50% 0%, color-mix(in srgb, var(--c-vino) 45%, transparent), transparent 70%),
     var(--fondo);
   color: var(--tinta);
-  font-family: var(--serif);
+  font-family: var(--sans);
 }
+/* Nombres, títulos y la portada de la carta siguen en Bodoni, como la carta impresa; el texto, en Nunito Sans */
+.menu-papel h1, .menu-papel h2, .menu-papel h3, .menu-portada-nombre, .menu-portada-lema, .menu-franja span { font-family: var(--serif); }
 .menu-papel :focus-visible { outline-color: var(--oro); }
 
 /* La regla general "una sección = una pantalla" del inicio no aplica a la carta */
@@ -38,7 +40,7 @@
 .menu-marca { color: var(--tinta); }
 .menu-portada-logo { height: clamp(64px, 10vw, 96px); margin-bottom: 22px; color: var(--tinta); }
 .menu-mesa {
-  font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro);
+  font-size: 14px; letter-spacing: 0.04em; color: var(--oro);
   border: 1px solid var(--oro-suave); border-radius: 999px; padding: 6px 14px;
 }
 .menu-indice, .menu-chips { list-style: none; display: flex; margin: 0; padding: 0; }
@@ -60,7 +62,7 @@
 }
 .menu-chips::-webkit-scrollbar { display: none; }
 .menu-chips a {
-  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; white-space: nowrap;
   font-size: 14px; font-style: italic; text-decoration: none; color: var(--tinta-suave);
   border: 1px solid var(--linea); border-radius: 999px; transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
@@ -129,15 +131,15 @@
 .menu-seccion.visible h2::after, .menu-seccion.visible h2::before { transform: scaleX(1); }
 
 .menu-columnas { display: flex; }
-.menu-columnas span { width: 86px; text-align: right; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-tenue); }
-.menu-subtitulo { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta-tenue); margin: 20px 0 6px; }
+.menu-columnas span { width: 86px; text-align: right; font-size: 14px; color: var(--tinta-tenue); }
+.menu-subtitulo { font-size: 15px; font-weight: 600; color: var(--tinta-tenue); margin: 20px 0 6px; }
 .menu-bloque ul { list-style: none; margin: 0; padding: 0; }
-.menu-extra { margin-top: 14px; font-size: 13px; font-style: italic; color: var(--oro); }
+.menu-extra { margin-top: 14px; font-size: 14px; font-style: italic; color: var(--oro); }
 
 .menu-papel h3 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; line-height: 1.35; transition: color 0.3s; }
 .menu-precio { letter-spacing: 0.18em; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--oro); }
-.menu-desc { font-size: 15px; line-height: 1.55; color: var(--tinta-suave); }
-.menu-desc-en { font-size: 13px; line-height: 1.5; color: var(--tinta-tenue); font-style: italic; margin-top: 8px; }
+.menu-desc { font-size: 16px; line-height: 1.55; color: var(--tinta-suave); }
+.menu-desc-en { font-size: 14px; line-height: 1.5; color: var(--tinta-tenue); font-style: italic; margin-top: 8px; }
 
 /* Cocina: platos centrados, con un resplandor al pasar el mouse */
 .menu-plato {
@@ -190,7 +192,7 @@
   .menu-hoja { padding: 40px 16px 36px; }
   .menu-franja span { font-size: 13px; letter-spacing: 0.4em; }
   .menu-indice { gap: 0; justify-content: space-between; }
-  .menu-indice a { padding: 0 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; min-height: 36px; color: var(--tinta-tenue); }
+  .menu-indice a { padding: 0 8px; font-size: 15px; min-height: 44px; color: var(--tinta-tenue); }
   .menu-indice a[aria-current="true"] { color: var(--tinta); border-bottom-width: 2px; }
   /* Marca y mesa arriba; las partes bajan a su propia fila a todo el ancho */
   .menu-barra-fila { height: auto; flex-wrap: wrap; gap: 0; }
