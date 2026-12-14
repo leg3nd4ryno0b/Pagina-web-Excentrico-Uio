@@ -1,5 +1,7 @@
 # Resultado del rediseño visual (paso 8)
 
+> Tipografía: Nunito Sans se probó y se descartó; todo el sitio sigue en Bodoni Moda.
+
 Rama `redesign/visual`, 2026-12-13. Base: `design-inventory.md` y `docs/redesign/plan.md`.
 Capturas de antes y después (locales, no se suben a Git): `docs/redesign/antes/`, `docs/redesign/despues/` y las comparaciones `docs/redesign/despues/comparacion-375.jpg` y `comparacion-1440.jpg`.
 
@@ -21,10 +23,10 @@ Capturas de antes y después (locales, no se suben a Git): `docs/redesign/antes/
 | llegar.mp4 + llegar-inicio/fin.jpg | Cómo llegar | Igual |
 | servir-*.mp4/.jpg | Mixología | Igual |
 | logo-excentrico.png, favicon, apple-touch-icon | Cabecera, pie e íconos | Igual |
-| **plato-1, plato-2** | Sin uso | **Movidas a La carta**, a los lados del libro |
+| **plato-1, plato-2** | Sin uso | **Movidas a La carta**, a los lados del libro, fundidas en la aurora (velo vino, borde inferior desvanecido, arco dorado separado) |
 | **salon-mesa-redonda, arcos-cabeza, busto-arcos** | Sin uso | **Movidas a El lugar** (muro con el salón) |
 | **barra-mixologia** | Sin uso | **Movida a El lugar** (el plan la ponía en Mixología, pero ahí reemplazaba la imagen del cóctel con movimiento reducido) |
-| **fachada** | Sin uso | **Movida a Reserva**, junto al formulario (el plan la ponía de respaldo en Cómo llegar, donde casi no se habría visto) |
+| fachada | Sin uso | Se probó junto al formulario de reserva y **se quitó a pedido del usuario**: sigue sin uso, sin borrar |
 | cabeza-escultura | Chat (quitado de la página) | Igual: el chat sigue fuera de la página |
 | llegar-edificio/cerca/entrada, videos bloody/colmena/raices | Sin uso (los reemplazó el equipo) | Siguen sin mostrarse; **no se borraron** |
 
@@ -55,7 +57,7 @@ Capturas de antes y después (locales, no se suben a Git): `docs/redesign/antes/
 | Sin uso (copa ilustrada, tarjeta inclinable, chat, desplazamiento sereno) | Se conservan en el código, sin reactivar |
 
 - Movimiento reducido: el bloque global de `sitio.css` y los de `carta.css`, `libro.css` y `fondo-carta.css` siguen; los componentes con JS siguen consultando `useReducedMotion` o `matchMedia`.
-- **Pendiente: `/review-animations`.** La skill está reservada para que la ejecute el usuario; no se lanzó de forma automática.
+- **review-animations (2026-12-13):** primero dio "Block" (7 hovers con movimiento sin gate, `width` animado en dos líneas, paralaje con variable en el contenedor, hovers de 400–600 ms, curvas `ease`, movimiento reducido en cero). Todo se corrigió sin eliminar animaciones.
 
 ## 4. Lo que no se rompió ✅
 

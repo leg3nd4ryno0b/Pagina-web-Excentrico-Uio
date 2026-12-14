@@ -29,7 +29,7 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 - `src/components/ui/`: componentes de 21st adaptados (la portada que se expande al bajar).
 - `src/components/LibroCarta.tsx`: el libro de la carta en 3D y la entrada animada a la carta.
 - `src/pages/Carta.tsx` y `src/data/carta.ts`: la carta del QR con los platos y precios reales.
-- `src/styles/tokens.css`: **todos los colores y las dos tipografías** (Bodoni Moda para títulos y logo, Nunito Sans para el texto). El resto de `src/styles/` solo usa estos tokens: no agregues colores sueltos.
+- `src/styles/tokens.css`: **todos los colores y la tipografía** (Bodoni Moda en todo el sitio). El resto de `src/styles/` solo usa estos tokens: no agregues colores sueltos.
 - `design-inventory.md` y `docs/redesign/`: inventario de colores, imágenes y animaciones, plan y resultado del rediseño visual.
 - `public/img/opt/`: copias WebP de 480 y 960 px de las fotos (los originales de `public/img/` no se tocan).
 - `src/components/Asistente.tsx`: el chat del sitio. Pregunta al workflow de n8n (ver "Chatbot" más abajo); si no responde, contesta sin IA con `restaurante.json`.
@@ -48,13 +48,14 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 ### 2026-12-13 · Rediseño visual (rama `redesign/visual`)
 - **Qué:** rediseño visual y de UX sin cambiar lógica, rutas ni datos, con las skills design-taste-frontend, frontend-design, las de Emil Kowalski, playwright-cli y web-design-guidelines. Detalle en `design-inventory.md`, `docs/redesign/plan.md` y `docs/redesign/resultado.md`.
 - **Colores:** todos centralizados en `src/styles/tokens.css`; ningún color nuevo (las transparencias son `color-mix()` sobre los tokens).
-- **Tipografía:** Bodoni Moda sigue en el logo, los títulos y los nombres de platos; el texto corrido, las listas, los botones y los campos pasan a **Nunito Sans** (Google Fonts), porque a 13–15 px Bodoni se leía mal en el celular. Etiquetas en tipo oración en lugar de mayúsculas espaciadas; texto mínimo de 16 px y botones táctiles de 44 px.
+- **Tipografía:** se probó Nunito Sans para el texto y **se descartó**: todo sigue en Bodoni Moda. Etiquetas en tipo oración en lugar de mayúsculas espaciadas; texto mínimo de 16 px y botones táctiles de 44 px.
 - **Orden del inicio:** Portada → La carta → Mixología → Noches en vivo → Quiénes somos → Cómo llegar → Horarios → Reserva → Cierre. La carta sube al segundo lugar porque el objetivo es ver el menú y escribir por WhatsApp (cambia el orden anterior de Julian).
 - **Acciones:** "Ver la carta" y "Escribir por WhatsApp" en la portada (también en el celular, donde antes no había botón), en la bienvenida y en el cierre.
-- **Imágenes:** las 7 fotos reales sin uso vuelven: los platos en La carta; salón, arcos y barra en Quiénes somos; la fachada junto al formulario. En el celular ya no se oculta ninguna foto. En Eventos los textos van debajo de las fotos. Copias WebP en `public/img/opt/`; originales intactos.
+- **Imágenes:** vuelven 6 fotos reales sin uso: los platos en La carta (fundidos en la aurora, con tono vino y arco dorado); salón, arcos y barra en Quiénes somos. La fachada se probó junto al formulario y se quitó. En el celular ya no se oculta ninguna foto. En Eventos los textos van debajo de las fotos. Copias WebP en `public/img/opt/`; originales intactos.
 - **Animaciones:** se conservan todas; tiempos y curvas afinados (UI en menos de 300 ms con `ease-out`) y presión de botones nueva.
 - **Accesibilidad:** `color-scheme: dark`, títulos balanceados, horas en cifras tabulares, `touch-action: manipulation`, sin `transition: all`. Aviso de contraste: `--c-oro-tinta` sobre el papel del libro da 3,43:1 (no se cambió; propuesta en `docs/redesign/resultado.md`).
-- **Pendiente:** correr `/review-animations` (solo la puede lanzar el usuario); confirmar el nuevo orden con Julian.
+- **review-animations:** se corrió y se corrigió todo lo que marcó: hovers con movimiento solo con mouse, `scaleX` en lugar de `width`, `ease-out` y tiempos de UI de menos de 300 ms, paralaje sin recalcular el contenedor y movimiento reducido más suave (sin desplazamientos, pero con transiciones cortas de color y opacidad). Ninguna animación se eliminó.
+- **Pendiente:** confirmar el nuevo orden con Julian.
 - **Verificación:** `tsc` sin errores; Playwright en 375, 768 y 1440 px sin imágenes rotas, sin 404 y sin imágenes estiradas.
 
 ### 2026-12-10 · "Cómo llegar" con el video del acercamiento al edificio
