@@ -32,6 +32,7 @@ export default function Mixologia() {
   const [estado, setEstado] = useState<"vacio" | "moviendo" | "servido">("vacio");
   const sentido = useRef<0 | 1 | -1>(0);
   const raf = useRef(0);
+  const quitarEsperaGesto = useRef<() => void>(() => {});
   const c = COCTELES[activo];
 
   const fin = (v: HTMLVideoElement) => v.duration - 0.05;
@@ -44,10 +45,40 @@ export default function Mixologia() {
     sentido.current = 1;
     setEstado("moviendo");
     v.playbackRate = 1;
-    v.play().catch(() => {});
+    // Silenciado como propiedad y como atributo: algunos navegadores (Safari, iPhone) solo dejan reproducir solos
+    // los videos con el atributo "muted", y React no lo escribe en el HTML.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.play().catch((error: unknown) => {
+      // El navegador bloqueó la reproducción automática (ahorro de energía, Brave, ajustes de Safari...).
+      // Se reproduce con el primer toque, clic, tecla o rueda; mientras tanto se ve el vaso vacío.
+      console.warn("Mixología: reproducción automática bloqueada; se iniciará con el primer gesto.", error);
+      sentido.current = 0;
+      setEstado("vacio");
+      const conGesto = () => {
+        quitarGesto();
+        // Tras el primer gesto el navegador ya deja reproducir: si la sección no está en pantalla,
+        // el cóctel se preparará solo la próxima vez que se llegue a ella.
+        const r = seccion.current?.getBoundingClientRect();
+        if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
+        sentido.current = 1;
+        setEstado("moviendo");
+        v.play().catch(() => setEstado("vacio"));
+      };
+      const quitarGesto = () => {
+        for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"] as const) window.removeEventListener(ev, conGesto);
+      };
+      quitarEsperaGesto.current();
+      quitarEsperaGesto.current = quitarGesto;
+      for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"] as const) {
+        window.addEventListener(ev, conGesto, { once: true, passive: true });
+      }
+    });
   }, [reducido]);
 
   const vaciar = useCallback(() => {
+    quitarEsperaGesto.current();
     cancelAnimationFrame(raf.current);
     sentido.current = 0;
     const v = video.current;
