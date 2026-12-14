@@ -4,13 +4,12 @@ import { useInView, useReducedMotion } from "motion/react";
 // Mixología: cada cóctel se prepara en video (vaso vacío → se sirve → hielo y decoración).
 // - Videos del cliente a su velocidad original (24 frames/s), en public/video/cocteles/servir-<id>.mp4.
 //   Codificados con fotogramas clave cada 4 frames para poder retroceder sin saltos.
-// - Control con el desplazamiento, con la sección encajada en pantalla:
-//   abajo → el cóctel se prepara solo (video hacia adelante); arriba → retrocede solo hasta el vaso vacío.
-//   Con el vaso servido, abajo sigue a la siguiente sección; con el vaso vacío, arriba vuelve a la anterior.
+// - Se prepara solo al entrar la sección en pantalla (pedido del 2026-12-13: antes había que hacer un gesto
+//   o tocar las flechas). No intercepta la rueda ni el dedo, así el desplazamiento de la página no se traba.
 // - Al volver a aparecer en pantalla, empieza otra vez desde el vaso vacío.
 // - Menú: lista (escritorio) o nombre y puntos (teléfono), flechas, teclas ← → y deslizar a los lados.
 //   Elegir otro cóctel lo prepara solo.
-// - Fondo: el mismo video ampliado y desenfocado llena la sección.
+// - Fondo: la imagen del cóctel servido, ampliada y desenfocada, llena la sección (imagen fija: más liviana).
 // Con "reducir movimiento": sin reproducción; se ve el cóctel servido.
 
 type Coctel = { id: string; nombre: string; tipo: string; descripcion: string };
@@ -28,7 +27,6 @@ export default function Mixologia() {
   const seccion = useRef<HTMLElement>(null);
   const enVista = useInView(seccion, { amount: 0.3 });
   const video = useRef<HTMLVideoElement>(null);
-  const fondo = useRef<HTMLVideoElement>(null);
   const linea = useRef<HTMLSpanElement>(null);
   const [activo, setActivo] = useState(0);
   const [estado, setEstado] = useState<"vacio" | "moviendo" | "servido">("vacio");
@@ -47,39 +45,6 @@ export default function Mixologia() {
     setEstado("moviendo");
     v.playbackRate = 1;
     v.play().catch(() => {});
-    const f = fondo.current;
-    if (f) {
-      f.currentTime = v.currentTime;
-      f.play().catch(() => {});
-    }
-  }, [reducido]);
-
-  // Atrás: el video no se reproduce al revés; se retrocede cuadro a cuadro con el reloj de la pantalla.
-  const atras = useCallback(() => {
-    const v = video.current;
-    if (!v || reducido) return;
-    v.pause();
-    fondo.current?.pause();
-    sentido.current = -1;
-    setEstado("moviendo");
-    cancelAnimationFrame(raf.current);
-    let antes = performance.now();
-    let t = v.currentTime; // objetivo: baja en tiempo real aunque el navegador tarde en buscar algún cuadro
-    const paso = (ahora: number) => {
-      t = Math.max(0, t - (ahora - antes) / 1000);
-      antes = ahora;
-      if (!v.seeking) {
-        v.currentTime = t;
-        if (fondo.current) fondo.current.currentTime = t;
-      }
-      if (t <= 0) {
-        sentido.current = 0;
-        setEstado("vacio");
-        return;
-      }
-      raf.current = requestAnimationFrame(paso);
-    };
-    raf.current = requestAnimationFrame(paso);
   }, [reducido]);
 
   const vaciar = useCallback(() => {
@@ -89,10 +54,6 @@ export default function Mixologia() {
     if (v) {
       v.pause();
       v.currentTime = 0;
-    }
-    if (fondo.current) {
-      fondo.current.pause();
-      fondo.current.currentTime = 0;
     }
     setEstado("vacio");
   }, []);
@@ -104,7 +65,6 @@ export default function Mixologia() {
     const alTerminar = () => {
       sentido.current = 0;
       setEstado("servido");
-      fondo.current?.pause();
     };
     v.addEventListener("ended", alTerminar);
     if (reducido) {
@@ -120,8 +80,9 @@ export default function Mixologia() {
     if (!enVista && !reducido) vaciar();
   }, [enVista, reducido, vaciar]);
 
-  // Línea de avance (sin re-renderizar).
+  // Línea de avance (sin re-renderizar), solo mientras la sección está en pantalla.
   useEffect(() => {
+    if (!enVista) return;
     let id = 0;
     const tic = () => {
       const v = video.current;
@@ -130,7 +91,7 @@ export default function Mixologia() {
     };
     id = requestAnimationFrame(tic);
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [enVista]);
 
   // Cambiar de cóctel: el nuevo se prepara solo.
   const prepararAlCargar = useRef(false);
@@ -145,65 +106,31 @@ export default function Mixologia() {
     adelante();
   }, [activo, adelante]);
 
-  // Desplazamiento con la sección encajada: abajo prepara, arriba deshace.
+  // Al entrar en pantalla el cóctel se prepara solo (sin gestos ni flechas). Al salir vuelve al vaso vacío
+  // (efecto de arriba). No se intercepta la rueda ni el dedo: el desplazamiento de la página queda libre.
+  const entrada = useInView(seccion, { amount: 0.55 });
   useEffect(() => {
-    if (reducido) return;
-    const encajada = () => {
-      const r = seccion.current?.getBoundingClientRect();
-      return !!r && Math.abs(r.top) < 4;
-    };
-    // Solo un gesto se usa para iniciar (o invertir) la animación; el siguiente ya mueve la página,
-    // aunque el video siga solo. Se ignoran los eventos del mismo gesto durante GESTO_MS.
-    let hasta = 0;
-    const GESTO_MS = 650;
-    const usar = (dir: 1 | -1) => {
-      const v = video.current;
-      if (performance.now() < hasta) return true;
-      if (!v || !encajada() || !v.duration) return false;
-      if (sentido.current === dir) return false;
-      if (dir === 1 && v.currentTime < fin(v)) {
-        adelante();
-        hasta = performance.now() + GESTO_MS;
-        return true;
-      }
-      if (dir === -1 && v.currentTime > 0.05) {
-        atras();
-        hasta = performance.now() + GESTO_MS;
-        return true;
-      }
-      return false;
-    };
-    const rueda = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (usar(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
-    };
-    let y0 = 0;
-    const inicio = (e: globalThis.TouchEvent) => (y0 = e.touches[0].clientY);
-    const mover = (e: globalThis.TouchEvent) => {
-      const dy = y0 - e.touches[0].clientY;
-      if (Math.abs(dy) < 12) return;
-      if (usar(dy > 0 ? 1 : -1)) e.preventDefault();
-    };
+    if (!entrada || reducido) return;
+    const v = video.current;
+    if (!v || sentido.current === 1 || (v.duration && v.currentTime >= fin(v))) return;
+    const id = window.setTimeout(adelante, 250);
+    return () => window.clearTimeout(id);
+  }, [entrada, reducido, adelante, activo]);
+
+  // Teclado con la sección en pantalla: ← → cambian de cóctel.
+  useEffect(() => {
+    if (!entrada) return;
     const tecla = (e: KeyboardEvent) => {
-      if (!encajada() || (e.target as HTMLElement)?.closest("input, textarea, select")) return;
-      if (e.key === "ArrowRight") return elegirRef.current(1);
-      if (e.key === "ArrowLeft") return elegirRef.current(-1);
-      const abajo = ["ArrowDown", "PageDown", " "].includes(e.key);
-      const arriba = ["ArrowUp", "PageUp"].includes(e.key);
-      if ((abajo || arriba) && usar(abajo ? 1 : -1)) e.preventDefault();
+      if ((e.target as HTMLElement)?.closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") elegirRef.current(1);
+      if (e.key === "ArrowLeft") elegirRef.current(-1);
     };
-    window.addEventListener("wheel", rueda, { passive: false });
-    window.addEventListener("touchstart", inicio, { passive: true });
-    window.addEventListener("touchmove", mover, { passive: false });
     window.addEventListener("keydown", tecla);
     return () => {
-      window.removeEventListener("wheel", rueda);
-      window.removeEventListener("touchstart", inicio);
-      window.removeEventListener("touchmove", mover);
       window.removeEventListener("keydown", tecla);
       cancelAnimationFrame(raf.current);
     };
-  }, [reducido, adelante, atras]);
+  }, [entrada]);
 
   const elegirRef = useRef<(d: number) => void>(() => {});
   elegirRef.current = (d: number) => elegir(activo + d);
@@ -222,9 +149,9 @@ export default function Mixologia() {
 
   return (
     <section className="mix-cine" id="mixologia" ref={seccion} aria-labelledby="mix-titulo" onTouchStart={tocar} onTouchEnd={soltar}>
-      <video ref={fondo} key={"f" + c.id} className="mix-cine-fondo" muted playsInline preload="auto" poster={src(c.id, "jpg")} aria-hidden="true">
-        <source src={src(c.id, "mp4")} type="video/mp4" />
-      </video>
+      {/* Fondo: la imagen del cóctel servido, ampliada y desenfocada. Antes era el mismo video reproduciéndose
+          a la vez que el principal: decodificar dos videos trababa el desplazamiento al llegar a la sección. */}
+      <img key={"f" + c.id} className="mix-cine-fondo" src={src(c.id, "jpg")} alt="" aria-hidden="true" width={720} height={1280} />
       <div className="mix-cine-velo" aria-hidden="true" />
 
       <div className="mix-cine-escena">
@@ -240,7 +167,6 @@ export default function Mixologia() {
         >
           <source src={src(c.id, "mp4")} type="video/mp4" />
         </video>
-        <p className={"mix-cine-pista" + (estado === "vacio" && !reducido ? "" : " oculta")}>Desliza para servir</p>
       </div>
 
       <div className="mix-cine-texto">
