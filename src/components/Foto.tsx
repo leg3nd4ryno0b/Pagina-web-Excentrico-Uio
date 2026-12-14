@@ -14,7 +14,6 @@ const COPIAS: Record<string, number[]> = {
   "plato-2": [480],
   "salon-mesa-redonda": [480, 960],
   "barra-mixologia": [480, 960],
-  fachada: [480],
   "arcos-cabeza": [480],
   "busto-arcos": [480],
 };
