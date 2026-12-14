@@ -38,6 +38,10 @@
 }
 .menu-partes { margin-left: auto; }
 .menu-marca { color: var(--tinta); }
+.menu-volver { margin-left: 24px; gap: 6px; padding: 0 16px 0 12px; white-space: nowrap; }
+.menu-volver svg { width: 16px; height: 16px; flex: none; transition: transform 0.2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .menu-volver:hover svg { transform: translateX(-3px); } }
+.menu-volver-corto { display: none; }
 .menu-portada-logo { height: clamp(64px, 10vw, 96px); margin-bottom: 22px; color: var(--tinta); }
 .menu-mesa {
   font-size: 14px; letter-spacing: 0.04em; color: var(--oro);
@@ -197,7 +201,12 @@
   /* Marca y mesa arriba; las partes bajan a su propia fila a todo el ancho */
   .menu-barra-fila { height: auto; flex-wrap: wrap; gap: 0; }
   .menu-partes { order: 3; flex-basis: 100%; margin-left: 0; }
+  .menu-volver { order: 2; margin-left: auto; min-height: 44px; padding: 0 12px 0 8px; font-size: 15px; letter-spacing: 0.02em; }
+  .menu-volver-largo { display: none; }
+  .menu-volver-corto { display: inline; }
   .menu-mesa { margin-left: auto; }
+  .menu-mesa + .menu-volver { margin-left: 8px; width: 44px; padding: 0; }
+  .menu-mesa + .menu-volver .menu-volver-corto { display: none; }
   /* Barra compacta en el teléfono: marca más pequeña y filas más justas */
   .menu-barra-fila { padding: 8px var(--gutter) 0; }
   .menu-barra .brand { gap: 9px; }
@@ -235,7 +244,7 @@
   /* Al bajar se oculta la fila del logo y la mesa: la barra queda en unos 100 px */
   .menu-barra-fila { transition: none; }
   .menu-barra.compacta .menu-barra-fila { padding-top: 0; }
-  .menu-barra.compacta .menu-barra-fila > .brand, .menu-barra.compacta .menu-mesa { display: none; }
+  .menu-barra.compacta .menu-barra-fila > .brand, .menu-barra.compacta .menu-mesa, .menu-barra.compacta .menu-volver { display: none; } /* abajo queda "Inicio" en la barra */
 }
 
 @media (prefers-reduced-motion: reduce) {

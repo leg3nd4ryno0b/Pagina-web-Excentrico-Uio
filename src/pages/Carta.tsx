@@ -211,6 +211,14 @@ export default function Carta() {
             </ul>
           </nav>
           {mesaValida && <span className="menu-mesa">Mesa {mesaValida}</span>}
+          {/* Botón visible para volver al inicio (el logo también vuelve, pero no parece un botón) */}
+          <Link className="btn btn-ghost btn-sm menu-volver" to="/" aria-label="Volver al inicio">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            <span className="menu-volver-largo">Volver al inicio</span>
+            <span className="menu-volver-corto">Inicio</span>
+          </Link>
         </div>
         <nav aria-label="Secciones de esta parte">
           <ul className="menu-chips" ref={chips}>
