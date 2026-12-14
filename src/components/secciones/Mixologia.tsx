@@ -32,7 +32,6 @@ export default function Mixologia() {
   const [estado, setEstado] = useState<"vacio" | "moviendo" | "servido">("vacio");
   const sentido = useRef<0 | 1 | -1>(0);
   const raf = useRef(0);
-  const quitarEsperaGesto = useRef<() => void>(() => {});
   const c = COCTELES[activo];
 
   const fin = (v: HTMLVideoElement) => v.duration - 0.05;
@@ -50,35 +49,41 @@ export default function Mixologia() {
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute("muted", "");
+    // Si el navegador no deja reproducir solo (o la reproducción no arranca), el cóctel se prepara igual:
+    // se avanza el video cuadro a cuadro moviendo su posición, algo que ningún navegador bloquea.
+    // (El video tiene un fotograma clave cada 4 cuadros, así que avanzar así se ve fluido.)
+    const manual = () => {
+      if (sentido.current !== 1) return;
+      v.pause();
+      cancelAnimationFrame(raf.current);
+      let antes = performance.now();
+      let t = v.currentTime;
+      const paso = (ahora: number) => {
+        if (sentido.current !== 1) return;
+        t = Math.min(fin(v) || 0, t + (ahora - antes) / 1000);
+        antes = ahora;
+        if (!v.seeking) v.currentTime = t;
+        if (v.duration && t >= fin(v)) {
+          sentido.current = 0;
+          setEstado("servido");
+          return;
+        }
+        raf.current = requestAnimationFrame(paso);
+      };
+      raf.current = requestAnimationFrame(paso);
+    };
+    const inicio = v.currentTime;
     v.play().catch((error: unknown) => {
-      // El navegador bloqueó la reproducción automática (ahorro de energía, Brave, ajustes de Safari...).
-      // Se reproduce con el primer toque, clic, tecla o rueda; mientras tanto se ve el vaso vacío.
-      console.warn("Mixología: reproducción automática bloqueada; se iniciará con el primer gesto.", error);
-      sentido.current = 0;
-      setEstado("vacio");
-      const conGesto = () => {
-        quitarGesto();
-        // Tras el primer gesto el navegador ya deja reproducir: si la sección no está en pantalla,
-        // el cóctel se preparará solo la próxima vez que se llegue a ella.
-        const r = seccion.current?.getBoundingClientRect();
-        if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
-        sentido.current = 1;
-        setEstado("moviendo");
-        v.play().catch(() => setEstado("vacio"));
-      };
-      const quitarGesto = () => {
-        for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"] as const) window.removeEventListener(ev, conGesto);
-      };
-      quitarEsperaGesto.current();
-      quitarEsperaGesto.current = quitarGesto;
-      for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"] as const) {
-        window.addEventListener(ev, conGesto, { once: true, passive: true });
-      }
+      console.warn("Mixología: el navegador bloqueó la reproducción automática; se avanza cuadro a cuadro.", error);
+      manual();
     });
+    // Algunos navegadores no rechazan la reproducción pero tampoco la inician: si en 0,7 s no avanzó, se avanza a mano.
+    window.setTimeout(() => {
+      if (sentido.current === 1 && (v.paused || v.currentTime <= inicio + 0.05)) manual();
+    }, 700);
   }, [reducido]);
 
   const vaciar = useCallback(() => {
-    quitarEsperaGesto.current();
     cancelAnimationFrame(raf.current);
     sentido.current = 0;
     const v = video.current;
