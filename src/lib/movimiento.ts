@@ -62,7 +62,8 @@ export function useMovimientoPagina() {
         if (r.bottom < -100 || r.top > alto + 100) continue;
         // -1 cuando la foto entra por abajo, +1 cuando sale por arriba
         const avance = (alto / 2 - (r.top + r.height / 2)) / (alto / 2 + r.height / 2);
-        f.style.setProperty("--py", (avance * 6).toFixed(2) + "%");
+        // La variable va en la imagen misma (no en el contenedor): solo se recalcula ese elemento en cada cuadro
+        (f.querySelector("img") ?? f).style.setProperty("--py", (avance * 6).toFixed(2) + "%");
       }
     };
     const alDesplazar = () => {

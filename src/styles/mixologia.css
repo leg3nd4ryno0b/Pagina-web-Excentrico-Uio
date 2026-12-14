@@ -42,7 +42,7 @@ main > section.mix-wow { position: relative; overflow: clip; isolation: isolate;
 }
 .mix-video video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  opacity: 0; transition: opacity 0.7s ease;
+  opacity: 0; transition: opacity 0.5s var(--ease-out);
 }
 .mix-video video.visible { opacity: 1; }
 
@@ -199,7 +199,7 @@ html.encaje main > section.mix-cine { display: grid; }
 .mix-cine-nombre em { font-size: 14px; color: var(--gold); opacity: 0.75; margin-left: 6px; }
 .mix-cine-desc {
   font-size: 14px; color: var(--muted); line-height: 1.5; max-height: 0; opacity: 0; overflow: hidden;
-  transition: max-height 0.5s var(--ease), opacity 0.4s;
+  transition: max-height 0.3s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 .mix-cine-menu li.activo .mix-cine-nombre, .mix-cine-menu button:hover .mix-cine-nombre { color: var(--ink); }
 .mix-cine-menu li.activo .mix-cine-desc { max-height: 3em; opacity: 1; }

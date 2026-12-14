@@ -16,7 +16,7 @@
   color: var(--tinta);
   font-family: var(--sans);
 }
-/* Nombres, títulos y la portada de la carta siguen en Bodoni, como la carta impresa; el texto, en Nunito Sans */
+/* Nombres, títulos y la portada de la carta en Bodoni, como la carta impresa */
 .menu-papel h1, .menu-papel h2, .menu-papel h3, .menu-portada-nombre, .menu-portada-lema, .menu-franja span { font-family: var(--serif); }
 .menu-papel :focus-visible { outline-color: var(--oro); }
 
@@ -108,7 +108,7 @@
 .menu-grupo { scroll-margin-top: -44px; }
 /* El desplazamiento va en el contenido, no en la sección: si la sección se movía, el salto se calculaba
    18 px más abajo y el título quedaba tapado por la barra. */
-.menu-seccion { opacity: 0.25; transition: opacity 0.5s ease; }
+.menu-seccion { opacity: 0.25; transition: opacity 0.5s var(--ease-out); }
 .menu-seccion > * { transform: translateY(18px); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .menu-seccion.visible { opacity: 1; }
 .menu-seccion.visible > * { transform: none; }

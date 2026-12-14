@@ -31,7 +31,7 @@
   transform: translateX(calc(var(--pw) * -0.5)) rotateX(10deg);
   transition: transform 1.3s cubic-bezier(0.6, 0.05, 0.25, 1);
 }
-.estado-cerrado:hover .libro { transform: translateX(calc(var(--pw) * -0.5)) rotateX(6deg) rotateY(-10deg) translateY(-6px); }
+@media (hover: hover) and (pointer: fine) { .estado-cerrado:hover .libro { transform: translateX(calc(var(--pw) * -0.5)) rotateX(6deg) rotateY(-10deg) translateY(-6px); } }
 .estado-abierto .libro,
 .estado-entrando .libro { transform: translateX(0) rotateX(4deg); }
 
@@ -183,7 +183,7 @@
   letter-spacing: 0.04em; text-decoration: none; background: color-mix(in srgb, var(--c-obsidiana) 35%, transparent);
   transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.libro-atajos-lista a:hover { background: color-mix(in srgb, var(--c-oro) 14%, transparent); border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .libro-atajos-lista a:hover { background: color-mix(in srgb, var(--c-oro) 14%, transparent); border-color: var(--gold); color: var(--gold); transform: translateY(-2px); } }
 .libro-atajos-lista a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 640px) { .libro-atajos-lista a { min-width: 0; padding: 0 16px; font-size: 14px; } }
 
