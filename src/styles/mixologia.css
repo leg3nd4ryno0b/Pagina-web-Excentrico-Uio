@@ -167,9 +167,12 @@ html.encaje .mix .mix-lista li { padding: 0; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 html.encaje main > section.mix-cine { display: grid; }
+/* Fondo desenfocado barato: el video se dibuja a un cuarto del tamaño con un desenfoque de 10 px y se amplía ×4
+   (se ve como el desenfoque de 42 px de antes, pero el navegador procesa 16 veces menos píxeles por cuadro). */
 .mix-cine-fondo {
-  position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; z-index: -2;
-  filter: blur(42px) brightness(0.55) saturate(1.15);
+  position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; object-fit: cover; z-index: -2;
+  transform: translate(-50%, -50%) scale(4); transform-origin: center;
+  filter: blur(10px) brightness(0.55) saturate(1.15);
 }
 .mix-cine-velo {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;

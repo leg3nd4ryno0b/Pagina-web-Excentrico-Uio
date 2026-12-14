@@ -3,10 +3,13 @@
 export default function FondoCarta() {
   return (
     <div className="fondo-aurora" aria-hidden="true">
-      <span className="mancha m1" />
-      <span className="mancha m2" />
-      <span className="mancha m3" />
-      <span className="mancha m4" />
+      {/* Las manchas se dibujan a escala reducida y se amplían ×4: el desenfoque cuesta 16 veces menos */}
+      <div className="fondo-aurora-luz">
+        <span className="mancha m1" />
+        <span className="mancha m2" />
+        <span className="mancha m3" />
+        <span className="mancha m4" />
+      </div>
       <span className="grano" />
     </div>
   );

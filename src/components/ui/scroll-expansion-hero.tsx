@@ -204,8 +204,27 @@ export default function ScrollExpandMedia({
         bajar();
       }
     };
+    // Las escuchas que frenan el desplazamiento (no pasivas) solo están puestas cerca de la portada:
+    // más abajo la rueda y el dedo desplazan la página sin esperar a JavaScript.
+    let puestas = false;
+    const poner = () => {
+      if (puestas) return;
+      puestas = true;
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: false });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+    };
+    const quitar = () => {
+      if (!puestas) return;
+      puestas = false;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+    const revisar = () => (!expandido.current || bajando || window.scrollY < window.innerHeight * 2 ? poner() : quitar());
     const onScroll = () => {
       if (!expandido.current) window.scrollTo(0, 0);
+      revisar();
     };
     // Teclado: flecha abajo, Av Pág o espacio expanden; Fin abre del todo.
     const onKey = (e: KeyboardEvent) => {
@@ -225,10 +244,8 @@ export default function ScrollExpandMedia({
       if (a && !expandido.current) abrirDelTodo();
     };
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("scroll", onScroll);
-    window.addEventListener("touchstart", onTouchStart, { passive: false });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    revisar();
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("touchend", onTouchEnd);
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onClickAncla, true);
@@ -236,7 +253,7 @@ export default function ScrollExpandMedia({
       cancelAnimationFrame(cuadro);
       cancelAnimationFrame(cuadroBajada);
       document.documentElement.classList.remove("bajando");
-      window.removeEventListener("wheel", onWheel);
+      quitar();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);

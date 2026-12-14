@@ -145,15 +145,31 @@ export function useVideoDesplazamiento(
       const arriba = ["ArrowUp", "PageUp"].includes(e.key);
       if ((abajo || arriba) && usar(abajo ? 1 : -1)) e.preventDefault();
     };
-    window.addEventListener("wheel", rueda, { passive: false });
-    window.addEventListener("touchstart", inicio, { passive: true });
-    window.addEventListener("touchmove", mover, { passive: false });
-    window.addEventListener("keydown", tecla);
-    return () => {
+    // Las escuchas que pueden frenar el desplazamiento (no pasivas) solo existen mientras la sección está en
+    // pantalla: en el resto de la página la rueda y el dedo desplazan sin esperar a JavaScript.
+    let puestas = false;
+    const poner = () => {
+      if (puestas) return;
+      puestas = true;
+      window.addEventListener("wheel", rueda, { passive: false });
+      window.addEventListener("touchstart", inicio, { passive: true });
+      window.addEventListener("touchmove", mover, { passive: false });
+      window.addEventListener("keydown", tecla);
+    };
+    const quitar = () => {
+      if (!puestas) return;
+      puestas = false;
       window.removeEventListener("wheel", rueda);
       window.removeEventListener("touchstart", inicio);
       window.removeEventListener("touchmove", mover);
       window.removeEventListener("keydown", tecla);
+    };
+    const el = seccion.current;
+    const io = el ? new IntersectionObserver(([e]) => (e.isIntersecting ? poner() : quitar())) : null;
+    if (el && io) io.observe(el);
+    return () => {
+      io?.disconnect();
+      quitar();
       cancelAnimationFrame(raf.current);
     };
   }, [seccion, video, activo, adelante, atras]);
