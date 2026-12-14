@@ -59,10 +59,10 @@
   --c-error: #ff8a80;          /* error de un campo */
 
   /* --- Tipografía ------------------------------------------------------------------------------ */
-  /* Bodoni Moda: logo, títulos y números grandes. Nunito Sans: texto corrido, listas, botones y campos
-     (aprobada para el rediseño: a 13–15 px Bodoni se leía mal en el celular). */
+  /* Una sola familia para todo el sitio: Bodoni Moda (elegida por la clienta). Se probó Nunito Sans para el
+     texto en el rediseño del 2026-12-13 y se descartó: se vuelve a Bodoni en todo. */
   --f-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
-  --f-texto: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-texto: var(--f-display);
 
   /* --- Movimiento (Emil Kowalski: ease-out fuerte para la UI, ease-in-out para lo que cruza la pantalla) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
