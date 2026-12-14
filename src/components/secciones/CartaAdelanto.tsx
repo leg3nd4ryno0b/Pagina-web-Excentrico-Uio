@@ -15,25 +15,29 @@ export default function CartaAdelanto() {
           <p className="lead">Cocina de fusión con productos ecuatorianos: siete entradas, ocho platos fuertes y tres postres.</p>
         </div>
         <div className="carta-escena">
+          <div className="carta-plato carta-plato-1">
           <Foto
             arco
-            className="carta-plato carta-plato-1"
+            className="carta-plato-foto"
             src="/img/plato-1.webp"
             ancho={765}
             alto={1020}
             sizes="(max-width: 760px) 44vw, 22vw"
             alt="Plato de Excéntrico en un bowl gris, con salsa cremosa, láminas crocantes y hierbas"
           />
+          </div>
           <LibroCarta />
+          <div className="carta-plato carta-plato-2">
           <Foto
             arco
-            className="carta-plato carta-plato-2"
+            className="carta-plato-foto"
             src="/img/plato-2.webp"
             ancho={574}
             alto={1020}
             sizes="(max-width: 760px) 44vw, 22vw"
             alt="Hamburguesa con pan negro, papas fritas y salsa verde, junto a una lámpara dorada de mesa"
           />
+          </div>
         </div>
       </div>
     </section>

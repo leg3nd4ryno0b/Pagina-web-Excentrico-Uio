@@ -8,14 +8,37 @@
 .carta-cabeza .lead { max-width: 46ch; }
 /* El libro al centro y un plato real del local a cada lado, en arco (como los arcos del salón) */
 .carta-escena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(20px, 3vw, 48px); width: 100%; }
-.carta-plato { aspect-ratio: 3 / 4; width: min(100%, 240px); border: 1px solid var(--gold-soft); }
-.carta-plato-1 { justify-self: end; }
-.carta-plato-2 { justify-self: start; }
+/* Los platos no son "fotos en un marco": se funden en la aurora. Sin borde duro; el borde inferior y los lados
+   se desvanecen, un velo vino y noche las tiñe con la paleta, y un arco dorado fino separado de la foto
+   (como el de la portada) las vuelve parte de la escena. Alturas distintas para que no se lean como diapositivas. */
+.carta-plato { position: relative; width: min(100%, 220px); }
+.carta-plato-foto { aspect-ratio: 3 / 4; background: none; }
+.carta-plato-foto img {
+  -webkit-mask-image: linear-gradient(to bottom, var(--c-negro) 55%, transparent 98%);
+  mask-image: linear-gradient(to bottom, var(--c-negro) 55%, transparent 98%);
+  filter: brightness(0.8) saturate(0.85) contrast(1.05);
+}
+.carta-plato-foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  -webkit-mask-image: linear-gradient(to bottom, var(--c-negro) 55%, transparent 98%);
+  mask-image: linear-gradient(to bottom, var(--c-negro) 55%, transparent 98%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c-vino) 55%, transparent), color-mix(in srgb, var(--c-obsidiana) 70%, transparent));
+}
+.carta-plato-foto { position: relative; }
+.carta-plato::before {
+  content: ""; position: absolute; inset: -10px -10px 30% -10px; z-index: 1; pointer-events: none;
+  border: 1px solid var(--gold-soft); border-bottom: 0; border-radius: var(--arch);
+  -webkit-mask-image: linear-gradient(to bottom, var(--c-negro) 40%, transparent);
+  mask-image: linear-gradient(to bottom, var(--c-negro) 40%, transparent);
+}
+.carta-plato-1 { justify-self: end; transform: translateY(28px); }
+.carta-plato-2 { justify-self: start; transform: translateY(-28px); }
 /* Teléfono y tableta: primero el libro, debajo los dos platos lado a lado */
 @media (max-width: 900px) {
   .carta-escena { grid-template-columns: 1fr 1fr; gap: 14px; }
   .carta-escena > .libro-zona { grid-column: 1 / -1; order: -1; }
-  .carta-plato { width: 100%; max-width: 220px; }
+  .carta-plato { width: 100%; max-width: 200px; }
+  .carta-plato-1, .carta-plato-2 { transform: none; justify-self: center; }
 }
 
 /* Aurora: luz vino y dorado sobre noche (sin azul ni verde: paleta del sitio) */
