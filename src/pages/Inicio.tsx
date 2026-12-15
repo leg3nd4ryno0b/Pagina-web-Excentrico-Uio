@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Cabecera from "@/components/Cabecera";
 import PieDePagina from "@/components/PieDePagina";
+import IndiceLateral from "@/components/IndiceLateral";
 import Portada from "@/components/secciones/Portada";
 import Visita from "@/components/secciones/Visita";
 import Horarios from "@/components/secciones/Horarios";
@@ -32,6 +33,7 @@ export default function Inicio() {
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Cabecera />
+      <IndiceLateral />
       <main id="contenido">
         <Portada />
         {/* Después del arco, primero la historia; luego cómo llegar y los horarios */}
