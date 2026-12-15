@@ -45,6 +45,12 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-15 · Estilo "hotel de lujo" (rama `redesign/lujo`)
+- **Qué:** capa nueva `src/styles/lujo.css`, cargada al final de `src/index.css`. Dirección editorial y silenciosa (Aman, Four Seasons): más aire, títulos grandes en Bodoni de peso 400, etiquetas y menú en mayúsculas pequeñas espaciadas, filetes dorados tenues en lugar de grises, botones rectos con texto espaciado y sin flecha (el principal sigue en vino, decisión de la clienta), las fotos con un mismo tono (noche y vino) y un viñeteado suave, selección de texto y barra de desplazamiento en dorado, y apariciones al bajar más lentas (0,9–1,2 s, 90 ms entre elementos). Sin telón de entrada.
+- **Textos más cortos:** bienvenida ("Cocina de fusión ecuatoriana, mixología amazónica y música en vivo…"), la carta ("Siete entradas, ocho platos fuertes y tres postres…") y la reserva ("Elige el día y la hora: el mensaje se abre listo en WhatsApp…").
+- **Cómo deshacerlo:** quitar la línea `@import "./styles/lujo.css"` de `src/index.css` (o no unir la rama). Solo usa colores de `tokens.css`; no cambia lógica, datos, imágenes ni animaciones (solo sus tiempos).
+- **Verificación:** `tsc` sin errores; Playwright en 375, 768 y 1440 px sin imágenes rotas ni 404; en el celular los botones con mayúsculas espaciadas caben sin cortarse; fluidez igual a `main` medida en las mismas condiciones.
+
 ### 2026-12-13 · Rediseño visual (rama `redesign/visual`)
 - **Qué:** rediseño visual y de UX sin cambiar lógica, rutas ni datos, con las skills design-taste-frontend, frontend-design, las de Emil Kowalski, playwright-cli y web-design-guidelines. Detalle en `design-inventory.md`, `docs/redesign/plan.md` y `docs/redesign/resultado.md`.
 - **Colores:** todos centralizados en `src/styles/tokens.css`; ningún color nuevo (las transparencias son `color-mix()` sobre los tokens).
