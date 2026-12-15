@@ -62,7 +62,10 @@ html.encaje #reservar .section-title { font-size: clamp(36px, min(3.4vw, 7svh), 
 html.encaje main > section:not(.mix-cine):not(.llegar-cine) {
   padding: calc(var(--header-h) + clamp(28px, 7svh, 88px)) 0 clamp(28px, 7svh, 88px);
 }
-.galeria { gap: 24px 18px; height: clamp(320px, 52svh, 560px); }
+/* Altura fija de la galería solo en computadora; en el teléfono la galería crece con sus fotos (sitio.css) */
+@media (min-width: 861px) {
+  .galeria { gap: 24px 18px; height: clamp(320px, 52svh, 560px); }
+}
 /* Noches en vivo: título en una línea en computadora para que el botón quede en la misma pantalla */
 html.encaje .galeria-eventos .section-title { font-size: clamp(38px, min(4.2vw, 7.5svh), 64px); }
 
@@ -94,6 +97,8 @@ html.encaje .galeria-eventos .section-title { font-size: clamp(38px, min(4.2vw, 
   html.encaje .lead { font-size: 16px; line-height: 1.7; }
   body { font-size: 16px; }
   html.encaje main > section:not(.mix-cine):not(.llegar-cine) { padding: calc(var(--header-h) + 24px) 0 32px; }
+  /* Galería: foto y pie pegados arriba en cada celda, así los pies de una misma fila quedan alineados */
+  .galeria-marco { grid-template-rows: auto auto; align-content: start; }
   /* En pantallas angostas las mayúsculas espaciadas se aprietan un poco para que nada se corte */
   .btn { letter-spacing: 0.14em; padding: 0 20px; }
   .btn-sm { letter-spacing: 0.12em; }
