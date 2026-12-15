@@ -21,8 +21,19 @@ const QUIETUD_MINIMA = 150; // ms que la página se queda quieta tras llegar, co
 const TECLAS_BAJAR = ["ArrowDown", "PageDown", " ", "Spacebar"];
 const TECLAS_SUBIR = ["ArrowUp", "PageUp"];
 
-// Responde al instante y frena al llegar (sin rebote): se siente fluido y no "pesado" al arrancar.
-const suave = (t: number) => 1 - Math.pow(1 - t, 3);
+// Arranca suave y frena suave (ease-in-out): el paso entre secciones se siente amable y no un salto brusco.
+const suave = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - 8 * (1 - t) ** 4);
+
+// Profundidad: la sección que se va se aleja (más chica y más oscura) y la que llega sube desde atrás.
+// Las clases las anima sitio.css/lujo.css (.sereno-sale, .sereno-entra) con la misma duración del desplazamiento.
+// La sección que ocupa el centro de la pantalla cuando la página está en y (la portada cuenta como una).
+const seccionEn = (y: number) => {
+  const centro = y + window.innerHeight / 2;
+  return Array.from(document.querySelectorAll<HTMLElement>("#inicio, main > section")).find((s) => {
+    const arriba = s.getBoundingClientRect().top + window.scrollY;
+    return arriba <= centro && centro < arriba + s.offsetHeight;
+  });
+};
 
 export function useDesplazamientoSereno() {
   useEffect(() => {
@@ -54,11 +65,26 @@ export function useDesplazamientoSereno() {
 
     const ir = (destino: number, alTerminar?: () => void) => {
       cancelAnimationFrame(cuadro);
+      // Si un movimiento anterior se interrumpió (cambio de dirección), sus secciones vuelven a su estado
+      document.querySelectorAll(".sereno-sale, .sereno-entra").forEach((el) => el.classList.remove("sereno-sale", "sereno-entra"));
       const inicio = window.scrollY;
       const distancia = destino - inicio;
       if (Math.abs(distancia) < 2) return;
-      const duracion = Math.min(650, Math.max(420, 360 + Math.abs(distancia) * 0.15));
+      const duracion = Math.min(950, Math.max(800, 700 + Math.abs(distancia) * 0.12));
       direccionActual = distancia > 0 ? 1 : -1;
+      // Profundidad (solo entre dos secciones distintas)
+      const sale = seccionEn(inicio);
+      const entra = seccionEn(destino);
+      const conProfundidad = !!sale && !!entra && sale !== entra;
+      html.style.setProperty("--sereno-dur", duracion + "ms");
+      html.style.setProperty("--sereno-dir", String(direccionActual));
+      if (conProfundidad) {
+        entra!.classList.add("sereno-prepara");
+        void entra!.offsetWidth; // aplica el estado inicial antes de animar
+        entra!.classList.remove("sereno-prepara");
+        entra!.classList.add("sereno-entra");
+        sale!.classList.add("sereno-sale");
+      }
       const t0 = performance.now();
       animando = true;
       const paso = (ahora: number) => {
@@ -71,6 +97,12 @@ export function useDesplazamientoSereno() {
           bloqueado = true;
           finUltimo = performance.now();
           acumulado = 0;
+          if (conProfundidad) {
+            entra!.classList.remove("sereno-entra");
+            sale!.classList.add("sereno-reinicia"); // vuelve a su estado sin animación (ya está fuera de pantalla)
+            sale!.classList.remove("sereno-sale");
+            requestAnimationFrame(() => sale!.classList.remove("sereno-reinicia"));
+          }
           alTerminar?.();
         }
       };
