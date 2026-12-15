@@ -13,9 +13,11 @@ import Reserva from "@/components/secciones/Reserva";
 import Cierre from "@/components/secciones/Cierre";
 import { restaurante } from "@/data/restaurante";
 import { useMovimientoPagina } from "@/lib/movimiento";
+import { useRuedaEncaje } from "@/lib/ruedaEncaje";
 
 export default function Inicio() {
   useMovimientoPagina();
+  useRuedaEncaje();
   // El desplazamiento "sereno" (src/lib/desplazamientoSereno.ts) está desactivado: se sentía lento.
   // Se usa el encaje nativo del navegador (html.encaje en sitio.css), igual en computadora y teléfono.
   useEffect(() => {
