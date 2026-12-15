@@ -41,7 +41,7 @@ body { font-size: 17px; line-height: 1.7; }
 
 /* Títulos largos: un tamaño menor para que no ocupen media pantalla */
 html.encaje .nosotros-grid .section-title,
-html.encaje #reservar .section-title { font-size: clamp(38px, min(4.4vw, 8svh), 68px); }
+html.encaje #reservar .section-title { font-size: clamp(36px, min(3.4vw, 7svh), 52px); }
 
 /* ---------- Botones: la misma forma, más refinada (el principal sigue en vino) ---------- */
 .btn {
@@ -62,7 +62,9 @@ html.encaje #reservar .section-title { font-size: clamp(38px, min(4.4vw, 8svh), 
 html.encaje main > section:not(.mix-cine):not(.llegar-cine) {
   padding: calc(var(--header-h) + clamp(28px, 7svh, 88px)) 0 clamp(28px, 7svh, 88px);
 }
-.galeria { gap: 28px 18px; }
+.galeria { gap: 24px 18px; height: clamp(320px, 52svh, 560px); }
+/* Noches en vivo: título en una línea en computadora para que el botón quede en la misma pantalla */
+html.encaje .galeria-eventos .section-title { font-size: clamp(38px, min(4.2vw, 7.5svh), 64px); }
 
 /* ---------- Fotos: un mismo tono (noche y vino) y un viñeteado suave ---------- */
 .photo { position: relative; }
