@@ -13,12 +13,13 @@ import Reserva from "@/components/secciones/Reserva";
 import Cierre from "@/components/secciones/Cierre";
 import { restaurante } from "@/data/restaurante";
 import { useMovimientoPagina } from "@/lib/movimiento";
-import { useRuedaEncaje } from "@/lib/ruedaEncaje";
+import { useDesplazamientoSereno } from "@/lib/desplazamientoSereno";
 
 export default function Inicio() {
   useMovimientoPagina();
-  useRuedaEncaje();
-  // El desplazamiento "sereno" (src/lib/desplazamientoSereno.ts) está desactivado: se sentía lento.
+  useDesplazamientoSereno();
+  // Desplazamiento "sereno" en computadora: cada gesto de rueda o trackpad lleva a la sección siguiente
+  // (reactivado y más rápido el 2026-12-15; en pantallas táctiles sigue el encaje nativo).
   // Se usa el encaje nativo del navegador (html.encaje en sitio.css), igual en computadora y teléfono.
   useEffect(() => {
     document.title = "Excéntrico UIO · Rooftop, restaurante y piano bar en La Pradera, Quito";

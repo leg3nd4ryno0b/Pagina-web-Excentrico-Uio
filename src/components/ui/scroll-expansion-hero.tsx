@@ -210,14 +210,15 @@ export default function ScrollExpandMedia({
     const poner = () => {
       if (puestas) return;
       puestas = true;
-      window.addEventListener("wheel", onWheel, { passive: false });
+      // En captura: corren antes que el desplazamiento sereno, que respeta los gestos que la portada ya manejó
+      window.addEventListener("wheel", onWheel, { passive: false, capture: true });
       window.addEventListener("touchstart", onTouchStart, { passive: false });
       window.addEventListener("touchmove", onTouchMove, { passive: false });
     };
     const quitar = () => {
       if (!puestas) return;
       puestas = false;
-      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
     };

@@ -2,7 +2,8 @@ import { useEffect } from "react";
 
 // Desplazamiento "sereno" del inicio en computadora (mouse o trackpad):
 // - Cada gesto de rueda lleva a la siguiente parada (cada sección y el texto de la portada)
-//   con un movimiento ágil (0,55 a 0,85 s según la distancia) que responde al instante y frena al llegar.
+//   con un movimiento ágil (0,42 a 0,65 s según la distancia) que responde al instante y frena al llegar.
+//   (Reactivado el 2026-12-15 y más rápido: con el encaje nativo, un gesto corto de rueda o trackpad no pasaba de sección.)
 // - Al llegar, la página se queda quieta: el mismo gesto (la inercia del trackpad o varias vueltas seguidas)
 //   no la hace seguir. Hay que hacer un gesto nuevo (una pausa de la rueda) para avanzar otra vez.
 // - Las flechas, Av Pág / Re Pág, el espacio y los enlaces internos (#reservar...) usan el mismo movimiento.
@@ -39,6 +40,7 @@ export function useDesplazamientoSereno() {
     let finUltimo = 0;
     let ultimoEvento = 0;
     let acumulado = 0;
+    let deltaAnterior = 0;
 
     const paradas = () => {
       const max = html.scrollHeight - window.innerHeight;
@@ -55,7 +57,7 @@ export function useDesplazamientoSereno() {
       const inicio = window.scrollY;
       const distancia = destino - inicio;
       if (Math.abs(distancia) < 2) return;
-      const duracion = Math.min(850, Math.max(550, 450 + Math.abs(distancia) * 0.25));
+      const duracion = Math.min(650, Math.max(420, 360 + Math.abs(distancia) * 0.15));
       direccionActual = distancia > 0 ? 1 : -1;
       const t0 = performance.now();
       animando = true;
@@ -99,6 +101,11 @@ export function useDesplazamientoSereno() {
       const ahora = performance.now();
       const pausa = ahora - ultimoEvento;
       ultimoEvento = ahora;
+      // Gesto nuevo aunque la inercia del trackpad siga llegando: la inercia solo decrece; un deslizamiento nuevo
+      // trae de golpe un salto más grande. Así no hay que esperar a que la inercia termine para volver a moverse.
+      const magnitud = Math.abs(e.deltaY);
+      const saltoNuevo = magnitud > 20 && magnitud > deltaAnterior * 1.8;
+      deltaAnterior = magnitud;
       // La portada todavía se está abriendo: ella maneja la rueda. Ese gesto cuenta como "ya usado",
       // así que cuando la portada termine de abrirse, la página no sigue bajando sin una pausa.
       if (e.defaultPrevented) {
@@ -115,7 +122,7 @@ export function useDesplazamientoSereno() {
       }
       // Tras llegar, solo un gesto nuevo (después de una pausa) puede volver a mover la página.
       if (bloqueado) {
-        if (pausa < PAUSA_NUEVO_GESTO || ahora - finUltimo < QUIETUD_MINIMA) return;
+        if ((pausa < PAUSA_NUEVO_GESTO && !saltoNuevo) || ahora - finUltimo < QUIETUD_MINIMA) return;
         bloqueado = false;
         acumulado = 0;
       }

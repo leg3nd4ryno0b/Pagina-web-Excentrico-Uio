@@ -151,18 +151,19 @@ export function useVideoDesplazamiento(
     const poner = () => {
       if (puestas) return;
       puestas = true;
-      window.addEventListener("wheel", rueda, { passive: false });
+      // En captura: corren antes que el desplazamiento sereno (que respeta los gestos ya usados por el video)
+      window.addEventListener("wheel", rueda, { passive: false, capture: true });
       window.addEventListener("touchstart", inicio, { passive: true });
       window.addEventListener("touchmove", mover, { passive: false });
-      window.addEventListener("keydown", tecla);
+      window.addEventListener("keydown", tecla, { capture: true });
     };
     const quitar = () => {
       if (!puestas) return;
       puestas = false;
-      window.removeEventListener("wheel", rueda);
+      window.removeEventListener("wheel", rueda, { capture: true });
       window.removeEventListener("touchstart", inicio);
       window.removeEventListener("touchmove", mover);
-      window.removeEventListener("keydown", tecla);
+      window.removeEventListener("keydown", tecla, { capture: true });
     };
     const el = seccion.current;
     const io = el ? new IntersectionObserver(([e]) => (e.isIntersecting ? poner() : quitar())) : null;
