@@ -12,7 +12,7 @@ export default function CartaAdelanto() {
       <div className="wrap carta-minima">
         <div className="carta-cabeza">
           <h2 className="section-title">La carta</h2>
-          <p className="lead">Cocina de fusión con productos ecuatorianos: siete entradas, ocho platos fuertes y tres postres.</p>
+          <p className="lead">Siete entradas, ocho platos fuertes y tres postres de cocina de fusión ecuatoriana.</p>
         </div>
         <div className="carta-escena">
           <div className="carta-plato carta-plato-1">

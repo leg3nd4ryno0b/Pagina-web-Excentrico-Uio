@@ -105,8 +105,7 @@ export default function Reserva() {
         <div className="reserva-cabeza">
           <h2 className="section-title">Reserva tu mesa por WhatsApp</h2>
           <p className="lead reserva-lead">
-            Llena tus datos y se abrirá WhatsApp con el mensaje listo para enviar al {restaurante.contacto.telefono}.
-            ¿Celebras algo? Márcalo y el equipo lo tendrá en cuenta.
+            Elige el día y la hora: el mensaje se abre listo en WhatsApp para el {restaurante.contacto.telefono}.
           </p>
         </div>
         {enviado && (

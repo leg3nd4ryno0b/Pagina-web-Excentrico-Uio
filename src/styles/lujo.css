@@ -1,0 +1,103 @@
+/* Excéntrico UIO · capa "hotel de lujo" (rama redesign/lujo, 2026-12-15).
+   Dirección: editorial y silenciosa, como Aman o Four Seasons. Mucho aire, títulos grandes y finos, etiquetas
+   pequeñas en mayúsculas espaciadas, filetes dorados muy finos, fotos con un mismo tono y movimiento calmado.
+   Todo va en este archivo (se carga al final): si no convence, se quita la línea de index.css y vuelve lo anterior.
+   Solo colores de tokens.css; Bodoni Moda en todo; el botón principal sigue en vino (decisión de la clienta). */
+
+:root {
+  --gutter: clamp(24px, 6vw, 96px);
+  --wrap: 1120px;
+  /* Filetes: dorado muy tenue en lugar de marfil translúcido */
+  --line: color-mix(in srgb, var(--c-oro) 18%, transparent);
+  --gold-soft: color-mix(in srgb, var(--c-oro) 30%, transparent);
+  --ease-lujo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Detalles de casa ---------- */
+::selection { background: color-mix(in srgb, var(--c-oro) 35%, transparent); color: var(--c-marfil); }
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c-oro) 45%, transparent) var(--c-obsidiana); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--c-obsidiana); }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--c-oro) 40%, transparent); border-radius: 8px; }
+
+/* ---------- Tipografía editorial ---------- */
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+.section-title,
+html.encaje .section-title { font-size: clamp(42px, min(6vw, 9.5svh), 96px); }
+.lead,
+html.encaje .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.75; max-width: 42ch; }
+body { font-size: 17px; line-height: 1.7; }
+
+/* Etiquetas pequeñas en mayúsculas espaciadas: la firma de las casas de lujo, usada con mesura */
+.eyebrow,
+.visit-list dt, .visit-label,
+.galeria-etiqueta,
+.libro-atajos-titulo,
+.portada-acciones .eyebrow {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.nav-links a { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+.nav-links .nav-reservar { letter-spacing: 0.2em; }
+
+/* Títulos largos: un tamaño menor para que no ocupen media pantalla */
+html.encaje .nosotros-grid .section-title,
+html.encaje #reservar .section-title { font-size: clamp(38px, min(4.4vw, 8svh), 68px); }
+
+/* ---------- Botones: la misma forma, más refinada (el principal sigue en vino) ---------- */
+.btn {
+  border-radius: 0; min-height: 54px; padding: 0 36px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background-size 0.45s var(--ease-out);
+}
+.btn-sm { min-height: 46px; padding: 0 24px; font-size: 12px; }
+.btn-primary { border-color: color-mix(in srgb, var(--c-oro) 40%, transparent); box-shadow: none; }
+.btn-primary::after { content: none; }
+.btn-primary:hover { box-shadow: none; border-color: var(--gold); }
+.btn-ghost { border-color: color-mix(in srgb, var(--c-oro) 60%, transparent); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+
+/* ---------- Aire: secciones con más margen y menos elementos por pantalla ---------- */
+/* Mixología y Cómo llegar ocupan la pantalla entera: quedan fuera */
+html.encaje main > section:not(.mix-cine):not(.llegar-cine) {
+  padding: calc(var(--header-h) + clamp(28px, 7svh, 88px)) 0 clamp(28px, 7svh, 88px);
+}
+.galeria { gap: 28px 18px; }
+
+/* ---------- Fotos: un mismo tono (noche y vino) y un viñeteado suave ---------- */
+.photo { position: relative; }
+.photo img, .galeria-foto img { filter: brightness(0.9) saturate(0.85) contrast(1.04); }
+.photo::after, .galeria-foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--c-obsidiana) 45%, transparent) 100%);
+}
+.galeria-foto { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .photo:hover img, .galeria-marco:hover .galeria-foto img { filter: brightness(0.98) saturate(0.92) contrast(1.04); }
+}
+
+/* ---------- Movimiento más calmado (las mismas animaciones, con tiempos de hotel) ---------- */
+.revelar {
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-lujo), transform 1s var(--ease-lujo);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.photo.revelar { transition: opacity 1.1s var(--ease-lujo), clip-path 1.2s var(--ease-lujo); transition-delay: calc(var(--i, 0) * 90ms); }
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 860px) {
+  .section-title,
+  html.encaje .section-title { font-size: clamp(36px, 10vw, 48px); }
+  .lead,
+  html.encaje .lead { font-size: 16px; line-height: 1.7; }
+  body { font-size: 16px; }
+  html.encaje main > section:not(.mix-cine):not(.llegar-cine) { padding: calc(var(--header-h) + 24px) 0 32px; }
+  /* En pantallas angostas las mayúsculas espaciadas se aprietan un poco para que nada se corte */
+  .btn { letter-spacing: 0.14em; padding: 0 20px; }
+  .btn-sm { letter-spacing: 0.12em; }
+  .eyebrow, .portada-acciones .eyebrow, .galeria-etiqueta, .libro-atajos-titulo { letter-spacing: 0.18em; }
+  html.encaje .nosotros-grid .section-title, html.encaje #reservar .section-title { font-size: clamp(30px, 8.6vw, 38px); }
+  /* Cómo llegar: los dos botones uno debajo del otro, a todo el ancho */
+  .llegar-cine-texto .visit-actions, html.encaje .visit-actions { flex-direction: column; }
+  .llegar-cine-texto .visit-actions .btn, html.encaje .visit-actions .btn { flex: none; width: 100%; font-size: 12px; letter-spacing: 0.14em; }
+}

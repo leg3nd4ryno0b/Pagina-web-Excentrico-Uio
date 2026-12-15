@@ -34,8 +34,7 @@ export default function Portada() {
             Rooftop, restaurante y piano bar sobre La Pradera
           </p>
           <p className="hero-fact">
-            Cocina de fusión con productos 100&nbsp;% ecuatorianos, mixología amazónica y shows en vivo, en la Av.
-            República y Martín Carrión, Quito.
+            Cocina de fusión ecuatoriana, mixología amazónica y música en vivo, en la Av. República y Martín Carrión.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-ghost" to="/carta">Ver la carta</Link>
