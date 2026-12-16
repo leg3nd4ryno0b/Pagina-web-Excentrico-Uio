@@ -1,0 +1,335 @@
+/* Excéntrico UIO · adaptación a todas las pantallas (2026-12-15).
+   Se carga después de lujo.css y solo ajusta tamaños, márgenes y columnas: ni textos, ni fotos, ni colores nuevos.
+   Orden: todas · monitor grande · laptop baja · ventana mediana · teléfono y tableta · teléfono chico · teléfono acostado.
+   Para desactivarla, quita su línea de src/index.css. */
+
+/* ---------- Todas ---------- */
+/* Nada ensancha la página: antes de aparecer, la palabra del cierre (más espaciada) medía más que la pantalla
+   y en el teléfono empujaba la barra de arriba y cortaba "Secciones" */
+main { overflow-x: clip; }
+.portada-frase, .closing p, .galeria-lema, .carta-cabeza .lead { text-wrap: balance; }
+/* La palabra del cierre mide siempre lo que el contenido (antes se salía por la derecha desde 1400 px y en 320 px).
+   7,9 = ancho de "EXCÉNTRICO" en em, con su espaciado */
+.closing-word { font-size: min(calc((100vw - 2 * var(--gutter)) / 7.9), calc(var(--wrap) / 7.9), 24svh); }
+.booking-form .field { min-width: 0; }
+.booking-form .field input:not([type="checkbox"]), .booking-form .field select { min-width: 0; width: 100%; }
+
+/* ---------- Monitor grande: el contenido crece con la pantalla ---------- */
+@media (min-width: 1900px) and (min-height: 900px) {
+  :root { --wrap: min(62vw, 125svh, 1640px); }
+  .lead, html.encaje .lead { font-size: clamp(19px, 1vw, 25px); }
+  html.encaje .nosotros-grid .section-title,
+  html.encaje #reservar .section-title { font-size: clamp(50px, 2.75vw, 72px); }
+  html.encaje .galeria-eventos .section-title { font-size: clamp(60px, 3.2vw, 84px); }
+  .nosotros-nombre { font-size: clamp(20px, 1.05vw, 27px); }
+  .nosotros-rol { font-size: clamp(16px, 0.85vw, 21px); }
+  .horarios-grid { max-width: min(52vw, 1340px); }
+  .horarios-palabra { font-size: clamp(108px, 5.6vw, 144px); }
+  .horarios-dia, .horarios-hora { font-size: clamp(21px, 1.1vw, 28px); }
+  .carta-plato { width: min(100%, 13vw); }
+  html.encaje #carta .libro-escena { --pw: clamp(300px, 27svh, 360px); }
+  .mix-cine-texto { width: min(700px, 100%); }
+  .mix-cine-texto h2, .llegar-cine-texto h2 { font-size: clamp(50px, 2.75vw, 72px); }
+  .mix-cine-lead, .visit-value { font-size: clamp(17px, 0.9vw, 22px); }
+  .mix-cine-nombre { font-size: clamp(21px, 1.1vw, 27px); }
+  .mix-cine-desc { font-size: clamp(15px, 0.8vw, 19px); }
+  .llegar-cine-texto { width: min(860px, 100%); }
+  .llegar-cine-arco { height: min(76svh, 1000px); }
+  .llegar-cine-escena::before { width: calc(min(76svh, 1000px) * 0.6 + 24px); height: calc(min(76svh, 1000px) + 24px); }
+}
+
+/* ---------- Computadora: que cada sección quepa en una pantalla ---------- */
+@media (min-width: 861px) and (max-width: 1899px), (min-width: 861px) and (max-height: 899px) {
+  .llegar-cine-texto { width: min(680px, 100%); }
+  .mix-cine-texto { width: min(560px, 100%); }
+  .llegar-cine-texto h2 { font-size: clamp(30px, min(3.6vw, 7svh), 52px); }
+  .mix-cine-texto h2 { font-size: clamp(28px, min(3.4vw, 6.6svh), 46px); }
+}
+@media (min-width: 861px) {
+  /* Eventos: la galería ocupa el alto que queda libre, así las fotos chicas no se aplastan en laptops */
+  html.encaje .galeria { height: clamp(300px, calc(100svh - 2 * clamp(28px, 7svh, 88px) - 240px), max(560px, 58svh)); margin-top: clamp(14px, 2.6svh, 32px); }
+  /* Cómo llegar: columna más ancha, para que los datos entren en una línea y los dos botones queden juntos */
+  .llegar-cine-texto .btn { padding: 0 22px; letter-spacing: 0.16em; }
+  .llegar-cine-lista { margin-top: clamp(12px, 3svh, 24px); }
+  .llegar-cine-texto .visit-actions { margin-top: clamp(14px, 3.4svh, 26px); gap: 12px; }
+  /* Mixología: columna más ancha y título según el alto */
+  .mix-cine-lead { margin: clamp(10px, 2.2svh, 16px) 0 clamp(14px, 3.4svh, 28px); }
+  .mix-cine-flechas { margin-top: clamp(12px, 2.6svh, 22px); }
+  /* Horarios: la palabra vertical y las filas siguen el alto de la pantalla */
+  html.encaje .horarios-palabra { font-size: clamp(44px, min(7.6vw, 14.5svh), 144px); }
+  html.encaje .horarios-lista li { padding: clamp(5px, 1.7svh, 22px) 4px; line-height: 1.5; }
+}
+@media (min-width: 861px) and (max-height: 760px) {
+  html.encaje main > section:not(.mix-cine):not(.llegar-cine) { padding: calc(var(--header-h) + clamp(12px, 4svh, 30px)) 0 clamp(12px, 4svh, 30px); }
+  html.encaje .galeria { height: clamp(300px, calc(100svh - 270px), 560px); }
+  html.encaje #carta .libro-escena { --pw: clamp(104px, min(24vw, 24svh), 300px); }
+  .libro-atajos { margin-top: 8px; gap: 8px; }
+  .mix-cine-menu button { padding: 9px 0 8px; }
+}
+/* Muy baja: se guarda el espacio de la descripción que solo sale al pasar el mouse */
+@media (min-width: 861px) and (max-height: 660px) {
+  .galeria-item:not(.galeria-grande) .galeria-texto { display: none; }
+  .mix-cine-texto h2 { max-width: none; }
+}
+
+/* ---------- Ventana mediana y tableta acostada: el menú entra completo ---------- */
+@media (min-width: 861px) and (max-width: 1060px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 11.5px; letter-spacing: 0.05em; }
+  .nav-links .nav-reservar { padding: 0 14px; letter-spacing: 0.1em; }
+  .site-header .wrap { gap: 16px; }
+  .brand-word { font-size: 19px; }
+  .brand-sub { font-size: 12px; }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .llegar-cine-texto .visit-actions .btn { padding: 0 16px; letter-spacing: 0.08em; }
+  .llegar-cine-texto { padding-right: var(--gutter); padding-left: 12px; }
+}
+
+/* ---------- Teléfono y tableta de pie ---------- */
+@media (max-width: 860px) {
+  /* Nombre del cóctel: velo oscuro detrás, porque quedaba dorado sobre el vaso dorado */
+  .mix-cine-texto::before {
+    content: ""; position: absolute; inset: -90px 0 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--c-obsidiana) 94%, transparent) 45%, transparent);
+  }
+  .closing .hero-actions, .portada-texto .hero-actions { max-width: 480px; margin-inline: auto; }
+  /* Menú abierto: letra legible y todas las opciones al alcance */
+  .nav-links { overflow-y: auto; overscroll-behavior: contain; }
+  .nav-links a, .nav-links .nav-reservar { font-size: 17px; letter-spacing: 0.14em; }
+}
+@media (max-width: 860px) and (min-height: 501px) {
+  /* Nada queda tapado por la barra de abajo */
+  html.encaje main > section:not(.mix-cine):not(.llegar-cine) {
+    padding: calc(var(--header-h) + clamp(10px, 2svh, 24px)) 0 calc(56px + clamp(10px, 2svh, 24px) + env(safe-area-inset-bottom));
+  }
+  html.encaje .portada-texto { padding-bottom: calc(56px + 20px + env(safe-area-inset-bottom)); }
+  /* La carta: los platos terminan encima de la barra de abajo (Reservar · Carta · Llegar · Llamar) */
+  html.encaje main > section#carta { padding-bottom: calc(56px + 12px + env(safe-area-inset-bottom)); }
+  html.encaje #carta .libro-escena { --pw: clamp(96px, min(43vw, 17svh), 220px); }
+  html.encaje #carta .carta-plato { max-width: clamp(64px, 13.5svh, 170px); }
+  html.encaje #carta .carta-minima { gap: clamp(8px, 1.7svh, 24px); }
+  html.encaje #carta .libro-zona { gap: clamp(8px, 1.6svh, 22px); }
+  .libro-atajos { margin-top: clamp(0px, 1svh, 18px); gap: 10px; }
+
+  /* Eventos y Quiénes somos: las fotos se reparten el alto libre y la sección cabe en una pantalla.
+     En teléfonos bajos hay un mínimo para que las fotos se entiendan: ahí la sección crece y se recorre. */
+  html.encaje main > section#shows,
+  html.encaje main > section#nosotros {
+    align-items: stretch;
+    padding: calc(var(--header-h) + clamp(12px, 2.4svh, 32px)) 0 calc(56px + clamp(12px, 2svh, 28px) + env(safe-area-inset-bottom));
+  }
+  html.encaje #shows > .wrap { display: flex; flex-direction: column; }
+  html.encaje .galeria-eventos .section-title { font-size: clamp(22px, 6.7vw, 48px); }
+  html.encaje .galeria {
+    flex: 1 1 auto; height: auto; min-height: 500px; margin-top: 14px;
+    grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px 10px;
+  }
+  html.encaje .galeria-marco { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; gap: 7px; }
+  html.encaje .galeria .galeria-foto { aspect-ratio: auto; position: relative; }
+  html.encaje .galeria-foto img { position: absolute; inset: 0; }
+  .galeria-etiqueta { font-size: 11px; line-height: 1.4; }
+  html.encaje .galeria-acciones { margin-top: 14px; gap: 8px 12px; }
+  .galeria-acciones .btn { flex: none; }
+  .galeria-acciones .link-draw { font-size: 14px; }
+
+  html.encaje .nosotros-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 2.4svh, 32px); align-items: stretch; }
+  html.encaje .nosotros-grid .section-title { font-size: clamp(23px, 7.6vw, 48px); }
+  html.encaje .nosotros-texto { max-width: 60ch; margin-top: 10px; font-size: clamp(15px, 2.2vw, 19px); line-height: 1.5; }
+  html.encaje .nosotros-equipo { margin-top: 12px; }
+  html.encaje .nosotros-equipo li { grid-template-columns: 1fr 1.15fr; gap: 12px; align-items: baseline; padding: clamp(5px, 0.9svh, 12px) 0; line-height: 1.3; }
+  html.encaje .nosotros-nombre { font-size: clamp(16px, 2.6vw, 20px); }
+  html.encaje .nosotros-rol { font-size: clamp(14px, 2.1vw, 17px); }
+  html.encaje .nosotros-muro { grid-template-columns: 1fr 1fr; gap: 10px; min-height: 210px; }
+  html.encaje .nosotros-rincones { gap: 10px; min-height: 0; }
+  html.encaje .nosotros-foto, html.encaje .nosotros-rincon { aspect-ratio: auto; height: auto; min-height: 0; }
+  html.encaje .nosotros-foto { border-radius: 999px 999px 4px 4px; }
+  html.encaje .nosotros-foto img, html.encaje .nosotros-rincon img { position: absolute; inset: 0; }
+
+  html.encaje .horarios-lista li { padding: clamp(5px, 1.7svh, 22px) 4px; }
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 480px) {
+  .btn { letter-spacing: 0.12em; padding: 0 16px; }
+  .btn-sm { letter-spacing: 0.08em; padding: 0 14px; }
+  /* !important: la regla base de la frase está en index.css, fuera de las capas */
+  .portada-frase { font-size: clamp(25px, 8.4vw, 36px) !important; }
+  .galeria-acciones .btn { padding: 0 11px; font-size: 11px; letter-spacing: 0.04em; }
+  html.encaje .galeria-acciones { gap: 6px 8px; }
+  .galeria-acciones .link-draw { font-size: 12.5px; }
+  html.encaje .booking-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  html.encaje .booking-form .field select, html.encaje .booking-form .field input[type="date"] { padding: 8px 6px; }
+  /* Cómo llegar: un botón debajo del otro ("Llamar al local" se cortaba) */
+  .llegar-cine-texto .visit-actions, html.encaje .visit-actions { flex-direction: column; }
+  .llegar-cine-texto .visit-actions .btn, html.encaje .visit-actions .btn,
+  html.encaje .visit-actions .btn:first-child { flex: none; width: 100%; min-height: 46px; font-size: 12px; letter-spacing: 0.14em; }
+}
+/* Teléfonos bajos: el título de la reserva en una línea, para que el botón quede a la vista */
+@media (max-width: 480px) and (max-height: 700px) {
+  html.encaje #reservar .section-title { font-size: 6vw; }
+}
+/* Teléfonos angostos: la marca y "Secciones" caben en la barra */
+@media (max-width: 430px) {
+  .site-header .wrap { gap: 12px; }
+  .brand { gap: 9px; }
+  .brand-word { font-size: 19px; letter-spacing: 0.18em; margin-right: -0.18em; }
+  .brand-sub { font-size: 12px; }
+  .menu-toggle { flex: none; padding: 0 11px; }
+  /* Portada: !important porque el tamaño viene de una clase de Tailwind */
+  #inicio h1 > :first-child { font-size: 10.6vw !important; }
+  #inicio .eyebrow { letter-spacing: 0.14em; font-size: clamp(11px, 3vw, 12px); }
+}
+@media (max-width: 359px) {
+  :root { --gutter: 18px; }
+  .site-header .wrap { gap: 10px; }
+  .brand { gap: 8px; }
+  .brand-logo { height: 28px; }
+  .brand-word { font-size: 17px; letter-spacing: 0.16em; margin-right: -0.16em; }
+  .brand-sub { font-size: 11px; letter-spacing: 0.1em; margin-right: -0.1em; }
+  .menu-toggle { padding: 0 10px; font-size: 13px; }
+  .action-bar a { font-size: 14px; }
+  html.encaje .booking-form { padding: 12px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .libro-atajos-lista { gap: 8px; }
+  .libro-atajos-lista a { padding: 0 13px; }
+  .menu-barra .brand-word { font-size: 15px; }
+  .menu-barra .brand-sub { font-size: 11px; }
+  .menu-mesa { padding: 4px 9px; white-space: nowrap; }
+  .menu-mesa + .menu-volver { width: 40px; }
+  .menu-bebida.doble { grid-template-columns: minmax(0, 1fr) 54px 62px; }
+  .menu-columnas span { width: 62px; }
+  .menu-columnas span:first-child { width: 54px; }
+  .menu-bebida.doble .menu-precio { font-size: 13px; letter-spacing: 0; }
+  .menu-seccion-cabeza { gap: 8px; }
+  .menu-seccion h2 { font-size: 16px; letter-spacing: 0.1em; gap: 8px; min-width: 0; }
+  .menu-bebida h3 { font-size: 14px; overflow-wrap: anywhere; }
+}
+
+/* ---------- Teléfono acostado (menos de 500 px de alto) ----------
+   Una sección no cabe entre las dos barras: se quita el encaje, se recorre libre y todo va en columnas. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --header-h: 52px; }
+  html.encaje { scroll-snap-type: none; }
+  .brand-logo, .site-header.compacta .brand-logo { height: 26px; }
+  .brand-word { font-size: 18px; }
+  .brand-sub { font-size: 11px; margin-top: 3px; }
+  .nav-links .nav-reservar { min-height: 38px; }
+  .menu-toggle { min-height: 40px; }
+  .action-bar a { min-height: 44px; }
+  html.encaje main > section:not(.mix-cine):not(.llegar-cine),
+  html.encaje main > section#carta, html.encaje main > section#nosotros {
+    min-height: 100svh; padding: calc(var(--header-h) + 16px) 0 calc(var(--barra, 0px) + 18px);
+  }
+  html.encaje .portada-texto { padding-top: calc(var(--header-h) + 10px); padding-bottom: calc(var(--barra, 0px) + 12px); }
+  .portada-frase { font-size: 32px !important; margin: 0 0 12px !important; max-width: 26ch !important; }
+  /* Portada cerrada: arco, título y botones entre las dos barras */
+  #inicio h1 { gap: 4px; }
+  #inicio h1 > :first-child { font-size: 44px !important; }
+  #inicio h1 > :last-child { font-size: 32px !important; }
+  .portada-pista { display: none; }
+  .portada-acciones { gap: 6px; margin-top: 2px; }
+  .portada-lugar { font-size: 14px; line-height: 1.3; }
+  .portada-botones .btn { min-height: 40px; }
+  .hero-actions .btn { flex: 0 1 auto; min-height: 46px; padding: 0 22px; letter-spacing: 0.14em; }
+  .hero-actions { flex-wrap: nowrap; }
+  .closing .hero-actions, .portada-texto .hero-actions { max-width: none; }
+  .closing p:not(.closing-word) { margin-top: 14px; font-size: 18px; }
+
+  /* La carta: plato, libro y plato en fila */
+  html.encaje #carta .section-title { font-size: 34px; }
+  html.encaje #carta .carta-minima { gap: 14px; }
+  .carta-escena { grid-template-columns: 1fr auto 1fr; gap: 20px; }
+  .carta-escena > .libro-zona { grid-column: auto; order: 0; }
+  html.encaje #carta .libro-escena { --pw: 108px; }
+  html.encaje #carta .libro-zona { gap: 8px; }
+  html.encaje #carta .carta-plato { max-width: 120px; }
+  .carta-plato-1 { justify-self: end; }
+  .carta-plato-2 { justify-self: start; }
+  .libro-atajos { margin-top: 4px; gap: 8px; }
+
+  /* Mixología: el vaso entero a la derecha, el nombre y las flechas a la izquierda */
+  .mix-cine-menu button { padding: 6px 0 5px; }
+  .mix-cine-lead { display: none; }
+  .mix-cine-texto h2 { font-size: 26px; max-width: none; margin-bottom: 10px; }
+
+  /* Eventos */
+  html.encaje .galeria-eventos .section-title { font-size: 30px; }
+  html.encaje .galeria { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); height: 300px; gap: 12px; margin-top: 12px; }
+  .galeria-grande { grid-row: 1 / span 2; grid-column: auto; }
+  html.encaje .galeria-marco { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; gap: 6px; }
+  .galeria .galeria-foto, .galeria-grande .galeria-foto { aspect-ratio: auto; }
+  .galeria-item:not(.galeria-grande) .galeria-texto { display: none; }
+  .galeria-lema { display: none; }
+  .galeria-etiqueta { font-size: 11px; line-height: 1.4; }
+
+  /* Quiénes somos */
+  html.encaje .nosotros-grid { grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+  html.encaje .nosotros-grid .section-title { font-size: 25px; }
+  html.encaje .nosotros-texto { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+  html.encaje .nosotros-equipo { margin-top: 8px; }
+  html.encaje .nosotros-equipo li { grid-template-columns: 1fr 1.15fr; gap: 12px; padding: 5px 0; line-height: 1.3; }
+  html.encaje .nosotros-nombre { font-size: 16px; }
+  html.encaje .nosotros-rol { font-size: 14px; }
+  html.encaje .nosotros-muro { grid-template-columns: 1fr 1fr; gap: 10px; height: 270px; }
+  html.encaje .nosotros-rincones { gap: 10px; min-height: 0; max-height: none; }
+  html.encaje .nosotros-foto, html.encaje .nosotros-rincon { aspect-ratio: auto; min-height: 0; max-height: none; }
+  html.encaje .nosotros-foto { border-radius: 999px 999px 4px 4px; }
+  html.encaje .nosotros-foto img, html.encaje .nosotros-rincon img { position: absolute; inset: 0; }
+
+  /* Cómo llegar: la puerta a la izquierda y los datos a la derecha */
+  main > section#visita.llegar-cine, html.encaje main > section#visita.llegar-cine {
+    grid-template-columns: 1fr 1.2fr; grid-template-rows: minmax(0, 1fr); height: 100svh; min-height: 340px;
+  }
+  .llegar-cine-escena { margin-top: 0; padding: calc(var(--header-h) + 14px) 0 calc(var(--barra, 0px) + 14px); display: grid; place-items: center; }
+  .llegar-cine-arco { height: calc(100svh - var(--header-h) - var(--barra, 0px) - 28px); max-height: none; width: auto; }
+  .llegar-cine-escena::before { display: none; }
+  .llegar-cine-texto { align-self: center; width: 100%; padding: var(--header-h) var(--gutter) var(--barra, 0px) 0; }
+  .llegar-cine-texto h2 { font-size: 26px; max-width: none; }
+  .llegar-cine-calle { font-size: 16px; margin-top: 4px; }
+  .llegar-cine-lista { margin-top: 8px; }
+  html.encaje .llegar-cine-lista li { padding: 5px 0; line-height: 1.35; }
+  .llegar-cine-texto .visit-actions, html.encaje .visit-actions { flex-direction: row; flex-wrap: nowrap; margin-top: 12px; }
+  .llegar-cine-texto .visit-actions .btn, html.encaje .visit-actions .btn, html.encaje .visit-actions .btn:first-child { flex: 0 1 auto; width: auto; min-height: 44px; padding: 0 14px; font-size: 11.5px; letter-spacing: 0.06em; }
+
+  /* Horarios: otra vez la palabra en vertical, junto a la lista */
+  .horarios-grid { grid-template-columns: auto 1fr; gap: 36px; }
+  .horarios-palabra, .horarios-palabra.revelar, .horarios-palabra.revelar.visible { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 0.82; }
+  html.encaje .horarios-palabra { font-size: 50px; }
+  html.encaje .horarios-lista li { padding: 4px; line-height: 1.5; }
+  .horarios-dia { font-size: 17px; }
+  .horarios-hora { font-size: 16px; }
+  html.encaje .horarios-estado { margin-bottom: 4px; }
+
+  /* Reservar: el título a la izquierda y el formulario a la derecha */
+  html.encaje .booking-grid { grid-template-columns: 0.7fr 1.3fr; gap: 28px; }
+  html.encaje #reservar .section-title { font-size: 28px; }
+  html.encaje .booking-form { padding: 14px; gap: 8px 12px; }
+}
+@media (max-height: 500px) and (max-width: 860px) and (orientation: landscape) {
+  :root { --barra: 44px; }
+  .nav-links.open { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-content: start; padding-top: 10px; }
+  .nav-links a, .nav-links .nav-reservar { min-height: 50px; }
+  .chat-launcher { bottom: calc(54px + env(safe-area-inset-bottom)); }
+  .mix-cine-vaso { position: absolute; inset: 0 12% 0 auto; width: auto; height: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 58% 70% at 50% 54%, var(--c-negro) 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse 58% 70% at 50% 54%, var(--c-negro) 60%, transparent 100%); }
+  .mix-cine-texto { right: 45%; bottom: 50%; width: auto; transform: translateY(50%); padding: 0 var(--gutter); }
+  .mix-cine-texto::before { content: none; }
+  .mix-cine-movil { font-size: 26px; }
+}
+
+/* ---------- Página de la carta: barra de arriba entre teléfono y computadora ---------- */
+.menu-mesa { white-space: nowrap; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .menu-barra-fila { gap: 16px; }
+  .menu-indice { gap: 18px; }
+  .menu-volver { margin-left: 0; padding: 0 14px 0 10px; letter-spacing: 0.1em; flex: none; }
+  .menu-volver-largo { display: none; }
+  .menu-volver-corto { display: inline; }
+}
+/* Teléfono acostado: la barra pegada arriba ocupaba un tercio de la pantalla */
+@media (max-height: 500px) and (min-width: 641px) {
+  .menu-chips { padding-bottom: 6px; }
+  .menu-chips a { min-height: 34px; }
+  .menu-papel main > section.menu-portada { padding: 28px var(--gutter) 28px; }
+}

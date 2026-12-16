@@ -45,6 +45,24 @@ Para la versión final: `npm.cmd run build` (genera la carpeta `dist`).
 
 ## Registro de cambios
 
+### 2026-12-15 · Toda la página adaptada a celular, tableta, laptop y monitor
+- **Qué:** hoja nueva `src/styles/pantallas.css` (se carga después de `lujo.css`). Solo cambia tamaños, márgenes y columnas; textos, fotos y colores quedan igual.
+- **Error de fondo corregido:** en el celular, la palabra "EXCÉNTRICO" del cierre ensanchaba la página antes de aparecer; eso cortaba el botón "Secciones" y empujaba la barra de abajo fuera de la pantalla. Ahora `main` recorta lo que sobra y la palabra mide lo mismo que el contenido (también se salía por la derecha en computadora).
+- **Laptop (desde 593 px de alto):** cada sección cabe en una pantalla. Fotos de Eventos más altas (eran franjas), datos de Cómo llegar en una línea y sus dos botones juntos, flechas de Mixología a la vista, Horarios y Reservar sin cortes. Con menos de 660 px de alto no sale la descripción al pasar el mouse en las fotos chicas de Eventos.
+- **Celular y tableta de pie:** Eventos y Quiénes somos caben en una pantalla desde unos 840 px de alto (antes ocupaban una y media o más); en teléfonos más bajos se recorren un poco. "Llamar al local" ya no se corta, el nombre del cóctel lleva un velo oscuro detrás, la fecha de la reserva se lee completa y el menú tiene la letra más grande.
+- **Celular acostado:** sin encaje, barras más bajas, contenido en columnas y menú en dos columnas. La portada omite ahí "Desliza para entrar".
+- **Monitor grande (desde 1900 px):** el contenido crece con la pantalla (antes quedaba chico en el centro).
+- **Página de la carta:** "Volver al inicio" y "Mesa 12" ya no se cortan entre 641 y 900 px; precios separados en 320 px.
+- **Otros archivos:** `src/index.css` (el `@import`) y `src/components/ui/scroll-expansion-hero.tsx` (el arco cerrado baja hasta 120 px en celular acostado y crece al 42 % del alto en monitores altos).
+- **Cómo deshacerlo:** quitar la línea `@import "./styles/pantallas.css"` de `src/index.css`.
+- **Verificación:** medido en Chrome en 19 tamaños, de 320×568 a 2560×1313, sin desborde horizontal; la rueda pasa por todas las secciones en 3 tamaños; `npm run build` pasa. Falta probarlo en un teléfono real y en Safari.
+
+### 2026-12-15 · "Quiénes somos" cabe entera en una pantalla (computadora)
+- **Qué:** título en tres líneas y un poco más chico, columna de texto algo más ancha (1,15 / 1), párrafo en cuatro líneas, lista del equipo más compacta ("Fredy Díaz y Marco Rosero" en una línea) y menos margen arriba y abajo. Los textos y las fotos no cambian.
+- **Por qué:** en una ventana de 1526×695 (portátil con Windows al 125 %) la sección medía 794 px y la lista del equipo quedaba cortada abajo.
+- **Archivos:** `src/styles/lujo.css` (bloque "Quiénes somos", solo desde 861 px de ancho; el teléfono sigue igual).
+- **Verificación:** la sección mide justo una pantalla en 1907×868, 1526×695, 1366×641, 1280×593, 1024×700 y 880×700; `npm run build` pasa.
+
 ### 2026-12-15 · Estilo "hotel de lujo" (rama `redesign/lujo`)
 - **Qué:** capa nueva `src/styles/lujo.css`, cargada al final de `src/index.css`. Dirección editorial y silenciosa (Aman, Four Seasons): más aire, títulos grandes en Bodoni de peso 400, etiquetas y menú en mayúsculas pequeñas espaciadas, filetes dorados tenues en lugar de grises, botones rectos con texto espaciado y sin flecha (el principal sigue en vino, decisión de la clienta), las fotos con un mismo tono (noche y vino) y un viñeteado suave, selección de texto y barra de desplazamiento en dorado, y apariciones al bajar más lentas (0,9–1,2 s, 90 ms entre elementos). Sin telón de entrada.
 - **Textos más cortos:** bienvenida ("Cocina de fusión ecuatoriana, mixología amazónica y música en vivo…"), la carta ("Siete entradas, ocho platos fuertes y tres postres…") y la reserva ("Elige el día y la hora: el mensaje se abre listo en WhatsApp…").

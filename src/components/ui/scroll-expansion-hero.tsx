@@ -278,9 +278,10 @@ export default function ScrollExpandMedia({
 
   // Arco cerrado: 300 × 400 px como siempre, pero en pantallas bajas se achica (con su misma forma) para que
   // arco + 18 px + textos quepan entre la barra de arriba y el borde de abajo, con 16 px de aire.
+  // En monitores altos crece con la pantalla (42 % del alto) y en teléfonos acostados baja hasta 120 px.
   const AIRE = 16;
   const libre = ventana.alto - ventana.arriba - ventana.abajo;
-  const altoCerrado = Math.max(200, Math.min(400, libre - altoPie - 18 - AIRE * 2));
+  const altoCerrado = Math.max(120, Math.min(Math.max(400, ventana.alto * 0.42), libre - altoPie - 18 - AIRE * 2));
   const anchoCerrado = altoCerrado * 0.75;
   const ancho = anchoCerrado + progreso * (esMovil ? 950 - anchoCerrado : 1550 - anchoCerrado);
   const alto = altoCerrado + progreso * (esMovil ? 600 - altoCerrado : 800 - altoCerrado);

@@ -10,6 +10,8 @@
 @import "./styles/mixologia.css" layer(components);
 /* Capa "hotel de lujo" (va al final para ajustar lo anterior; quitar esta línea la desactiva) */
 @import "./styles/lujo.css" layer(components);
+/* Adaptación a todas las pantallas (va después de lujo.css) */
+@import "./styles/pantallas.css" layer(components);
 
 /* Portada (scroll expansion hero) */
 .portada { background: radial-gradient(ellipse at 50% 40%, var(--c-azul-noche) 0%, var(--c-obsidiana) 65%); }
